@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Beelzebuth, Lord of Design pipeline diagram">
+  <defs>
+    <pattern id="draftGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E6E1D6" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1A1C1E"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B8422E"/>
+    </marker>
+  </defs>
+
+  <!-- Full-bleed warm drafting ground + subtle 24px technical grid -->
+  <rect width="1200" height="440" fill="#F7F5F2"/>
+  <rect width="1200" height="440" fill="url(#draftGrid)"/>
+  <rect x="1" y="1" width="1198" height="438" fill="none" stroke="#D5CFC3" stroke-width="2"/>
+
+  <!-- Golden Ratio vertical divider (~38.2% left = 458px) -->
+  <line x1="458" y1="28" x2="458" y2="412" stroke="#D5CFC3" stroke-width="1.5"/>
+
+  <!-- Left column (38.2%): Identity, plain copy, and runtime footprint -->
+  <text x="44" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="500" fill="#4A5056">agent skill / web design workflow</text>
+
+  <text x="44" y="118" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="42" font-weight="700" fill="#1A1C1E" letter-spacing="-0.03em">Beelzebuth</text>
+  <text x="44" y="154" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500" fill="#4A5056" letter-spacing="-0.015em">Lord of Design</text>
+
+  <line x1="44" y1="180" x2="108" y2="180" stroke="#B8422E" stroke-width="3"/>
+
+  <text x="44" y="216" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#23272B">Collect facts and references once.</text>
+  <text x="44" y="241" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#23272B">Sync tokens out of DESIGN.md.</text>
+  <text x="44" y="266" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#23272B">Check math ratios, hash gates, and</text>
+  <text x="44" y="291" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="400" fill="#23272B">blind critiques before opening a browser.</text>
+
+  <!-- Left bottom spec box -->
+  <rect x="44" y="334" width="372" height="60" rx="6" fill="#EFECE4" stroke="#C8C1B4" stroke-width="1"/>
+  <text x="60" y="359" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#1A1C1E">SKILL.md &lt; 5.5 KB  /  8 contract tests</text>
+  <text x="60" y="379" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#3D4247">Node 18+ zero deps  /  ~/.beelzebuth-memory/</text>
+
+  <!-- Right column (61.8%): 4-Stage Deterministic Architecture -->
+  <text x="498" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#4A5056">pipeline architecture</text>
+
+  <!-- Stage 1 -->
+  <rect x="498" y="70" width="308" height="110" rx="8" fill="#FFFFFF" stroke="#1A1C1E" stroke-width="1.5"/>
+  <rect x="512" y="83" width="28" height="22" rx="4" fill="#B8422E"/>
+  <text x="526" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#F7F5F2" text-anchor="middle">01</text>
+  <text x="550" y="99" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1A1C1E">Ingredients &amp; Remix</text>
+  <text x="512" y="128" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#3D4247">Facts basket + asset prompts</text>
+  <text x="512" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1A1C1E">remix-matrix.mjs (4-10 sites)</text>
+  <text x="512" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#4A5056">open DS  /  sculta 3D .glb</text>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="806" y1="125" x2="844" y2="125" stroke="#1A1C1E" stroke-width="1.75" marker-end="url(#arrowInk)"/>
+
+  <!-- Stage 2 -->
+  <rect x="850" y="70" width="306" height="110" rx="8" fill="#FFFFFF" stroke="#1A1C1E" stroke-width="1.5"/>
+  <rect x="864" y="83" width="28" height="22" rx="4" fill="#1A1C1E"/>
+  <text x="878" y="98" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#F7F5F2" text-anchor="middle">02</text>
+  <text x="902" y="99" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1A1C1E">Spec, Tokens &amp; Build</text>
+  <text x="864" y="128" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#3D4247">7-part SPEC.md + DESIGN.md</text>
+  <text x="864" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1A1C1E">sync-tokens.mjs -&gt; tokens.css</text>
+  <text x="864" y="166" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#4A5056">static v1 -&gt; v2/v3 (1 pass/type)</text>
+
+  <!-- Arrow 02 -> 03 -->
+  <path d="M 1003 180 L 1003 206 L 652 206 L 652 224" fill="none" stroke="#1A1C1E" stroke-width="1.75" marker-end="url(#arrowInk)"/>
+
+  <!-- Stage 3 -->
+  <rect x="498" y="230" width="308" height="110" rx="8" fill="#FFFFFF" stroke="#1A1C1E" stroke-width="1.5"/>
+  <rect x="512" y="243" width="28" height="22" rx="4" fill="#B8422E"/>
+  <text x="526" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#F7F5F2" text-anchor="middle">03</text>
+  <text x="550" y="259" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1A1C1E">Math, Gate &amp; Council</text>
+  <text x="512" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1A1C1E">math-audit.mjs (APCA, phi, grid)</text>
+  <text x="512" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#4A5056">audit-gate.mjs (&lt;70% skip gate)</text>
+  <text x="512" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#4A5056">council-tally.mjs (blind rank)</text>
+
+  <!-- Arrow 03 -> 04 -->
+  <line x1="806" y1="285" x2="844" y2="285" stroke="#B8422E" stroke-width="1.75" marker-end="url(#arrowAccent)"/>
+
+  <!-- Stage 4 (warm bone surface + terracotta outline so ink contrast is crisp everywhere) -->
+  <rect x="850" y="230" width="306" height="110" rx="8" fill="#EFECE4" stroke="#B8422E" stroke-width="2"/>
+  <rect x="864" y="243" width="28" height="22" rx="4" fill="#B8422E"/>
+  <text x="878" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#F7F5F2" text-anchor="middle">04</text>
+  <text x="902" y="259" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1A1C1E">Lock &amp; Private Memory</text>
+  <text x="864" y="288" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#3D4247">Sync winner back to DESIGN.md</text>
+  <text x="864" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1A1C1E">memory-init.mjs -&gt; ~/.beelzebuth</text>
+  <text x="864" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#4A5056">user tastes stay on your laptop</text>
+
+  <!-- Bottom footer metadata (untracked, sentence/lowercase per floor rules) -->
+  <text x="498" y="382" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#4A5056">mobile web (375px / 390px)  +  desktop web (1280px / 1920px)  /  MIT license</text>
+</svg>
