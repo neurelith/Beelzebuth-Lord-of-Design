@@ -7,20 +7,32 @@
 An agent skill (`/Beelzebuth-Lord-of-Design`) that keeps UI builds grounded in real design systems, verifiable math ratios, and your own private taste memory.
 
 ```text
-+----------------------------------------------------------------------+
-|                                                                      |
-|            *   _.--""--._                                            |
-|              .'  .'      '.      /Beelzebuth-Lord-of-Design          |
-|         +   /   /          \     Ultimate Skill / Web UI Engine      |
-|            |                |    ----------------------------------  |
-|            |   --      --   |    Notice. Swallow 1 to 10+ sites,     |
-|           /   ..        ..   \   check the design math, sync         |
-|          |                    |  DESIGN.md tokens, and gate          |
-|           \                  /   repeat audits at <70%.              |
-|            '-.____________.-'                                        |
-|                                  Predator -> Beelzebuth -> Azathoth  |
-|                                                                      |
-+----------------------------------------------------------------------+
+  ██████╗ ███████╗███████╗██╗     ███████╗███████╗██████╗ ██╗   ██╗████████╗██╗  ██╗
+  ██╔══██╗██╔════╝██╔════╝██║     ╚══███╔╝██╔════╝██╔══██╗██║   ██║╚══██╔══╝██║  ██║
+  ██████╔╝█████╗  █████╗  ██║       ███╔╝ █████╗  ██████╔╝██║   ██║   ██║   ███████║
+  ██╔══██╗██╔══╝  ██╔══╝  ██║      ███╔╝  ██╔══╝  ██╔══██╗██║   ██║   ██║   ██╔══██║
+  ██████╔╝███████╗███████╗███████╗███████╗███████╗██████╔╝╚██████╔╝   ██║   ██║  ██║
+  ╚═════╝ ╚══════╝╚══════╝╚══════╝╚══════╝╚══════╝╚═════╝  ╚═════╝    ╚═╝   ╚═╝  ╚═╝
+  ═══ /Beelzebuth-Lord-of-Design ══════════════ Ultimate Skill · Gluttonous King ═══
+
+                    ╱╲                     rimuru@tempest
+     ·            ╱    ╲            ·      ─────────────────────────────────────────
+       ┌────────╱────────╲────────┐        Skill     /Beelzebuth-Lord-of-Design
+       │      ╱            ╲      │        Rank      Ultimate Skill (Gluttony)
+   •   │    ╱                ╲    │   •    Lineage   Predator -> Beelzebuth -> Void
+       │  ╱                    ╲  │        ─────────────────────────────────────────
+       │╱     ▄▄██▀▀▀▀▀▀██▄▄     ╲│        Master    Master Chef  (1-file brief)
+      ╱│    ▄█▀     ▄      ▀█▄    │╲       Extract   Predation    (up to 10 refs)
+    ╱  │  ▄█▀   ███ ▀        ▀█▄  │  ╲     Synth     Degenerate   (nested remix)
+    ╲  │  ██    ▄▄▄    ▄▄▄    ██  │  ╱     Build     Mimicry      (static preview)
+      ╲│  ██▄░░░░░░░░░░░░░░░░▄██  │╱       Math      Raphael      (phi / Birkhoff)
+       │╲  ▀▀█▄▄▄▄▄▄▄▄▄▄▄▄▄▄█▀▀  ╱│        Gate      Uriel        (audit <70% only)
+       │  ╲     ▀▀▀▀▀▀▀▀▀▀     ╱  │        Council   Octagram     (LLM Council)
+   •   │    ╲                ╱    │   •    Memory    Food Chain   (local outside)
+       │      ╲            ╱      │        ─────────────────────────────────────────
+       └────────╲────────╱────────┘        Notice.   All spatial ratios hold.
+     ·            ╲    ╱            ·
+                    ╲╱                     █████ ▓▓▓▓▓ ▒▒▒▒▒ ░░░░░    OCTAGRAM SEAL
 ```
 
 ## Why the name (trivia)
