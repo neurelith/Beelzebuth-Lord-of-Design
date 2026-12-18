@@ -1,4 +1,4 @@
-# External Design Memory Map (GPS)
+# Inner Skill: Food Chain & Soul Corridor — External Memory Map (`evolve` | `food-chain`)
 
 Personal taste, audit lessons, and extraction logs live **outside** this skill so your private data stays on your machine (`~/.beelzebuth-memory/` or `$BEELZEBUTH_MEMORY_DIR`) and never ships when you share `/Beelzebuth-Lord-of-Design`.
 

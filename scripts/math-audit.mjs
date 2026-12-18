@@ -236,9 +236,13 @@ if (bgHex && textHex) {
 const hasFail = findings.some((f) => f.severity === 'FAIL');
 const hasWarn = findings.some((f) => f.severity === 'WARN');
 const status = hasFail ? 'FAIL' : (hasWarn ? 'WARN' : 'PASS');
+const notice = findings.length > 0
+  ? `Notice. ${findings.length} mathematical alignment issue(s) detected.`
+  : 'Confirmed. All checked design ratios hold.';
 
 console.log(JSON.stringify({
   status,
+  notice,
   filesScanned: files.length,
   metrics: {
     spacingStepsPx: uniqSpaces,

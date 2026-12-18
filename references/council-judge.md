@@ -1,11 +1,11 @@
-# Council Judge & Critic System (`karpathy/llm-council` Architecture)
+# Inner Skill: Octagram Jury — Council Judge (`council` | `octagram`)
 
 Modeled on `karpathy/llm-council` (`master`, `backend/council.py`) to eliminate single-critic blind spots and persona favoritism using a 3-stage **Independent Critique -> Anonymized Peer Ranking -> Chairman Verdict** pipeline.
 
 ---
 
 ## 1. When to Run (`council`)
-Invoke via `/Beelzebuth-Lord-of-Design council <target | variants>` **only when high leverage justifies multi-critic tokens**:
+Invoke via `/Beelzebuth-Lord-of-Design council <target | variants>` (or `octagram`) **only when high leverage justifies multi-critic tokens**:
 - Flagship builds (e.g., portfolio launch or key landing page before `lock`).
 - Judging multiple `explore` variants (`Design A` vs `Design B` vs `Design C`) or `v1/v2/v3` iterations.
 - Breaking a **2-miss critique deadlock** when single-pass edits conflict.

@@ -1,4 +1,4 @@
-# Mathematical Design Theorems & Root-Cause Diagnostics
+# Inner Skill: Raphael (Analyze and Assess) — Mathematical Design Theorems (`diagnose` | `raphael`)
 
 When a build passes basic checks yet **feels wrong to the human eye** — and the user cannot name the exact technical flaw (*"looks off / crowded / flat / awkward / cheap / hard to read"*) — do **not** guess from screenshots alone. Diagnose the underlying **mathematical, optical, or perceptual theorem violation** using logic and [math-audit.mjs](../scripts/math-audit.mjs).
 
@@ -75,7 +75,7 @@ $$T_{\text{motor}} = a + b \log_2\!\left(\frac{2D}{W}\right) \qquad T_{\text{cho
 
 ---
 
-## 3. Logic-First Diagnostic Protocol (`/Beelzebuth-Lord-of-Design diagnose`)
+## 3. Logic-First Diagnostic Protocol (`diagnose` | `raphael`)
 
 When the user says *"it doesn't feel right"* (or similar vague dissatisfaction):
 1. **Run Mechanical Math Audit First (0 Vision Tokens):**
@@ -84,4 +84,4 @@ When the user says *"it doesn't feel right"* (or similar vague dissatisfaction):
    ```
 2. **Map Any Remaining Visual Discomfort** via Section 1's table (`Symptom -> Law -> Formula`).
 3. **Fix Root Ratios in `DESIGN.md` + Run `sync-tokens.mjs`** rather than guessing random pixel tweaks in CSS.
-4. **Report Logic + Formula Fix:** State *which mathematical/perceptual rule* caused the eye discomfort and output a single `| Before | After | Why |` patch table.
+4. **Report in Raphael Format:** Lead with `Notice. <Theorem violated>. <Exact formula fix>.` and attach a single `| Before | After | Why |` patch table.

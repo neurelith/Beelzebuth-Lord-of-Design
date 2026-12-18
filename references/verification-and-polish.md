@@ -42,7 +42,7 @@ Load **only** the single file matching the specific gap under `<skills-dir>/impe
 
 ---
 
-## 5. Script-Backed `<70%` Confidence Gate (`audit-smart`)
+## 5. Inner Skill: Uriel — `<70%` Confidence Gate (`audit-smart` | `uriel`)
 
 Never rely on manual LLM math to decide whether to re-audit. Run [audit-gate.mjs](../scripts/audit-gate.mjs):
 
@@ -62,7 +62,7 @@ node <skill-dir>/scripts/audit-gate.mjs check <target-dir> --json
 
 ---
 
-## 6. Mechanical Linters, Math Audit & Optical Polish
+## 6. Inner Skill: Raphael — Math Audit, Linters & Optical Polish (`diagnose` | `raphael`)
 
 ```bash
 # Primary math/perceptual ratio check (diagnoses off-grid spacing, Weber-Fechner steps, concentric radii, modular type, APCA Lc)

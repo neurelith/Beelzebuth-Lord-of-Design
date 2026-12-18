@@ -1,10 +1,29 @@
 # Beelzebuth, Lord of Design
 
 <p align="center">
-  <img src="./assets/architecture.svg" alt="Beelzebuth, Lord of Design four-stage pipeline: Ingredients and Remix, Spec and Build, Math Gate and Council, Lock and Private Memory" width="100%" />
+  <img src="./assets/architecture.svg" alt="Beelzebuth, Lord of Design pipeline diagram showing Master Chef and Predation, Mimicry and Static Build, Raphael, Uriel and Octagram, and Food Chain memory" width="100%" />
 </p>
 
 An agent skill (`/Beelzebuth-Lord-of-Design`) that keeps UI builds grounded in real design systems, verifiable math ratios, and your own private taste memory.
+
+## Why the name (trivia)
+
+The name comes from Rimuru Tempest's Ultimate Skill, **Beelzebuth, Lord of Gluttony**, in *That Time I Got Reincarnated as a Slime* (*Tensura*). In the story, Beelzebuth swallows external abilities into an isolated Stomach Dimension, breaks them down with Analysis, synthesizes stronger combinations without carrying over junk, and passes learned traits back to allies through Food Chain.
+
+That turned out to be the cleanest mental model for how an AI design skill should behave: consume reference sites inside a sealed sandbox instead of cloning someone else's brand, enforce math and contrast barriers instead of guessing from screenshots, and pass proven patterns into local laptop memory for future builds.
+
+| Rimuru Skill / Concept | Inner Skill in Beelzebuth | Engineering Role |
+| --- | --- | --- |
+| **Master Chef** (Shion) | `master-chef` (`ingredients`) | Skips deep CSS trivia; asks only for real facts, A/B/C headlines, and asset prompts to hit the target outcome |
+| **Predation & Stomach** | `predation` (`extract`) | Devours 1 to 3 sites, images, or GitHub repos into isolated tokens so third-party logos never leak into builds |
+| **Degenerate** (Synthesize & Separate) | `degenerate` (`remix`) | Splits 4 to 10+ sites equally into 6 axes (`remix-matrix.mjs`) and fuses only compatible pairs |
+| **Mimicry & Turn Null** | `mimicry` (`system`) / Void Forge | Generates `styles/tokens.css` from `DESIGN.md` (`sync-tokens.mjs`) and carves 3D `.glb` assets via `sculta` |
+| **Raphael: Analyze and Assess** | `raphael` (`diagnose`) | Opens diagnostics with *"Notice."* and runs `math-audit.mjs` on grids, modular type, concentric radii, and APCA contrast |
+| **Uriel: Universal Barrier** | `uriel` (`audit-smart`) | Hashes files (`audit-gate.mjs`) so clean builds skip at `>= 70%` confidence while blocking hard floor violations |
+| **Octagram** (Demon Lord Council) | `octagram` (`council`) | Blinds 3 parallel critic reviews as `Response A/B/C` (`council-tally.mjs`) before a Chairman verdict |
+| **Food Chain & Soul Corridor** | `food-chain` (`lock` / `evolve`) | Syncs locked winners back to `DESIGN.md` and stores lessons privately at `~/.beelzebuth-memory/` |
+
+Lighter fast models stay in **Predator** tier (`--tier fast`: 1 core world, 2 blueprints max), while larger reasoning models run **Beelzebuth** tier (`--tier high`: 4 to 10+ sites, 3 blueprints, blind Octagram judging) and full cross-page **Azathoth** scaling (`scale`).
 
 ## Why it exists
 
@@ -42,12 +61,12 @@ Pick the command that matches what you have right now:
 
 | Situation | Command | What happens |
 | --- | --- | --- |
-| You have a rough product idea and want to save tokens | `/Beelzebuth-Lord-of-Design ingredients <brief>` | Agent handles palette, type, and layout; asks only for real facts, A/B/C headline picks, and image prompts |
-| You have 1 to 3 reference sites, images, or GitHub repos | `/Beelzebuth-Lord-of-Design extract <url\|repo>` | Captures tokens onto one canvas; reads repo source files directly instead of scraping GitHub chrome |
-| You want to combine 4 to 10 reference sites | `/Beelzebuth-Lord-of-Design remix <urls>` | Extracts equal 6-axis DNA cards in batches and prunes clashes via nested compatibility layers |
-| A build feels off and you cannot name the flaw | `/Beelzebuth-Lord-of-Design diagnose <path>` | Runs `math-audit.mjs` against spacing grids, Weber-Fechner steps, concentric radii, and APCA contrast |
-| You want to audit only when code meaningfully changed | `/Beelzebuth-Lord-of-Design audit-smart <path>` | Hashes files against `.beelzebuth/audit-cache.json`; skips at `>= 70%` confidence, runs once below `70%` |
-| You have two competing variants or a contested flagship build | `/Beelzebuth-Lord-of-Design council <target>` | Runs 3 parallel critics, blinds their outputs as `Response A/B/C`, and synthesizes a Chairman verdict |
+| You have a rough product idea and want to save tokens | `/Beelzebuth-Lord-of-Design ingredients <brief>` (`master-chef`) | Agent handles palette, type, and layout; asks only for real facts, A/B/C headline picks, and image prompts |
+| You have 1 to 3 reference sites, images, or GitHub repos | `/Beelzebuth-Lord-of-Design extract <url\|repo>` (`predation`) | Captures tokens onto one canvas; reads repo source files directly instead of scraping GitHub chrome |
+| You want to combine 4 to 10 reference sites | `/Beelzebuth-Lord-of-Design remix <urls>` (`degenerate`) | Extracts equal 6-axis DNA cards in batches and prunes clashes via nested compatibility layers |
+| A build feels off and you cannot name the flaw | `/Beelzebuth-Lord-of-Design diagnose <path>` (`raphael`) | Reports *"Notice."* with `math-audit.mjs` checks on spacing grids, Weber-Fechner steps, concentric radii, and APCA contrast |
+| You want to audit only when code meaningfully changed | `/Beelzebuth-Lord-of-Design audit-smart <path>` (`uriel`) | Hashes files against `.beelzebuth/audit-cache.json`; skips at `>= 70%` confidence, runs once below `70%` |
+| You have two competing variants or a contested flagship build | `/Beelzebuth-Lord-of-Design council <target>` (`octagram`) | Runs 3 parallel critics, blinds their outputs as `Response A/B/C`, and synthesizes a Chairman verdict |
 
 ## Deterministic checks in practice
 
@@ -79,6 +98,7 @@ node scripts/math-audit.mjs check ./site --json
 ```json
 {
   "status": "FAIL",
+  "notice": "Notice. 2 mathematical alignment issue(s) detected.",
   "findings": [
     {
       "theorem": "Concentric Border Radius",
@@ -127,20 +147,20 @@ If you clone or fork this repo to share with a team, the skill carries only the 
 | Command | Stage | Purpose |
 | --- | --- | --- |
 | `<brief>` | Full flow | Runs `ingredients` first if facts or assets are missing, then builds `v1` through `scale` |
-| `ingredients [brief]` | Stage 1 | Facts basket, A/B/C headline picks, and copy-paste prompts for external image tools (`code-only` and `3d-sculta` supported) |
-| `extract <url\|repo\|img\|vid\|brand>` | Stage 1 to 2 | Single-canvas taste extraction for 1 to 3 sources |
-| `remix <4-10 urls\|brands>` | Stage 1 to 2 | 4-layer nested batch extraction and model-tier beam search |
-| `system <brief>` | Stage 2 | Generates `SPEC.md`, `DESIGN.md`, synced `styles/tokens.css`, `components/README.md`, and specimen canvas |
+| `ingredients [brief]` (`master-chef`) | Stage 1 | Facts basket, A/B/C headline picks, and copy-paste prompts for external image tools (`code-only` and `3d-sculta` supported) |
+| `extract <url\|repo\|img\|vid\|brand>` (`predation`) | Stage 1 to 2 | Single-canvas taste extraction into an isolated stomach for 1 to 3 sources |
+| `remix <4-10 urls\|brands>` (`degenerate`) | Stage 1 to 2 | 4-layer nested batch extraction and model-tier beam search (`Predator` vs `Beelzebuth`) |
+| `system <brief>` (`mimicry`) | Stage 2 | Generates `SPEC.md`, `DESIGN.md`, synced `styles/tokens.css`, `components/README.md`, and specimen canvas |
 | `explore <brief>` | Optional | Parallel subagent direction comparison for flagship launches |
 | `build <target>` | Stage 3 | Static `v1` at `375px` and `1280px` using real copy |
 | `iterate` | Stage 4 | Versioned `v2`/`v3` passes changing one axis at a time (`Type -> Layout -> Color -> Motion`) |
-| `lock` | Stage 5 | Promotes winning variant back into `DESIGN.md`, CSS tokens, canvas, and private memory |
+| `lock` (`food-chain`) | Stage 5 | Promotes winning variant back into `DESIGN.md`, CSS tokens, canvas, and private memory |
 | `polish [target]` | Stage 5 | Adds purposeful motion (`@skiper-ui`, `@vengeanceui`, `AnimMasterLib`) and optical craft checks |
-| `diagnose <path>` | Stage 4 to 5 | Runs `math-audit.mjs` and maps vague visual issues to formal design ratios |
-| `audit-smart <path>` | Stage 5 | Runs `audit-gate.mjs` (`< 70%` skip gate) plus Hallmark `sloplint.mjs` (`audit <path> --force` bypasses) |
-| `council <target\|variants>` | Stage 4 to 5 | 3 parallel critics, `Response A/B/C` blind ranking, and Chairman verdict |
-| `scale <pages...>` | Stage 6 | Verifies `375px` to `1920px` and builds remaining pages from locked tokens |
-| `evolve [note]` | Any | Records corrections, real audit catches, or locked wins to `~/.beelzebuth-memory/` |
+| `diagnose <path>` (`raphael`) | Stage 4 to 5 | Opens with *"Notice."*, runs `math-audit.mjs`, and maps vague visual issues to formal design ratios |
+| `audit-smart <path>` (`uriel`) | Stage 5 | Runs `audit-gate.mjs` (`< 70%` skip gate) plus Hallmark `sloplint.mjs` (`audit <path> --force` bypasses) |
+| `council <target\|variants>` (`octagram`) | Stage 4 to 5 | 3 parallel critics, `Response A/B/C` blind ranking, and Chairman verdict |
+| `scale <pages...>` (`azathoth`) | Stage 6 | Verifies `375px` to `1920px` and builds remaining pages from locked tokens |
+| `evolve [note]` (`food-chain`) | Any | Records corrections, real audit catches, or locked wins to `~/.beelzebuth-memory/` |
 
 ### Included scripts (Node 18+)
 

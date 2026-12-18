@@ -1,4 +1,4 @@
-# Chef's Ingredient Handoff (`ingredients`)
+# Inner Skill: Master Chef — Ingredient Handoff (`ingredients` | `master-chef`)
 
 **Rule:** *Buy ingredients to cook the meal — don't grow the plants or build the utensils.*
 Never burn turns grilling the user on CSS architecture, easing curves, color theory, or font scales. The agent's **Designer Brain** handles every technical design choice. Ask ONLY for real facts and external ingredients that save tokens or cannot be invented.
@@ -6,7 +6,7 @@ Never burn turns grilling the user on CSS architecture, easing curves, color the
 ---
 
 ## When to Run This Handoff
-- Triggered directly via `/Beelzebuth-Lord-of-Design ingredients [brief]`.
+- Triggered directly via `/Beelzebuth-Lord-of-Design ingredients [brief]` (or `master-chef`).
 - Auto-triggered before Stage 2–3 whenever a brief lacks factual copy/pricing or needs custom product/brand imagery while saving agent tokens (or when Higgsfield/image-gen MCP is absent or skipped).
 
 ---
