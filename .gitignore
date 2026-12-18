@@ -1,0 +1,10 @@
+# Never commit private memory, caches, or secrets
+memory/
+.beelzebuth/
+.beelzebuth-memory/
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
