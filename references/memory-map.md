@@ -27,6 +27,7 @@ Always read `~/.beelzebuth-memory/index.md` first, plus **at most 1** category f
 | `components-and-motion.md` | `system`, `polish`: component props, `@skiper-ui`, `@vengeanceui`, `sculta` |
 | `audit-lessons.md` | `audit-smart`, `audit`: recurring failures checked by `audit-gate.mjs` |
 | `extraction-log.md` | `extract`, `explore`: prior extracted refs & `antialgorithm` moves |
+| `benchmarks.md` / `.jsonl` | Performance & token metrics recorded by `benchmark.mjs --record` |
 
 ---
 

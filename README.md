@@ -1,10 +1,27 @@
 # Beelzebuth, Lord of Design
 
 <p align="center">
-  <img src="./assets/architecture.svg" alt="Beelzebuth, Lord of Design pipeline diagram showing Master Chef and Predation, Mimicry and Static Build, Raphael, Uriel and Octagram, and Food Chain memory" width="100%" />
+  <img src="./assets/architecture.svg" alt="Beelzebuth, Lord of Design drafting sheet showing Master Chef and Predation, Mimicry and Static Build, Raphael, Uriel and Octagram, and Food Chain memory" width="100%" />
 </p>
 
 An agent skill (`/Beelzebuth-Lord-of-Design`) that keeps UI builds grounded in real design systems, verifiable math ratios, and your own private taste memory.
+
+```text
++----------------------------------------------------------------------+
+|                                                                      |
+|            *   _.--""--._                                            |
+|              .'  .'      '.      /Beelzebuth-Lord-of-Design          |
+|         +   /   /          \     Ultimate Skill / Web UI Engine      |
+|            |                |    ----------------------------------  |
+|            |   --      --   |    Notice. Swallow 1 to 10+ sites,     |
+|           /   ..        ..   \   check the design math, sync         |
+|          |                    |  DESIGN.md tokens, and gate          |
+|           \                  /   repeat audits at <70%.              |
+|            '-.____________.-'                                        |
+|                                  Predator -> Beelzebuth -> Azathoth  |
+|                                                                      |
++----------------------------------------------------------------------+
+```
 
 ## Why the name (trivia)
 
@@ -43,16 +60,17 @@ git clone https://github.com/neurelith/Beelzebuth-Lord-of-Design.git ~/.gemini/c
 git clone https://github.com/neurelith/Beelzebuth-Lord-of-Design.git .agents/skills/Beelzebuth-Lord-of-Design
 ```
 
-Run the memory initializer once on your machine so personal notes live outside the repository:
+Run the memory initializer once on your machine so personal notes and benchmark logs live outside the repository:
 
 ```bash
 node scripts/memory-init.mjs
 ```
 
-Verify the install with the local contract tests:
+Verify the install and record your own local baseline:
 
 ```bash
 node scripts/self-test.mjs
+node scripts/benchmark.mjs --markdown --record
 ```
 
 ## Start here
@@ -67,6 +85,21 @@ Pick the command that matches what you have right now:
 | A build feels off and you cannot name the flaw | `/Beelzebuth-Lord-of-Design diagnose <path>` (`raphael`) | Reports *"Notice."* with `math-audit.mjs` checks on spacing grids, Weber-Fechner steps, concentric radii, and APCA contrast |
 | You want to audit only when code meaningfully changed | `/Beelzebuth-Lord-of-Design audit-smart <path>` (`uriel`) | Hashes files against `.beelzebuth/audit-cache.json`; skips at `>= 70%` confidence, runs once below `70%` |
 | You have two competing variants or a contested flagship build | `/Beelzebuth-Lord-of-Design council <target>` (`octagram`) | Runs 3 parallel critics, blinds their outputs as `Response A/B/C`, and synthesizes a Chairman verdict |
+
+## Benchmarks
+
+Every number below comes from running `node scripts/benchmark.mjs --markdown --record` on Node v26.1.0 against the skill's isolated fixture suite (and appends historical rows privately to `~/.beelzebuth-memory/benchmarks.md`):
+
+| Metric | Measured Result |
+| --- | --- |
+| `SKILL.md` trigger size | 5351 B (~1338 tokens, budget 5,500 B) |
+| Progressive disclosure context reduction | 82.5% (11257 B active vs 64410 B full dump) |
+| `audit-gate.mjs` confidence check | 60% RUN (58.8 ms) -> 100% SKIP (56.6 ms) |
+| `math-audit.mjs` ratio detection | 5 violations caught on defect fixture, 0 on clean (54.9 ms) |
+| `remix-matrix.mjs` 7-site search | 117,649 combinations -> 3 blueprints (60.8 ms) |
+| `council-tally.mjs` blind rank tally | Winner `blueprint-1` across 3 critics (102.6 ms) |
+| `sync-tokens.mjs` CSS sync | `DESIGN.md` -> `styles/tokens.css` (54.6 ms) |
+| `self-test.mjs` suite | 9 PASS (1334.2 ms) |
 
 ## Deterministic checks in practice
 
@@ -135,7 +168,7 @@ Beelzebuth splits multi-site extraction into four layers using `scripts/remix-ma
 
 ## Private memory stays on your machine
 
-Your personal palette preferences, locked patterns, and past audit failures are stored at `~/.beelzebuth-memory/` (or `$BEELZEBUTH_MEMORY_DIR`). Nothing personal is ever written inside this skill directory.
+Your personal palette preferences, locked patterns, past audit failures, and benchmark history are stored at `~/.beelzebuth-memory/` (or `$BEELZEBUTH_MEMORY_DIR`). Nothing personal is ever written inside this skill directory.
 
 If you clone or fork this repo to share with a team, the skill carries only the folder map ([references/memory-map.md](./references/memory-map.md)) and an admission filter that keeps generic textbook trivia out of your notes.
 
@@ -171,8 +204,9 @@ If you clone or fork this repo to share with a team, the skill carries only the 
 | `scripts/sync-tokens.mjs` | Generates `styles/tokens.css` from `DESIGN.md` YAML frontmatter |
 | `scripts/remix-matrix.mjs` | Transposes 4 to 10+ site DNA cards and builds compatibility-ranked blueprints |
 | `scripts/council-tally.mjs` | Anonymizes Stage 1 critiques (`Response A/B/C`) and parses `FINAL RANKING:` votes |
+| `scripts/benchmark.mjs` | Measures skill context size, script timings, and detection counts (`--markdown`, `--record`) |
 | `scripts/memory-init.mjs` | Creates external `~/.beelzebuth-memory/` files idempotently |
-| `scripts/self-test.mjs` | Runs the 8 contract and portability checks |
+| `scripts/self-test.mjs` | Runs the 9 contract and portability checks |
 
 ### Compatible companions (optional)
 
@@ -182,6 +216,6 @@ Works standalone out of the box. When installed alongside this skill, Beelzebuth
 
 ## Verification and license
 
-`node scripts/self-test.mjs` validates `SKILL.md` size limits (`<= 5.5 KB`), zero hardcoded personal paths across all skill files, internal markdown link resolution, and fixture contracts for `audit-gate.mjs`, `sync-tokens.mjs`, `council-tally.mjs`, `remix-matrix.mjs`, and `math-audit.mjs`.
+`node scripts/self-test.mjs` validates `SKILL.md` size limits (`<= 5.5 KB`), zero hardcoded personal paths across all skill files, internal markdown link resolution, and fixture contracts for `audit-gate.mjs`, `sync-tokens.mjs`, `council-tally.mjs`, `remix-matrix.mjs`, `math-audit.mjs`, and `benchmark.mjs`.
 
 [MIT License](./LICENSE).

@@ -24,12 +24,14 @@ const FILES = {
 | [components-and-motion.md](./components-and-motion.md) | Stage 2 & 5: component APIs, motion, 3D (\`sculta\`) |
 | [audit-lessons.md](./audit-lessons.md) | Stage 5: recurring pitfalls for \`audit-smart\` |
 | [extraction-log.md](./extraction-log.md) | Stage 1: past extracted refs & \`antialgorithm\` moves |
+| [benchmarks.md](./benchmarks.md) | Benchmark runs recorded via \`benchmark.mjs --record\` |
 `,
   'taste-and-brand.md': `# Taste & Brand Memory\n<!-- Format: - [YYYY-MM-DD] <concise rule> | Cap: 30 bullets -->\n`,
   'layout-and-ux.md': `# Layout & UX Memory\n<!-- Format: - [YYYY-MM-DD] <concise rule> | Cap: 30 bullets -->\n`,
   'components-and-motion.md': `# Components & Motion Memory\n<!-- Format: - [YYYY-MM-DD] <concise rule> | Cap: 30 bullets -->\n`,
   'audit-lessons.md': `# Audit Lessons Memory\n<!-- Format: - [YYYY-MM-DD] <recurring pitfall + root fix> | Cap: 30 bullets -->\n`,
-  'extraction-log.md': `# Extraction & Antialgorithm Log\n<!-- Format: - [YYYY-MM-DD] <slug> | sources: <1-3> | move: <move> | takeaway | Cap: 30 bullets -->\n`
+  'extraction-log.md': `# Extraction & Antialgorithm Log\n<!-- Format: - [YYYY-MM-DD] <slug> | sources: <1-3> | move: <move> | takeaway | Cap: 30 bullets -->\n`,
+  'benchmarks.md': `# Beelzebuth Benchmark History\n\n| Date | SKILL.md | Context Saved | Self-Test | Math Audit | 7-Site Remix | Warm Gate |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`
 };
 
 mkdirSync(dir, { recursive: true });

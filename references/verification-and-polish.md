@@ -75,6 +75,9 @@ node <skills-dir>/hallmark/scripts/sloplint.mjs <target-dir> --render
 python <skills-dir>/ux-skill/bin/ux-lint.py --threshold high <target-dir>
 npx @google/design.md lint DESIGN.md
 python <skills-dir>/antialgorithm/scripts/check.py <file.svg> --min-text 0.6
+
+# Record skill performance & token footprint to ~/.beelzebuth-memory/benchmarks.md
+node <skill-dir>/scripts/benchmark.mjs --markdown --record
 ```
 
 - **When Visuals Still "Feel Off" (Do Not Rely on Screenshots Alone):** Even if screenshots look superficially clean or the user cannot name the defect (*"looks off / crowded / flat / awkward"*), consult [design-math-theorems.md](./design-math-theorems.md) + `math-audit.mjs` to fix the violated math ratio (Modular Type $S_n = f_0 \cdot r^n$, Concentric Radii $R_{\text{inner}} = R_{\text{outer}} - P$, Gestalt $G_{\text{outer}} \ge 1.5\text{–}2\times P_{\text{inner}}$, Weber-Fechner geometric steps, APCA $L_c$, Golden Ratio $\phi \approx 1.618$, optical centroid centering, Fitts/Hick).

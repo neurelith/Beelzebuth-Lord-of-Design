@@ -264,4 +264,25 @@ p { font-size: 16px; line-height: 1.5; margin-top: 16px; }
   }
 });
 
+// 9. benchmark.mjs records performance & footprint cleanly to isolated memory dir
+runTest('benchmark.mjs performance & memory-record contract', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'beelzebuth-bench-test-'));
+  try {
+    const out = JSON.parse(execFileSync(process.execPath, [
+      join(SCRIPTS, 'benchmark.mjs'), '--skip-self-test', '--record', '--memory-dir', tmp
+    ], { encoding: 'utf8' }));
+    assert.ok(out.footprint.skillMdBytes <= 5500);
+    assert.ok(out.footprint.contextSavedPct > 70);
+    assert.equal(out.results.auditColdConfidence, 60);
+    assert.equal(out.results.auditWarmConfidence, 100);
+    assert.ok(out.results.mathBadFindings >= 4);
+    assert.equal(out.results.mathGoodFindings, 0);
+    assert.equal(out.results.remixPrunedBlueprints, 3);
+    assert.ok(existsSync(join(tmp, 'benchmarks.jsonl')));
+    assert.ok(existsSync(join(tmp, 'benchmarks.md')));
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 console.log(results.join('\n'));
