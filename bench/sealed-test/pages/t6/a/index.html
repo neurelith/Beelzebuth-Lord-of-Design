@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okafor &amp; Daughter Cobblers · 58 Delancey Row</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ox:#4a1619;--ink:#1d1210;--tan:#d99a52;--paper:#f3ece2;--green:#1f4d3a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 "Work Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,.price{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:40px}
+a{color:inherit}
+header{background:var(--ox);color:var(--paper)}
+.top{display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;border-bottom:1px solid #f3ece233;font-size:15px}
+.top b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+h1{font-size:clamp(44px,5.2vw,76px)}
+h1 em{font-style:normal;color:var(--tan);display:block}
+.hero p{font-size:20px;max-width:30em;margin:24px 0 32px}
+.btn{display:inline-block;background:var(--tan);color:var(--ink);padding:16px 26px;font-weight:700;text-decoration:none;border-radius:4px}
+.btn:hover{filter:brightness(1.08)}
+a:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.status{margin-top:20px;font-size:15px;font-weight:500;min-height:1.5em}
+.status:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tan);margin-right:9px}
+.status.open:before{background:#6fcf8e}
+svg{width:100%;height:auto;display:block}
+section{padding:72px 0}
+h2{font-size:clamp(32px,4vw,48px);margin-bottom:32px}
+.prices{list-style:none;border-top:3px solid var(--ink)}
+.prices li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 24px;padding:26px 0;border-bottom:1px solid #1d121044}
+.prices h3{font-size:23px}
+.prices p{grid-column:1;color:#5c4a42}
+.price{grid-column:2;grid-row:1/span 2;font-size:clamp(34px,5vw,60px);color:var(--ox);text-align:right}
+.price small{font:500 15px "Work Sans",sans-serif;margin-right:8px}
+.drop{background:var(--green);color:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--tan);padding-top:18px}
+.steps li:before{content:counter(s);font:40px "Alfa Slab One",serif;color:var(--tan)}
+.steps h3{font-size:21px;margin:6px 0}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+address{font-style:normal;font:clamp(32px,4.5vw,54px)/1.1 "Alfa Slab One",serif;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;font-size:18px}
+td{padding:13px 12px;border-bottom:1px solid #1d121033}
+td+td{text-align:right}
+tr.today{background:var(--ox);color:var(--paper);font-weight:700}
+footer{background:var(--ink);color:var(--paper);padding:28px 0;font-size:15px}
+@media(max-width:760px){
+.wrap{padding-inline:22px}
+.top{font-size:13px}.top b{font-size:15px}.top span{text-align:right;white-space:nowrap}
+.hero,.visit,.steps{grid-template-columns:1fr}
+.hero{padding-top:36px;padding-bottom:40px;gap:32px}
+.hero p{font-size:18px}
+section{padding:52px 0}
+.prices li{grid-template-columns:1fr auto;column-gap:14px}
+.prices h3{font-size:20px}
+.price small{display:block;margin:0}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap top"><b>Okafor &amp; Daughter Cobblers</b><span>58 Delancey Row</span></div>
+<div class="wrap hero">
+<div>
+<h1>Don't bin those boots. <em>We can save them.</em></h1>
+<p>Worn soles, clicking heels, a zip that gave up. Bring them to the counter at 58 Delancey Row. A family business since 1987.</p>
+<a class="btn" href="#visit">Drop them off: hours &amp; address</a>
+<div class="status" id="status">Open Tuesday to Saturday, 8 to 6</div>
+</div>
+<svg viewBox="0 0 520 470" role="img" aria-label="A boot with its zipper, sole and heel tip marked with repair prices">
+<path fill="#a85f2c" d="M150 40H300L304 215C310 262 355 278 420 298C462 311 482 335 482 372H122C118 325 138 285 145 245Z"/>
+<path fill="#8c4a20" d="M150 40H300L301 68H149Z"/>
+<path fill="#8c4a20" d="M420 298C462 311 482 335 482 372H385C382 335 395 308 420 298Z"/>
+<path fill="none" stroke="#f0c48c" stroke-width="2.5" stroke-dasharray="7 6" d="M158 82H292M133 360H470M385 362C384 335 395 312 414 304M160 90C160 190 158 260 138 340"/>
+<path stroke="#2a1410" stroke-width="12" d="M240 70V290"/>
+<path stroke="#e9d9c4" stroke-width="8" stroke-dasharray="3 4" d="M240 72V288"/>
+<rect x="233" y="86" width="14" height="30" rx="6" fill="#e9d9c4"/>
+<path fill="#e2b77f" d="M120 372H484V388H120Z"/>
+<path fill="#160c0a" d="M120 388H484Q486 414 456 414H265Q245 396 222 396V420H122Z"/>
+<path fill="#d99a52" d="M122 420H222V434H122Z"/>
+<g stroke="#f3ece2" stroke-width="1.5" fill="#f3ece2">
+<path d="M248 150H352"/><circle cx="248" cy="150" r="4"/>
+<path d="M390 410V440"/><circle cx="390" cy="408" r="4"/>
+<path fill="none" d="M122 427H70V398"/><circle cx="124" cy="427" r="4"/>
+</g>
+<g fill="#f3ece2" font-family="Work Sans,sans-serif" font-size="19" font-weight="500">
+<text x="362" y="146">Zipper</text><text x="362" y="172" font-weight="700" fill="#d99a52">$40</text>
+<text x="390" y="462" text-anchor="middle">Resole <tspan font-weight="700" fill="#d99a52">from $65</tspan></text>
+<text x="20" y="358">Heel tips</text><text x="20" y="384" font-weight="700" fill="#d99a52">$18</text>
+</g>
+</svg>
+</div>
+</header>
+<main>
+<section class="wrap">
+<h2>What it costs</h2>
+<ul class="prices">
+<li><h3>Resoling</h3><p>For boots with good uppers and tired bottoms.</p><div class="price"><small>from</small>$65</div></li>
+<li><h3>Heel tips</h3><p>Done while you wait.</p><div class="price">$18</div></li>
+<li><h3>Zipper replacement</h3><p>A new zip, so your boots close again.</p><div class="price">$40</div></li>
+</ul>
+</section>
+<section class="drop">
+<div class="wrap">
+<h2>How drop-off works</h2>
+<ol class="steps">
+<li><h3>Bring them in</h3><p>Come by 58 Delancey Row any time we're open. Show us what has worn out or broken.</p></li>
+<li><h3>Leave them with us</h3><p>Usual turnaround is 5 working days. Heel tips you can wait for.</p></li>
+<li><h3>Walk out in them</h3><p>Pick them up and get back to wearing the pair you already love.</p></li>
+</ol>
+</div>
+</section>
+<section class="wrap visit" id="visit">
+<div>
+<h2>Find us</h2>
+<address>58 Delancey Row</address>
+<p>Okafor &amp; Daughter Cobblers, mending shoes and boots as a family since 1987.</p>
+</div>
+<div>
+<h2>Opening hours</h2>
+<table>
+<tr data-d="2"><td>Tuesday</td><td>8 am to 6 pm</td></tr>
+<tr data-d="3"><td>Wednesday</td><td>8 am to 6 pm</td></tr>
+<tr data-d="4"><td>Thursday</td><td>8 am to 6 pm</td></tr>
+<tr data-d="5"><td>Friday</td><td>8 am to 6 pm</td></tr>
+<tr data-d="6"><td>Saturday</td><td>8 am to 6 pm</td></tr>
+<tr data-d="0 1"><td>Sunday &amp; Monday</td><td>Closed</td></tr>
+</table>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Okafor &amp; Daughter Cobblers · 58 Delancey Row · Tue to Sat, 8 to 6</div></footer>
+<script>
+(function(){
+var n=new Date(),d=n.getDay(),h=n.getHours(),s=document.getElementById('status');
+var row=document.querySelector('tr[data-d~="'+d+'"]');if(row)row.className='today';
+var day=d>=2&&d<=6,open=day&&h>=8&&h<18,t;
+if(open){t='Open now, until 6 pm today';s.className='status open'}
+else if(day&&h<8)t='Closed right now. Opens today at 8 am';
+else if(d>=2&&d<=5)t='Closed right now. Opens tomorrow at 8 am';
+else t='Closed right now. Opens Tuesday at 8 am';
+if(d===1)t='Closed today. Opens tomorrow at 8 am';
+s.textContent=t;
+})();
+</script>
+</body>
+</html>

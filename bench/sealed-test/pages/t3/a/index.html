@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Lamplighters of Wrocław</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1626;--paper:#ece6da;--flame:#ffc466;--dusk:#2b3a5c;--mute:#9aa6bf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font:300 19px/1.75 Literata,Georgia,serif;overflow-x:hidden}
+h1,h2,.big{font-variant-numeric:lining-nums;font-family:"IM Fell English",Georgia,serif;font-weight:400}
+header{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#16223f 0,#384a73 45%,#a4708a 70%,#e59a6a 86%)}
+.title{text-align:center;padding:9vh 20px 0}
+h1{font-size:clamp(46px,8.4vw,128px);line-height:.98;max-width:11em;margin:0 auto;text-wrap:balance}
+.stand{font:italic 400 clamp(18px,2vw,23px)/1.5 Literata,serif;max-width:30em;margin:26px auto 0}
+header svg{overflow:visible;display:block;width:100%;height:46vh;min-height:250px}
+.glow{animation:lit 1s ease-out both}
+@keyframes lit{from{opacity:0}to{opacity:1}}
+section{padding:clamp(70px,10vw,140px) 24px}
+.col{max-width:36em;margin:0 auto}
+p+p{margin-top:1.3em}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.1;margin-bottom:28px;text-wrap:balance}
+.drop::first-letter{font:400 4.1em/.82 "IM Fell English",serif;float:left;padding:6px 10px 0 0;color:var(--flame)}
+.pull{max-width:15em;margin:70px auto;text-align:center;font:italic 400 clamp(30px,4vw,50px)/1.25 "IM Fell English",serif;color:var(--flame)}
+.round{background:#090f1c}
+.wrap{max-width:1040px;margin:0 auto}
+.meter{position:sticky;top:0;background:#090f1cf2;padding:18px 0;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff22;z-index:2}
+.meter b{display:block;font:400 clamp(38px,6vw,68px)/1 "IM Fell English",serif;font-variant-numeric:lining-nums tabular-nums;color:var(--flame)}
+.meter span{font-size:14px;color:var(--mute)}
+.meter div:last-child{text-align:right}
+#lamps{display:grid;grid-template-columns:repeat(13,1fr);gap:28px 0;padding:44px 0}
+.l{height:54px;position:relative}
+.l:before{content:"";position:absolute;left:calc(50% - 1px);top:18px;bottom:0;width:2px;background:#3a4661}
+.l:after{content:"";position:absolute;left:calc(50% - 7px);top:0;width:14px;height:19px;background:#263149;clip-path:polygon(50% 0,100% 30%,80% 100%,20% 100%,0 30%);transition:background .4s}
+.l i{position:absolute;left:50%;top:10px;width:46px;height:46px;margin:-23px;border-radius:50%;background:radial-gradient(#ffb94d88,#ffb94d00 68%);opacity:0;transition:opacity .6s}
+.l.on i{opacity:1}.l.on:after{background:var(--flame)}
+.note{font-size:15px;color:var(--mute);text-align:center}
+.dress{background:var(--paper);color:var(--ink)}
+.two{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:center}
+.two svg{width:100%;max-width:340px;justify-self:center}
+.since{text-align:center;background:linear-gradient(#0e1626,#1d2944)}
+.big{font-size:clamp(120px,26vw,330px);line-height:1;color:var(--flame);margin-bottom:20px}
+.since .col{text-align:left}
+.sub{text-align:center;background:var(--flame);color:var(--ink)}
+.price{font:400 clamp(72px,11vw,130px)/1 "IM Fell English",serif;margin:28px 0 4px;font-variant-numeric:lining-nums}
+button{font:600 18px Literata,serif;background:var(--ink);color:var(--paper);border:0;padding:19px 44px;margin-top:28px;cursor:pointer;min-width:240px}
+button:hover{background:var(--dusk)}button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#msg{font-size:15px;margin-top:14px;min-height:1.7em}
+footer{padding:34px 24px;text-align:center;font-size:14px;color:var(--mute)}
+@media(max-width:700px){body{font-size:17.5px}#lamps{grid-template-columns:repeat(8,1fr);gap:20px 0}.l{height:46px}.two{grid-template-columns:1fr;gap:44px}.two svg{max-width:230px}header svg{height:38vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.big,.meter b,.price{font-family:Literata,serif}
+</style>
+</head>
+<body>
+<header>
+ <div class="title">
+  <h1>The Last Lamplighters of Wrocław</h1>
+  <p class="stand">On Cathedral Island, evening still arrives one flame at a time: 103 gas lamps, each lit by hand.</p>
+ </div>
+ <svg id="sky" viewBox="0 0 800 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The cathedral's twin spires at dusk above a row of lit gas lamps">
+  <path fill="#1a2338" d="M-700 340V250h120l40-35 40 35h90v-22h80v22h70l35-30 35 30h90v-15h100V235h60l25-30 25 30h40v-28h55v28h55l20-45 20 45h30V130h8l18-108 18 108h8v62l32-34 32 34v-62h8l18-108 18 108h8v105h45l30-40 30 40h35v-30h50v30h40l25-35 25 35h30v105h60v-20h90v20h50l35-35 35 35h110v-25h80v25h240V340z"/>
+  <g fill="#e8a45f" opacity=".7"><path d="M352 160q6-12 12 0v30h-12zM456 160q6-12 12 0v30h-12z"/><circle cx="410" cy="215" r="11"/></g>
+  <rect x="-700" y="296" width="2200" height="44" fill="#0e1626"/>
+  <g id="posts"></g>
+ </svg>
+</header>
+
+<main>
+<section><div class="col">
+ <p class="drop">As the daylight drains away over Cathedral Island, the oldest corner of Wrocław, a figure in a cape and top hat sets out on foot. There are lamps to light. In most cities that job was handed long ago to a switch, a timer or a sensor. Here it still belongs to a person.</p>
+ <p>The island, Ostrów Tumski in Polish, is a place of church walls and cobbles, with the twin towers of the cathedral standing over it. After dark its light comes from gas: 103 lamps, each of which has to be visited, one after another.</p>
+ <p class="pull">No switch lights the island. Someone has to walk to every lamp.</p>
+ <h2>Dusk sets the clock</h2>
+ <p>The work begins when the sky says so. Dusk comes in the middle of the afternoon in a Polish December and well into the evening in June, so the hour of the round moves through the year while the task stays the same.</p>
+ <p>A full circuit takes about 70 minutes. Spread across 103 lamps, that is roughly 40 seconds apiece, walking included. It is brisk work that looks unhurried.</p>
+</div></section>
+
+<section class="round" id="round"><div class="wrap">
+ <div class="col" style="margin-left:0"><h2>One round, 103 flames</h2><p>Scroll, and light them yourself.</p></div>
+ <div class="meter"><div><b id="n">0</b><span>lamps lit, of 103</span></div><div><b id="m">0</b><span>minutes into the round, of about 70</span></div></div>
+ <div id="lamps" aria-hidden="true"></div>
+ <p class="note">Each light stands for one lamp. The grid is a count, not a map, and the timing assumes an even pace.</p>
+</div></section>
+
+<section class="dress"><div class="two">
+ <svg viewBox="0 0 300 440" role="img" aria-label="Silhouette of a lamplighter in top hat and cape, raising a long pole to a lamp">
+  <circle cx="238" cy="62" r="52" fill="#ffc466" opacity=".45"/>
+  <g fill="#0e1626"><path d="M234 95h8v325h-8zM214 420h48v10h-48zM220 44l18-18 18 18zM224 90h28v7h-28z"/><path d="M222 45h32l-6 45h-20z" fill="none" stroke="#0e1626" stroke-width="4"/><path d="M238 55q10 14 0 26q-10-12 0-26" fill="#e8892b"/>
+  <path d="M88 120h50v46H88zM74 164h78v9H74z"/><circle cx="113" cy="191" r="21"/><path d="M96 208q-42 60-58 164q38 18 72 6q34 14 72-4q-14-108-50-166z"/><path d="M84 374h18v56H76v-10h8zM124 374h18v46h10v10h-28z"/></g>
+  <path d="M138 250L232 74" stroke="#0e1626" stroke-width="5"/><path d="M128 222l40-24 8 12-34 36z" fill="#0e1626"/>
+ </svg>
+ <div>
+  <h2>Cape and top hat</h2>
+  <p>The lamplighter dresses for the part. A cape and a top hat make an outline you can pick out at the far end of a street, even as the light fails.</p>
+  <p>The clothes belong to another century, and so does the job. Together they turn a piece of street maintenance into something people stop to watch.</p>
+  <p>If you go, give the lamplighter room to work. The round has a rhythm, and there is always another lamp ahead.</p>
+ </div>
+</div></section>
+
+<section class="since">
+ <p class="big">1840s</p>
+ <div class="col">
+  <h2>A light from another age</h2>
+  <p>Gas lighting on Cathedral Island dates to the 1840s. The city was then known by its German name, Breslau. Since then it has passed through war, a change of country and a change of population, and it has taken a new name on the map.</p>
+  <p>Gas light is softer and warmer than the white glare most of us walk under. It pools at the foot of each post and leaves shadow in between, so the island at night is seen in pieces: a doorway, a stretch of wall, a few yards of cobbles.</p>
+  <p>To see it properly, arrive before dark. Watch the first lamp catch, then the next, and let the evening take its 70 minutes.</p>
+ </div>
+</section>
+
+<section class="sub">
+ <h2>Stories worth staying out for</h2>
+ <p class="col">Enjoyed this walk? Subscribe to our quarterly magazine and have the next one come to you.</p>
+ <p class="price">€28</p><p>a year</p>
+ <button type="button" onclick="document.getElementById('msg').textContent='Online ordering is not connected yet on this preview page.'">Subscribe</button>
+ <p id="msg" role="status"></p>
+</section>
+</main>
+<footer>The Last Lamplighters of Wrocław. Illustrations are drawn impressions, not photographs.</footer>
+<script>
+const NS='http://www.w3.org/2000/svg',g=document.getElementById('posts');
+[-520,-440,-360,-280,-200,-120,-40,40,120,200,280,360,440,520,600,680,760,840,920,1000,1080,1160,1240,1320].forEach((x,i)=>{const e=document.createElementNS(NS,'g');e.innerHTML=`<circle class="glow" style="animation-delay:${.1+Math.max(0,i-7)*.12}s" cx="${x}" cy="262" r="24" fill="#ffc466" opacity=".3"/><path fill="#080d18" d="M${x-1.5} 270h3v48h-3zM${x-7} 254l7-7 7 7z"/><path class="glow" style="animation-delay:${.1+Math.max(0,i-7)*.12}s" fill="#ffd690" d="M${x-5} 255h10l-2 15h-6z"/>`;g.appendChild(e)});
+if(innerWidth>700)document.getElementById('sky').setAttribute('preserveAspectRatio','xMidYMax meet');
+const box=document.getElementById('lamps');
+for(let i=0;i<103;i++)box.insertAdjacentHTML('beforeend','<div class="l"><i></i></div>');
+function tick(){const r=box.getBoundingClientRect(),h=innerHeight;
+ const p=Math.min(1,Math.max(0,(h*.85-r.top)/(r.height+h*.05))),n=Math.round(p*103);
+ [...box.children].forEach((c,i)=>c.classList.toggle('on',i<n));
+ document.getElementById('n').textContent=n;document.getElementById('m').textContent=Math.round(n/103*70)}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+</script>
+</body></html>

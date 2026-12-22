@@ -25,9 +25,9 @@ Always read `~/.beelzebuth-memory/index.md` first, plus **at most 1** category f
 | `taste-and-brand.md` | `ingredients`, `extract`, `system`: palette, typography, brand voice |
 | `layout-and-ux.md` | `build`, `iterate`, `scale`: grids, spacing, mobile collapse |
 | `components-and-motion.md` | `system`, `polish`: component props, `@skiper-ui`, `@vengeanceui`, `sculta` |
-| `audit-lessons.md` | `audit-smart`, `audit`: recurring failures checked by `audit-gate.mjs` |
+| `audit-lessons.md` | `audit-smart`, `audit`: recurring failures to look for in step 6 |
 | `extraction-log.md` | `extract`, `explore`: prior extracted refs & `antialgorithm` moves |
-| `benchmarks.md` / `.jsonl` | Performance & token metrics recorded by `benchmark.mjs --record` |
+| `builds.json` | Written by `eye.mjs --save`: what each finished page looked like, so the next one differs |
 
 ---
 

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel horse restoration and repainting, Lancaster PA</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Alegreya+Sans:ital,wght@0,400;0,500;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#07505a;--deep:#052f38;--red:#c4321f;--yellow:#f2b628;--white:#fff8e6;--line:#e9c46a;--black:#170d0a;--disp:'Rozha One',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blue);color:var(--white);font:400 19px/1.55 'Alegreya Sans',system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--yellow);color:var(--black)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:22px}
+p{max-width:62ch;text-wrap:pretty}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.gilt{color:var(--yellow);text-shadow:1px 1px 0 #8a4a0c,2px 2px 0 #8a4a0c,3px 3px 0 var(--black),4px 4px 0 var(--black),5px 5px 0 var(--black)}
+nav.wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+nav strong{font:400 1.25rem/1.2 var(--disp)}
+.btn{display:inline-block;font:800 1.05rem 'Alegreya Sans',sans-serif;background:var(--red);color:var(--white);border:0;border-radius:40px;padding:15px 28px;text-decoration:none;cursor:pointer;box-shadow:0 0 0 3px var(--black),0 0 0 6px var(--line),0 8px 14px 3px #0005;transition:background .2s,translate .2s}
+.btn:hover{background:#a82412;translate:0 -2px}
+nav .btn{padding:10px 20px;white-space:nowrap}
+.scallop{height:26px;background:radial-gradient(circle at 24px 0,var(--red) 23px,var(--line) 24px 26px,transparent 27px) 0 0/48px 26px repeat-x}
+.awning{height:22px;background:repeating-linear-gradient(90deg,var(--red) 0 48px,var(--white) 48px 96px)}
+header.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:24px;padding-bottom:64px}
+h1{font-size:clamp(3.1rem,6.2vw,5.6rem);margin-bottom:26px}
+.lede{font-size:1.3rem;margin-bottom:32px}
+.terms{margin-top:28px;color:#ffe7ad;font-weight:500}
+figure{min-width:0}
+.stage{position:relative;background:var(--deep);border:3px solid var(--black);border-radius:420px 420px 14px 14px;box-shadow:0 0 0 6px var(--line),0 0 0 10px var(--black),0 22px 40px #0007;overflow:hidden;--pos:52%;aspect-ratio:78/74;touch-action:pan-y;cursor:ew-resize}
+.stage>svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.done{--coat:#f6efdc;--far:#c9bfa6;--dapple:#8fa3a866;--ink:#170d0a;--cloth:#c4321f;--saddle:#123f8c;--gold:#f2b628;--strap:#8d1f16;--jewel:#1fa58a;--brass:#c98a1b;--brasslt:#ffe08a;--floor:#c4321f;--nostril:#c4321f;--mouth:#c4321f;--mane:#e8a91f;--hoof:#3a2418}
+.found{--coat:#b08a61;--far:#7d5f43;--dapple:transparent;--ink:#24160d;--cloth:#77685a;--saddle:#5d4a3c;--gold:#98825c;--strap:#4d382a;--jewel:#6d665a;--brass:#746247;--brasslt:#9d8a68;--floor:#4c3b2e;--nostril:#5a3524;--mouth:#6b4330;--hoof:#4a3526;--mane:#9a7a52;background:#2a2622;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.seam{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:var(--yellow);box-shadow:0 0 0 1px var(--black)}
+.seam b{position:absolute;top:58%;left:50%;translate:-50% -50%;width:52px;height:52px;border-radius:50%;background:var(--yellow);border:3px solid var(--black);display:grid;place-items:center}
+input[type=range]{width:100%;margin-top:26px;accent-color:var(--yellow);height:28px;cursor:ew-resize}
+.ends{display:flex;justify-content:space-between;font-weight:800}
+figcaption{font-size:.95rem;color:#cfe4df;margin-top:6px;text-align:center;margin-inline:auto}
+.band{padding:96px 0}
+.red{background:var(--red)}
+.yellow{background:var(--yellow);color:var(--black)}
+.deep{background:var(--deep)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.hours{font:400 clamp(7rem,17vw,15rem)/.85 var(--disp);color:var(--white);text-shadow:0 0 0 var(--black),4px 4px 0 var(--black),8px 8px 0 var(--black);font-variant-numeric:tabular-nums}
+.ticks{display:grid;grid-template-columns:repeat(14,1fr);gap:8px 6px;margin:34px 0 14px}
+.ticks i{height:44px;background:repeating-linear-gradient(90deg,var(--white) 0 2px,transparent 2px 10%);border-bottom:3px solid var(--yellow)}
+ol{list-style:none;margin-top:8px}
+ol li{padding:20px 0;border-bottom:3px double #ffe7ad99}
+ol h3{font-size:1.75rem;margin-bottom:4px;color:#ffe08a}
+.record{text-align:center}
+.record h2{font-size:clamp(2.8rem,7.4vw,6rem);max-width:15ch;margin:0 auto 26px}
+.record p{margin:0 auto;font-size:1.3rem}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:56px;text-align:left}
+.board{padding:38px;border:3px solid var(--black);outline:3px solid var(--black);outline-offset:9px;box-shadow:inset 0 0 0 6px var(--blue),inset 0 0 0 9px var(--red),0 0 0 9px var(--white);background:var(--white)}
+.board h3{font-size:2.1rem;color:var(--red);margin-bottom:12px}
+.board p{font-size:1.12rem;margin:0}
+.price{font:400 clamp(4.5rem,9vw,7.5rem)/1 var(--disp);margin:6px 0 18px}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:800}
+input:not([type=range]),select,textarea{font:400 1.05rem 'Alegreya Sans',sans-serif;padding:13px 14px;border:3px solid var(--black);border-radius:8px;background:var(--white);color:var(--black);width:100%;caret-color:var(--red)}
+::placeholder{color:#6a5950}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:start;margin:8px 6px}
+#out{display:none;margin-top:30px}
+#out.on{display:block}
+#msg{min-height:190px;margin:10px 0 18px}
+footer.wrap{padding:44px 0;text-align:center}
+footer p{margin:auto}
+@media(max-width:860px){
+.wrap{padding:0 22px}
+header.hero,.split,.boards{grid-template-columns:minmax(0,1fr)}
+header.hero{padding-bottom:48px;gap:34px}
+.stage{margin:0 8px}
+.band{padding:68px 0}
+.split{gap:48px}
+.board{padding:28px}
+.boards{gap:40px;padding:0 9px}
+nav strong{font-size:1.05rem}
+body{font-size:18px}
+.ticks{grid-template-columns:repeat(7,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<!--
+THESIS: the restoration is the pitch: drag across one horse from found to finished. Refuses the photo-grid portfolio.
+OWN-WORLD: showman's sign-writing. Peacock blue, vermilion, chrome yellow, lined boards, scalloped valance, fat-face lettering.
+STORY: see the change, learn the labour, trust the record, send an enquiry.
+FIRST VIEWPORT: headline and enquire button left; arched bay with wipeable horse right.
+FORM: fairground sign-writer's painted boards, candidate 4; seed 1549d448.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<svg width="0" height="0" style="position:absolute"><defs><clipPath id="bodyclip"><path d="M505 318C462 340 405 350 355 338C315 318 262 308 232 340C200 372 196 420 222 452C250 486 300 470 345 456C400 470 470 472 520 462C565 462 602 440 610 398C614 350 628 312 646 278C668 272 694 270 712 284C728 302 756 302 764 280C772 262 758 244 742 224C722 196 704 168 676 146C672 124 674 104 668 90C652 100 640 120 638 138C590 160 548 200 530 252C522 282 518 302 505 318Z"/></clipPath><clipPath id="allclip"><path d="M505 318C462 340 405 350 355 338C315 318 262 308 232 340C200 372 196 420 222 452C250 486 300 470 345 456C400 470 470 472 520 462C565 462 602 440 610 398C614 350 628 312 646 278C668 272 694 270 712 284C728 302 756 302 764 280C772 262 758 244 742 224C722 196 704 168 676 146C672 124 674 104 668 90C652 100 640 120 638 138C590 160 548 200 530 252C522 282 518 302 505 318Z"/><path d="M232 392C204 448 236 494 214 540C208 566 228 592 226 624L210 652L266 652L254 622C254 592 244 568 258 548C290 510 346 486 350 420Z"/><path d="M522 418C530 470 546 500 540 534C534 552 542 592 540 624L526 652L584 652L566 622C562 592 560 562 568 542C566 504 598 470 598 420Z"/><path d="M556 420C578 466 610 494 648 505C668 512 662 528 656 542L636 588L620 598L646 632L684 614L668 598C682 572 700 548 700 520C700 494 682 486 662 472C636 452 618 424 610 382Z"/><path d="M238 340C180 308 112 346 112 416C112 468 140 494 112 540C98 562 72 566 52 556C66 600 130 608 170 570C214 528 184 478 182 438C180 398 206 372 246 384Z"/></clipPath><g id="horse" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(62 -6)"><path fill="var(--far)" d="M232 392C204 448 236 494 214 540C208 566 228 592 226 624L210 652L266 652L254 622C254 592 244 568 258 548C290 510 346 486 350 420Z"/><path fill="var(--hoof)" d="M210 652L222 626L254 626L266 652Z"/></g>
+<g transform="translate(-58 -4)"><path fill="var(--far)" d="M522 418C530 470 546 500 540 534C534 552 542 592 540 624L526 652L584 652L566 622C562 592 560 562 568 542C566 504 598 470 598 420Z"/><path fill="var(--hoof)" d="M527 652L539 626L571 626L583 652Z"/></g>
+<path fill="var(--mane)" d="M238 340C180 308 112 346 112 416C112 468 140 494 112 540C98 562 72 566 52 556C66 600 130 608 170 570C214 528 184 478 182 438C180 398 206 372 246 384Z"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M230 352C170 340 130 380 134 430C138 478 160 500 140 548"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M232 366C190 362 156 396 162 444C170 496 184 526 138 576"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M128 392C118 450 150 478 128 530C116 556 96 570 72 568"/>
+<path fill="var(--coat)" d="M232 392C204 448 236 494 214 540C208 566 228 592 226 624L210 652L266 652L254 622C254 592 244 568 258 548C290 510 346 486 350 420Z"/><path fill="var(--hoof)" d="M210 652L222 626L254 626L266 652Z"/>
+<path fill="var(--coat)" d="M556 420C578 466 610 494 648 505C668 512 662 528 656 542L636 588L620 598L646 632L684 614L668 598C682 572 700 548 700 520C700 494 682 486 662 472C636 452 618 424 610 382Z"/><path fill="var(--hoof)" d="M620 598L646 632L684 614L668 598L646 586Z"/>
+<path fill="var(--coat)" d="M522 418C530 470 546 500 540 534C534 552 542 592 540 624L526 652L584 652L566 622C562 592 560 562 568 542C566 504 598 470 598 420Z"/><path fill="var(--hoof)" d="M527 652L539 626L571 626L583 652Z"/>
+<path fill="var(--coat)" d="M505 318C462 340 405 350 355 338C315 318 262 308 232 340C200 372 196 420 222 452C250 486 300 470 345 456C400 470 470 472 520 462C565 462 602 440 610 398C614 350 628 312 646 278C668 272 694 270 712 284C728 302 756 302 764 280C772 262 758 244 742 224C722 196 704 168 676 146C672 124 674 104 668 90C652 100 640 120 638 138C590 160 548 200 530 252C522 282 518 302 505 318Z"/>
+<g clip-path="url(#bodyclip)" fill="var(--dapple)" stroke="none"><circle cx="390" cy="363" r="12"/><circle cx="558" cy="337" r="5"/><circle cx="499" cy="349" r="9"/><circle cx="523" cy="339" r="7"/><circle cx="244" cy="347" r="12"/><circle cx="439" cy="342" r="7"/><circle cx="271" cy="433" r="5"/><circle cx="514" cy="356" r="7"/><circle cx="547" cy="340" r="12"/><circle cx="250" cy="381" r="5"/><circle cx="510" cy="359" r="9"/><circle cx="439" cy="361" r="5"/><circle cx="517" cy="403" r="7"/><circle cx="277" cy="373" r="9"/><circle cx="274" cy="341" r="5"/><circle cx="541" cy="377" r="12"/><circle cx="573" cy="434" r="9"/><circle cx="463" cy="441" r="9"/><circle cx="378" cy="388" r="7"/><circle cx="582" cy="387" r="5"/><circle cx="519" cy="401" r="12"/><circle cx="400" cy="439" r="9"/><circle cx="536" cy="343" r="5"/><circle cx="487" cy="432" r="7"/><circle cx="400" cy="363" r="12"/><circle cx="440" cy="335" r="5"/><circle cx="510" cy="405" r="9"/><circle cx="580" cy="414" r="12"/><circle cx="521" cy="441" r="5"/><circle cx="272" cy="394" r="12"/><circle cx="581" cy="341" r="5"/><circle cx="599" cy="404" r="12"/><circle cx="370" cy="423" r="9"/><circle cx="236" cy="443" r="9"/><circle cx="311" cy="354" r="12"/><circle cx="255" cy="380" r="9"/><circle cx="291" cy="388" r="12"/><circle cx="425" cy="452" r="5"/><circle cx="310" cy="439" r="12"/><circle cx="506" cy="396" r="7"/><circle cx="445" cy="396" r="12"/><circle cx="408" cy="422" r="7"/><circle cx="302" cy="346" r="7"/><circle cx="302" cy="384" r="7"/><circle cx="231" cy="449" r="7"/><circle cx="359" cy="397" r="5"/><circle cx="299" cy="432" r="9"/><circle cx="537" cy="406" r="7"/><circle cx="578" cy="338" r="12"/><circle cx="573" cy="425" r="12"/><circle cx="429" cy="425" r="5"/><circle cx="471" cy="427" r="5"/><circle cx="322" cy="342" r="7"/><circle cx="450" cy="366" r="5"/><circle cx="399" cy="338" r="5"/><circle cx="225" cy="363" r="5"/><circle cx="411" cy="331" r="5"/><circle cx="331" cy="421" r="7"/><circle cx="549" cy="389" r="9"/><circle cx="533" cy="418" r="12"/><circle cx="287" cy="354" r="12"/><circle cx="463" cy="447" r="12"/><circle cx="384" cy="346" r="7"/><circle cx="277" cy="412" r="9"/><circle cx="470" cy="366" r="5"/><circle cx="330" cy="417" r="7"/><circle cx="578" cy="331" r="9"/><circle cx="554" cy="348" r="9"/><circle cx="490" cy="418" r="7"/><circle cx="407" cy="382" r="9"/><circle cx="593" cy="366" r="4"/><circle cx="595" cy="312" r="8"/><circle cx="594" cy="261" r="8"/><circle cx="628" cy="301" r="8"/><circle cx="568" cy="217" r="6"/><circle cx="625" cy="276" r="4"/><circle cx="609" cy="324" r="8"/><circle cx="609" cy="303" r="4"/><circle cx="593" cy="236" r="4"/><circle cx="625" cy="260" r="6"/><circle cx="591" cy="333" r="8"/><circle cx="565" cy="332" r="8"/><circle cx="609" cy="374" r="4"/><circle cx="580" cy="309" r="8"/><circle cx="590" cy="332" r="4"/><circle cx="620" cy="372" r="6"/><circle cx="576" cy="311" r="6"/><circle cx="616" cy="231" r="8"/><circle cx="585" cy="253" r="4"/><circle cx="568" cy="248" r="8"/><circle cx="624" cy="377" r="4"/><circle cx="625" cy="378" r="6"/></g>
+<path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M258 366C300 372 322 410 312 456M548 372C524 396 526 430 548 456M650 280C636 260 640 236 660 224M232 560C240 556 246 552 250 546"/>
+<!-- head -->
+<path fill="var(--coat)" d="M646 130C640 104 648 84 660 74C668 92 670 110 664 130Z"/>
+<path fill="var(--ink)" stroke="none" d="M684 186C694 176 710 182 712 192C702 200 690 198 684 186Z"/><circle cx="700" cy="189" r="2.6" fill="#fff" stroke="none"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M678 178C692 166 712 172 718 188"/>
+<ellipse cx="748" cy="260" rx="7" ry="11" transform="rotate(-30 748 260)" fill="var(--nostril)"/>
+<path fill="var(--mouth)" d="M712 284C726 280 746 280 760 284C750 298 728 300 712 284Z"/>
+<path fill="#fbf3dc" stroke-width="1.5" d="M724 283L728 290L734 284L740 290L746 283Z"/>
+<!-- bridle -->
+<g fill="none" stroke="var(--strap)" stroke-width="11"><path d="M652 134C668 170 692 224 726 272"/><path d="M684 154C668 184 650 200 628 214"/><path d="M706 248L752 232"/></g>
+<path fill="none" stroke="var(--strap)" stroke-width="7" d="M722 276C650 330 560 310 474 312"/>
+<!-- mane -->
+<path fill="var(--mane)" d="M668 128C622 112 580 140 566 176C590 160 614 158 632 162C598 172 556 204 548 246C568 222 592 212 614 210C580 232 548 262 546 302C560 280 580 268 598 266C570 288 548 318 512 326C478 334 470 312 484 296C488 312 502 312 512 300C528 276 510 252 526 222C540 192 520 176 544 150C570 122 620 102 668 128Z"/><path fill="var(--mane)" d="M668 128C690 134 700 156 690 172C684 160 674 156 666 158C672 146 660 136 646 136Z"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M650 128C604 130 570 156 552 196"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M618 164C578 180 544 212 536 260"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M596 212C562 232 532 268 526 306"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M584 268C556 290 528 316 494 318"/><path fill="none" stroke-width="2.5" stroke-opacity=".6" d="M640 118C600 116 562 142 552 164"/>
+<!-- breast collar -->
+<path fill="none" stroke="var(--strap)" stroke-width="20" d="M506 352C528 414 570 424 610 388"/>
+<g fill="var(--jewel)" stroke="var(--gold)" stroke-width="3"><circle cx="518" cy="382" r="8"/><circle cx="545" cy="407" r="8"/><circle cx="578" cy="408" r="8"/></g>
+<!-- blanket -->
+<path fill="var(--cloth)" d="M342 336C380 350 440 346 496 322C508 356 512 390 506 422Q486 440 470 420Q452 448 430 424Q410 452 388 426Q368 446 348 418C336 392 332 364 342 336Z"/>
+<path fill="none" stroke="var(--gold)" stroke-width="6" d="M350 348C390 362 442 358 494 336M347 405Q368 432 388 411Q410 437 430 409Q452 433 470 405Q486 423 503 406"/>
+<path fill="none" stroke="var(--strap)" stroke-width="13" d="M424 446L430 466"/>
+<path fill="var(--saddle)" d="M352 336C356 304 372 296 386 318C406 332 446 330 468 308C478 290 496 292 498 314C494 340 482 352 470 356C466 378 450 392 428 392C404 392 392 374 390 354C374 354 358 348 352 336Z"/>
+<circle cx="428" cy="366" r="13" fill="var(--gold)"/><circle cx="428" cy="366" r="5" fill="var(--jewel)"/>
+<g fill="var(--gold)"><path d="M240 356C268 330 306 332 330 346C304 344 292 356 296 372C280 356 260 352 240 356Z"/><circle cx="300" cy="372" r="11"/></g>
+</g></defs></svg>
+<div class="awning"></div>
+<nav class="wrap"><strong>Carousel Horse Restoration<br>Lancaster, Pennsylvania</strong><a class="btn" href="#enquire">Enquire</a></nav>
+<main>
+<header class="hero wrap">
+<div>
+<h1 class="gilt">Old wood.<br>Full gallop.</h1>
+<p class="lede">I restore and repaint vintage fairground carousel horses for museum collections and private owners, and have done for 31 years.</p>
+<a class="btn" href="#enquire">Enquire about a commission</a>
+<p class="terms">Commissions start at $6,800. The waitlist opens March 2027.</p>
+</div>
+<figure>
+<div class="stage" id="stage" role="img" aria-label="Illustration of a carousel stander horse, half as found with flaking paint and open seams, half restored in dapple white with gilded mane">
+<svg class="done" viewBox="20 0 780 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M20 654H800V682H20Z" fill="var(--floor)" stroke="var(--ink)" stroke-width="3"/><path d="M90 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M160 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M230 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M300 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M370 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M440 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M510 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M580 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M650 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M720 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M790 654V682" stroke="var(--ink)" stroke-width="2"/><rect x="445" y="6" width="20" height="668" fill="var(--brass)" stroke="var(--ink)" stroke-width="3"/><path d="M446 36L464 14" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 66L464 44" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 96L464 74" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 126L464 104" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 156L464 134" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 186L464 164" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 216L464 194" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 246L464 224" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 276L464 254" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 306L464 284" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 336L464 314" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 366L464 344" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 396L464 374" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 426L464 404" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 456L464 434" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 486L464 464" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 516L464 494" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 546L464 524" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 576L464 554" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 606L464 584" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 636L464 614" stroke="var(--brasslt)" stroke-width="6"/><circle cx="455" cy="10" r="15" fill="var(--brass)" stroke="var(--ink)" stroke-width="3"/><use href="#horse"/></svg><svg class="found" viewBox="20 0 780 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M20 654H800V682H20Z" fill="var(--floor)" stroke="var(--ink)" stroke-width="3"/><path d="M90 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M160 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M230 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M300 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M370 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M440 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M510 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M580 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M650 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M720 654V682" stroke="var(--ink)" stroke-width="2"/><path d="M790 654V682" stroke="var(--ink)" stroke-width="2"/><rect x="445" y="6" width="20" height="668" fill="var(--brass)" stroke="var(--ink)" stroke-width="3"/><path d="M446 36L464 14" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 66L464 44" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 96L464 74" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 126L464 104" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 156L464 134" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 186L464 164" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 216L464 194" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 246L464 224" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 276L464 254" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 306L464 284" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 336L464 314" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 366L464 344" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 396L464 374" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 426L464 404" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 456L464 434" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 486L464 464" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 516L464 494" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 546L464 524" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 576L464 554" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 606L464 584" stroke="var(--brasslt)" stroke-width="6"/><path d="M446 636L464 614" stroke="var(--brasslt)" stroke-width="6"/><circle cx="455" cy="10" r="15" fill="var(--brass)" stroke="var(--ink)" stroke-width="3"/><use href="#horse"/><g clip-path="url(#allclip)"><g opacity=".85"><path fill="#8f4a39" d="M499 430L504 433L495 434L484 433L481 430L491 425L495 424L502 423Z"/><path fill="#a9b4a2" d="M702 331L693 344L680 339L672 341L653 331L665 318L680 323L695 325Z"/><path fill="#a9b4a2" d="M402 499L400 514L381 509L375 505L362 499L360 493L381 476L397 492Z"/><path fill="#c9bd97" d="M475 410L456 421L446 433L424 426L432 410L433 400L446 392L460 402Z"/><path fill="#c9bd97" d="M631 212L622 216L616 219L607 215L602 212L608 208L616 201L622 207Z"/><path fill="#c9bd97" d="M385 197L388 201L378 210L367 201L353 197L361 192L378 191L393 191Z"/><path fill="#8f4a39" d="M646 366L643 373L634 373L621 371L615 366L630 362L634 355L640 361Z"/><path fill="#a9b4a2" d="M471 155L463 164L447 169L431 167L436 155L431 146L447 147L457 146Z"/><path fill="#c9bd97" d="M398 159L401 169L392 166L383 167L377 159L382 149L392 151L398 154Z"/><path fill="#8f4a39" d="M650 511L644 514L641 520L636 514L636 511L631 505L641 506L646 506Z"/><path fill="#8f4a39" d="M356 378L359 381L352 385L349 381L350 378L348 375L352 373L354 376Z"/><path fill="#a9b4a2" d="M294 354L294 356L288 361L285 359L279 354L281 349L288 350L294 352Z"/><path fill="#8a5a35" d="M601 508L604 522L590 528L574 523L565 508L580 503L590 495L597 494Z"/><path fill="#a9b4a2" d="M562 159L542 174L536 175L521 172L526 159L526 153L536 140L546 145Z"/><path fill="#8a5a35" d="M475 345L474 350L467 348L464 348L457 345L461 343L467 341L474 340Z"/><path fill="#8a5a35" d="M378 512L382 528L363 524L356 522L348 512L349 496L363 499L384 497Z"/><path fill="#a9b4a2" d="M524 196L518 202L512 201L508 200L502 196L506 193L512 187L518 190Z"/><path fill="#8a5a35" d="M399 342L399 348L391 358L384 346L372 342L386 335L391 336L407 332Z"/><path fill="#a9b4a2" d="M368 202L366 205L358 207L355 205L347 202L351 198L358 194L363 197Z"/><path fill="#a9b4a2" d="M610 360L608 370L589 374L581 369L575 360L572 349L589 350L602 349Z"/><path fill="#a9b4a2" d="M305 479L310 485L300 485L290 484L289 479L295 473L300 472L310 475Z"/><path fill="#a9b4a2" d="M613 361L608 368L598 370L580 366L581 361L581 355L598 352L608 353Z"/><path fill="#c9bd97" d="M653 161L659 166L649 164L643 168L636 161L638 157L649 157L656 155Z"/><path fill="#8a5a35" d="M261 432L263 434L258 440L252 436L252 432L255 429L258 429L262 427Z"/><path fill="#a9b4a2" d="M242 425L228 435L220 436L210 429L207 425L215 420L220 413L225 420Z"/><path fill="#8a5a35" d="M700 339L699 344L688 343L681 348L682 339L682 331L688 330L694 330Z"/><path fill="#a9b4a2" d="M549 403L545 406L534 414L531 406L522 403L525 399L534 393L540 400Z"/><path fill="#a9b4a2" d="M306 318L309 321L299 325L292 323L292 318L293 313L299 313L312 314Z"/><path fill="#c9bd97" d="M617 308L616 318L608 319L592 317L588 308L594 300L608 296L625 303Z"/><path fill="#8f4a39" d="M609 182L613 186L597 195L581 188L578 182L583 170L597 167L603 172Z"/><path fill="#8a5a35" d="M632 347L617 354L612 361L605 355L604 347L599 340L612 336L621 341Z"/><path fill="#8f4a39" d="M350 358L347 361L341 361L338 363L336 358L332 352L341 354L346 352Z"/><path fill="#8f4a39" d="M609 425L602 428L597 430L591 428L591 425L588 422L597 420L601 420Z"/><path fill="#a9b4a2" d="M553 387L556 392L549 390L545 389L545 387L544 382L549 380L554 384Z"/><path fill="#a9b4a2" d="M279 476L275 482L269 489L256 482L262 476L255 471L269 468L284 467Z"/><path fill="#a9b4a2" d="M443 201L435 211L423 210L404 211L408 201L408 189L423 195L439 189Z"/><path fill="#8f4a39" d="M432 357L420 360L415 366L408 365L409 357L410 349L415 348L427 349Z"/><path fill="#8f4a39" d="M297 328L294 334L289 342L275 334L269 328L274 322L289 316L294 319Z"/><path fill="#8f4a39" d="M561 263L553 272L542 281L535 270L532 263L526 257L542 246L556 253Z"/><path fill="#c9bd97" d="M294 349L285 358L275 362L260 358L258 349L260 339L275 331L292 340Z"/><path fill="#8f4a39" d="M638 392L640 397L629 404L624 402L621 392L613 383L629 380L639 379Z"/><path fill="#8f4a39" d="M234 183L234 190L228 187L220 190L224 183L220 180L228 178L237 180Z"/><path fill="#8a5a35" d="M336 453L329 458L321 464L314 459L310 453L314 444L321 439L335 446Z"/><path fill="#a9b4a2" d="M365 424L354 432L344 434L338 430L325 424L335 415L344 405L361 411Z"/><path fill="#c9bd97" d="M595 150L596 153L590 153L585 154L587 150L585 147L590 145L594 147Z"/><path fill="#8f4a39" d="M330 337L338 349L319 345L311 349L305 337L298 332L319 317L334 326Z"/><path fill="#8a5a35" d="M345 234L346 236L342 240L340 237L333 234L339 230L342 229L348 232Z"/><path fill="#c9bd97" d="M258 303L252 307L247 308L240 305L239 303L239 300L247 300L254 298Z"/><path fill="#c9bd97" d="M594 176L590 186L579 184L565 186L572 176L573 166L579 169L584 166Z"/><path fill="#8f4a39" d="M682 349L680 360L665 364L654 357L650 349L660 337L665 333L679 342Z"/><path fill="#a9b4a2" d="M508 237L512 240L504 246L501 240L493 237L501 234L504 228L508 229Z"/><path fill="#a9b4a2" d="M674 514L671 518L665 530L651 526L646 514L659 509L665 506L674 506Z"/><path fill="#a9b4a2" d="M400 281L409 290L394 291L387 290L375 281L384 277L394 276L405 272Z"/><path fill="#a9b4a2" d="M519 297L515 304L509 304L505 304L494 297L501 289L509 289L513 290Z"/><path fill="#8f4a39" d="M483 234L476 241L470 238L465 237L457 234L462 230L470 228L475 230Z"/><path fill="#8f4a39" d="M428 472L419 480L409 477L399 479L391 472L400 467L409 461L415 467Z"/><path fill="#c9bd97" d="M463 479L462 488L451 490L437 487L437 479L445 469L451 465L465 475Z"/><path fill="#a9b4a2" d="M330 346L324 351L315 354L311 349L307 346L309 339L315 339L323 341Z"/><path fill="#8f4a39" d="M353 459L363 470L346 473L329 469L326 459L332 449L346 451L352 451Z"/><path fill="#c9bd97" d="M549 508L541 514L536 517L530 510L523 508L529 502L536 503L539 502Z"/><path fill="#a9b4a2" d="M248 278L257 285L234 299L220 286L214 278L214 269L234 258L248 261Z"/><path fill="#8f4a39" d="M426 413L422 416L415 416L412 420L405 413L408 410L415 407L425 406Z"/><path fill="#8a5a35" d="M457 258L461 264L451 266L446 266L442 258L441 251L451 252L459 255Z"/><path fill="#8a5a35" d="M412 267L411 275L396 280L383 273L380 267L387 259L396 253L401 262Z"/><path fill="#8a5a35" d="M264 193L259 202L244 198L228 202L234 193L238 187L244 184L250 182Z"/><path fill="#8f4a39" d="M536 502L534 508L527 509L521 507L520 502L521 499L527 498L533 500Z"/><path fill="#8a5a35" d="M691 223L693 236L678 235L661 233L663 223L666 207L678 214L689 211Z"/><path fill="#a9b4a2" d="M547 173L537 183L527 181L518 178L519 173L518 163L527 157L535 167Z"/><path fill="#c9bd97" d="M509 176L507 183L498 186L482 185L479 176L490 170L498 164L511 172Z"/><path fill="#8a5a35" d="M500 443L496 448L494 450L492 447L487 443L491 439L494 436L496 441Z"/><path fill="#8a5a35" d="M545 239L541 242L535 242L526 242L528 239L526 236L535 236L542 234Z"/><path fill="#a9b4a2" d="M478 440L489 451L469 454L463 449L447 440L447 430L469 431L486 433Z"/><path fill="#8f4a39" d="M542 157L542 171L535 175L528 161L513 157L519 151L535 140L551 144Z"/><path fill="#a9b4a2" d="M391 471L388 479L365 490L359 476L340 471L358 462L365 461L386 460Z"/><path fill="#a9b4a2" d="M394 338L396 344L376 347L358 347L351 338L367 326L376 328L391 327Z"/></g><g fill="none" stroke="#3b2616" stroke-width="1.3" opacity=".55"><path d="M180 150C320 136 470 166 780 144"/><path d="M180 167C320 153 470 183 780 161"/><path d="M180 184C320 170 470 200 780 178"/><path d="M180 201C320 187 470 217 780 195"/><path d="M180 218C320 204 470 234 780 212"/><path d="M180 235C320 221 470 251 780 229"/><path d="M180 252C320 238 470 268 780 246"/><path d="M180 269C320 255 470 285 780 263"/><path d="M180 286C320 272 470 302 780 280"/><path d="M180 303C320 289 470 319 780 297"/><path d="M180 320C320 306 470 336 780 314"/><path d="M180 337C320 323 470 353 780 331"/><path d="M180 354C320 340 470 370 780 348"/><path d="M180 371C320 357 470 387 780 365"/><path d="M180 388C320 374 470 404 780 382"/><path d="M180 405C320 391 470 421 780 399"/><path d="M180 422C320 408 470 438 780 416"/><path d="M180 439C320 425 470 455 780 433"/><path d="M180 456C320 442 470 472 780 450"/><path d="M180 473C320 459 470 489 780 467"/><path d="M180 490C320 476 470 506 780 484"/><path d="M180 507C320 493 470 523 780 501"/><path d="M180 524C320 510 470 540 780 518"/><path d="M180 541C320 527 470 557 780 535"/><path d="M180 558C320 544 470 574 780 552"/><path d="M180 575C320 561 470 591 780 569"/><path d="M180 592C320 578 470 608 780 586"/><path d="M180 609C320 595 470 625 780 603"/><path d="M180 626C320 612 470 642 780 620"/></g><path fill="none" stroke="#1b0f08" stroke-width="3.5" d="M300 320L312 470M520 250L600 300M230 420C360 408 470 424 610 404M538 540L566 544"/></g></svg>
+<div class="seam"><b><svg viewBox="0 0 28 16" style="position:static;width:28px" fill="none" stroke="#170d0a" stroke-width="3"><path d="M9 2L3 8l6 6M19 2l6 6-6 6"/></svg></b></div>
+</div>
+<input type="range" id="wipe" min="0" max="100" value="52" aria-label="Wipe between the horse as found and as restored">
+<div class="ends"><span>As found</span><span>As restored</span></div>
+<figcaption>A drawn illustration of the change, not a photograph of a particular figure.</figcaption>
+</figure>
+</header>
+<div class="scallop" style="rotate:180deg"></div>
+<section class="band red">
+<div class="wrap split">
+<div>
+<div class="hours">420</div>
+<h2>hours on one 1912 Dentzel stander</h2>
+<div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p>Each stroke above is one hour. At forty hours a week, that is more than ten weeks at the bench for a single horse.</p>
+</div>
+<ol>
+<li><h3>Read the horse</h3><p>Look before touching: old paint, earlier repairs, loose joints and missing carving, all noted and photographed.</p></li>
+<li><h3>Uncover</h3><p>Take back later layers with care, keeping watch for original colour and lining underneath.</p></li>
+<li><h3>Mend the wood</h3><p>Close seams, secure joints and carve what has been lost so it sits with the original hand.</p></li>
+<li><h3>Paint, line and gild</h3><p>Build the coat, pick out the trappings, lay leaf where it belongs and varnish to protect it.</p></li>
+</ol>
+</div>
+</section>
+<section class="band deep record">
+<div class="wrap">
+<h2 class="gilt">More than 140 figures back on their feet</h2>
+<p>Thirty-one years of work from a studio in Lancaster, PA.</p>
+<div class="boards" style="color:var(--black)">
+<div class="board"><h3>For museum curators</h3><p>Tell me the figure's history, your conservation standards and what must stay untouched. We can settle how far to go, and what record you need, before any paint moves.</p></div>
+<div class="board"><h3>For private collectors</h3><p>Tell me whether you want the surviving paint conserved or the horse repainted in full colour, and where it will live. The two are different jobs, and worth choosing deliberately.</p></div>
+</div>
+</div>
+</section>
+<div class="awning"></div>
+<section class="band yellow" id="enquire">
+<div class="wrap split">
+<div>
+<h2>Bring me your horse</h2>
+<p>Commissions start at</p>
+<div class="price">$6,800</div>
+<p><strong>The waitlist opens March 2027.</strong> Send a few details now: what the figure is, what state it is in and what you hope for it.</p>
+</div>
+<div>
+<form id="form">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Your email<input name="email" type="email" required autocomplete="email"></label>
+<label>You are<select name="who"><option>A museum curator</option><option>A private collector</option><option>Someone else</option></select></label>
+<label>About the figure<textarea name="about" required placeholder="Maker and date if known, size, condition"></textarea></label>
+<button class="btn">Prepare my enquiry</button>
+</form>
+<div id="out" aria-live="polite">
+<h3>Your enquiry is written, not yet sent</h3>
+<textarea id="msg" aria-label="Your enquiry text"></textarea>
+<button class="btn" id="copy" type="button">Copy the text</button>
+<p id="note" style="margin-top:18px"></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap"><p>Carousel horse restoration and repainting. Lancaster, Pennsylvania.</p></footer>
+<script>
+// Studio owner: put your address here to switch on one-click email.
+const STUDIO_EMAIL='';
+const $=id=>document.getElementById(id),stage=$('stage'),wipe=$('wipe');
+let touched=false;
+function set(v){v=Math.max(0,Math.min(100,v));stage.style.setProperty('--pos',v+'%');wipe.value=v}
+wipe.addEventListener('input',()=>{touched=true;set(+wipe.value)});
+function at(e){const r=stage.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+stage.addEventListener('pointerdown',e=>{touched=true;stage.setPointerCapture(e.pointerId);at(e)});
+stage.addEventListener('pointermove',e=>{if(stage.hasPointerCapture(e.pointerId))at(e)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let t0;requestAnimationFrame(function run(t){t0??=t;const p=Math.min(1,(t-t0)/2200);if(touched)return;set(96-44*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(run)})}
+$('form').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+ const text=`Commission enquiry\n\nName: ${d.get('name')}\nEmail: ${d.get('email')}\nI am: ${d.get('who')}\n\nAbout the figure:\n${d.get('about')}`;
+ $('msg').value=text;$('out').classList.add('on');
+ $('note').textContent=STUDIO_EMAIL?'Your email app should open with this text ready to send.':'The studio email address has not been added to this page yet. Copy the text and send it to the studio.';
+ if(STUDIO_EMAIL)location.href=`mailto:${STUDIO_EMAIL}?subject=Commission%20enquiry&body=${encodeURIComponent(text)}`});
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('msg').value);e.target.textContent='Copied'}catch{$('msg').select();e.target.textContent='Selected: press Ctrl or Cmd + C'}});
+</script>
+</body>
+</html>

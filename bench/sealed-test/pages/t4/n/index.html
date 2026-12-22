@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hullwise: boat bottom cleaning at your slip, Puget Sound</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#c9d8d6;--ink:#08231f;--sea:#0d5c4d;--deep:#063a32;--paint:#b83a22;--gear:#ffd21f;--foam:#f2fbf7}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.5 Archivo,system-ui,sans-serif;background:var(--deep);color:var(--foam);overflow-x:hidden}
+h1,h2,.num{font-stretch:125%;font-weight:900;line-height:.92;letter-spacing:-.02em}
+a,button,input,select{font:inherit}
+:focus-visible{outline:4px solid var(--gear);outline-offset:3px}
+.top{position:relative;height:max(100svh,780px);max-height:1000px;overflow:hidden;background:var(--sky)}
+canvas#boat{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.head{position:absolute;z-index:1;left:4vw;top:20px;color:var(--ink);pointer-events:none}
+.brand{font-stretch:125%;font-weight:800;font-size:20px;margin-bottom:22px}
+h1{font-size:clamp(40px,4.1vw,64px)}
+.sub{margin-top:14px;font-weight:600;font-size:19px;max-width:34em}
+.length{position:absolute;z-index:1;left:4vw;bottom:34px;width:28vw}
+.length label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:19px}
+output.ft{font:900 44px/1 Archivo;font-stretch:125%;color:var(--gear)}
+input[type=range]{width:100%;height:48px;accent-color:var(--gear)}
+.hint{font-size:15px}
+.price{position:absolute;z-index:1;right:4vw;bottom:34px;display:flex;align-items:center;gap:26px}
+.num{font-size:clamp(56px,6.6vw,104px);color:var(--gear);font-variant-numeric:tabular-nums}
+.price p{font-weight:700}.price .alt{font-weight:400;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;background:var(--gear);color:var(--ink);font-weight:800;font-size:20px;border:0;border-radius:40px;text-decoration:none;cursor:pointer}
+section{padding:90px 4vw;position:relative}
+h2{font-size:clamp(38px,6vw,92px);margin-bottom:22px}
+.report{background:var(--sea)}
+.lead{max-width:36em;font-size:20px}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);margin-top:50px;align-items:start}
+figure{background:var(--foam);color:var(--ink);padding:12px 12px 16px;box-shadow:0 18px 30px #0006}
+figure canvas{width:100%;display:block;aspect-ratio:4/3}
+figcaption{font-weight:700;margin-top:10px;line-height:1.3}figcaption span{display:block;font-weight:400;font-size:15px}
+figure:nth-child(1){grid-column:1/6;transform:rotate(-2deg)}
+figure:nth-child(2){grid-column:6/9;margin-top:70px;transform:rotate(2.5deg)}
+figure:nth-child(3){grid-column:9/13;margin-top:24px;transform:rotate(-1deg)}
+.clock{display:flex;align-items:center;gap:14px;margin-top:56px;font-weight:700}
+.clock i{flex:1;border-top:4px dashed var(--gear)}
+.sample{display:inline-block;border:2px solid currentColor;padding:2px 10px;font-size:14px;font-weight:700;margin-top:18px}
+.dock{background:var(--sky);color:var(--ink)}
+.pier{margin:40px 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:0 10px}
+.slip{height:112px;border:8px solid #6d6253;border-top:0;display:flex;align-items:center;justify-content:center}
+.slip:nth-child(-n+7){border:8px solid #6d6253;border-bottom:18px solid #6d6253;border-top:0;transform:scaleY(-1)}
+.slip svg{height:88px}
+form{margin-top:56px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.f{grid-column:span 2;display:flex;flex-direction:column;font-weight:700}
+.f.w{grid-column:span 3}
+input:not([type=range]),select{min-height:54px;border:0;border-bottom:4px solid var(--ink);background:var(--foam);color:var(--ink);padding:0 12px;width:100%;border-radius:0}
+.send{grid-column:1/-1;display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.send .btn{background:var(--paint);color:#fff}
+#total{font-weight:800;font-size:22px}
+#msg{grid-column:1/-1;font-weight:700;min-height:1.5em}
+footer{background:var(--ink);padding:30px 4vw;font-size:15px}
+@media(max-width:1100px){
+.top{height:auto;max-height:none;background:var(--sea);display:flex;flex-direction:column}
+.head{position:static;background:var(--sky);padding:18px 20px 0}
+.brand{margin-bottom:14px}h1{font-size:clamp(38px,8vw,76px)}.sub{font-size:16px;margin-top:10px}
+canvas#boat{position:static;height:400px}
+.length{position:static;width:auto;padding:8px 20px}
+.price{position:static;display:block;padding:14px 20px 30px}.num{font-size:clamp(56px,17vw,120px)}.price .btn{width:100%}
+}
+@media(max-width:760px){
+section{padding:60px 20px}
+.strip{display:block}figure{margin:0 0 26px!important}
+.clock{font-size:15px;gap:8px}
+.pier{gap:0 4px}.slip,.slip:nth-child(-n+7){height:74px;border-width:4px;border-top:0}.slip:nth-child(-n+7){border-bottom-width:9px}.slip svg{height:56px}
+form{display:flex;flex-direction:column}.send .btn{width:100%}
+}
+</style></head><body>
+<header class="top">
+ <div class="head">
+  <p class="brand">Hullwise</p>
+  <h1>We scrub her bottom.<br>She stays in her slip.</h1>
+  <p class="sub">Divers come to your sailboat. No haul-out. First season starts April&nbsp;6.</p>
+ </div>
+ <canvas id="boat" role="img" aria-label="A sailboat seen from the side at the waterline. A diver has scrubbed the front of the hull back to red bottom paint; growth remains toward the stern."></canvas>
+ <div class="length">
+  <label for="len">Your boat <output class="ft" id="ft">34 ft</output></label>
+  <input type="range" id="len" min="20" max="55" value="34">
+  <p class="hint">Slide to your length. Drag across the hull to scrub it.</p>
+ </div>
+ <div class="price">
+  <div class="num" id="mo">$110.50</div>
+  <div><p>a month, at $3.25 per foot</p>
+  <p class="alt">One-off clean: <b id="once">$153.00</b> ($4.50 per foot)</p>
+  <a class="btn" href="#book">Book your first dive</a></div>
+ </div>
+</header>
+<main>
+<section class="report">
+ <h2>You can't see down there.<br>So we send pictures.</h2>
+ <p class="lead">A photo report reaches you within 24 hours of the dive. You read it at home, dry.</p>
+ <div class="clock"><span>Diver at your slip</span><i></i><span>Photos, within 24 hours</span></div>
+ <p class="sample">Sample report. Drawn pictures, not a real boat.</p>
+ <div class="strip">
+  <figure><canvas data-k="keel" width="640" height="480" role="img" aria-label="Sample drawing of a cleaned keel"></canvas><figcaption>Keel, after scrubbing<span>Red paint showing along the leading edge.</span></figcaption></figure>
+  <figure><canvas data-k="prop" width="640" height="480" role="img" aria-label="Sample drawing of a propeller"></canvas><figcaption>Propeller and shaft<span>What a close-up of your running gear could look like.</span></figcaption></figure>
+  <figure><canvas data-k="foul" width="640" height="480" role="img" aria-label="Sample drawing of barnacles before cleaning"></canvas><figcaption>Rudder, before<span>Barnacles and weed, photographed first.</span></figcaption></figure>
+ </div>
+</section>
+<section class="dock" id="book">
+ <h2>14 marinas.<br>Which slip is yours?</h2>
+ <p class="lead">Tell us where she's tied up and when you'd like the first dive, April 6 or later.</p>
+ <div class="pier" id="pier" aria-hidden="true"></div>
+ <form id="f">
+  <label class="f w">Marina<input name="marina" required autocomplete="off"></label>
+  <label class="f w">Slip number<input name="slip" required></label>
+  <label class="f">Boat length (feet)<input id="len2" type="number" min="20" max="55" value="34" required></label>
+  <label class="f">Plan<select id="plan"><option value="3.25">Monthly, $3.25 a foot</option><option value="4.5">One-off, $4.50 a foot</option></select></label>
+  <label class="f">First dive, on or after<input type="date" min="2027-04-06" value="2027-04-06" required></label>
+  <label class="f w">Your name<input autocomplete="name" required></label>
+  <label class="f w">Email<input type="email" autocomplete="email" required></label>
+  <div class="send"><button class="btn">Request this dive</button><p id="total" aria-live="polite"></p></div>
+  <p id="msg" role="status"></p>
+ </form>
+</section>
+</main>
+<footer>Hullwise. In-water hull cleaning for sailboats around Puget Sound. The slider prices boats from 20 to 55 feet.</footer>
+<script>
+const $=s=>document.querySelector(s);
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+let L=34;const cv=$('#boat'),g=cv.getContext('2d');let W,H,wl,x0,bl,dirt,dg,hull,swipe=null;
+function blob(c,x,y,r,col,R){c.fillStyle=col;c.beginPath();for(let i=0;i<9;i++){const a=i/9*6.283,q=r*(.65+R()*.6);c[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}c.fill()}
+function foul(c,x,y,w,h,n,s,R){
+ const cols=['#55651f','#6f7a2a','#3f4d1c','#8a7a35','#4d6b34'];
+ for(let i=0;i<n;i++){c.globalAlpha=.55+R()*.4;blob(c,x+R()*w,y+R()*h,(3+R()*13)*s,cols[R()*5|0],R)}
+ c.globalAlpha=1;
+ for(let i=0;i<n/5;i++){const a=x+R()*w,b=y+R()*h,r=(2+R()*5)*s;blob(c,a,b,r,'#d8d2bc',R);blob(c,a+r*.1,b,r*.4,'#4a4636',R)}
+ c.strokeStyle='#4f6a1e';c.lineCap='round';
+ for(let i=0;i<n/7;i++){const a=x+R()*w,b=y+R()*h;c.lineWidth=(1+R()*3)*s;c.beginPath();c.moveTo(a,b);c.quadraticCurveTo(a+(R()-.3)*24*s,b+18*s,a+(R()-.2)*30*s,b+(18+R()*30)*s);c.stroke()}
+}
+function shape(){
+ const u=bl,d=Math.min((H-wl-(W<=1100?20:180))/.73,u*.55);const P=new Path2D();
+ const X=f=>x0+f*u,Y=f=>wl+f*d;
+ P.moveTo(X(0),Y(-.17));P.lineTo(X(1),Y(-.14));P.lineTo(X(.97),Y(.02));
+ P.bezierCurveTo(X(.8),Y(.2),X(.66),Y(.24),X(.6),Y(.25));
+ P.lineTo(X(.56),Y(.66));P.quadraticCurveTo(X(.57),Y(.73),X(.5),Y(.73));P.lineTo(X(.41),Y(.72));
+ P.lineTo(X(.36),Y(.27));P.bezierCurveTo(X(.22),Y(.24),X(.08),Y(.12),X(0),Y(-.17));P.closePath();
+ P.moveTo(X(.84),Y(.13));P.lineTo(X(.9),Y(.08));P.lineTo(X(.89),Y(.47));P.lineTo(X(.84),Y(.45));P.closePath();
+ return{P,d,X,Y}
+}
+function size(){
+ const r=cv.getBoundingClientRect(),k=Math.min(devicePixelRatio,2);W=r.width;H=r.height;cv.width=W*k;cv.height=H*k;g.setTransform(k,0,0,k,0,0);
+ const small=W<=1100;wl=small?H*.34:Math.max(H*.52,$('.head').offsetHeight+100);
+ bl=W*(small?.8:.5)+W*(small?.14:.4)*(L-20)/35;x0=(W-bl)/2;
+ hull=shape();dirt=document.createElement('canvas');dirt.width=W;dirt.height=H;dg=dirt.getContext('2d');
+ const R=rng(11);dg.save();dg.clip(hull.P);foul(dg,x0,wl,bl,hull.d*.76,Math.round(bl*1.1),small?.6:1,R);
+ dg.globalCompositeOperation='destination-out';dg.beginPath();dg.moveTo(0,0);dg.lineTo(x0+bl*.5,0);
+ for(let y=0;y<=H;y+=24)dg.lineTo(x0+bl*.48+R()*34,y);dg.lineTo(0,H);dg.fill();dg.restore();draw()
+}
+function draw(){
+ const{P,d,X,Y}=hull,R=rng(5),s=W<=1100?.6:1;
+ g.fillStyle='#c9d8d6';g.fillRect(0,0,W,wl);
+ const sea=g.createLinearGradient(0,wl,0,H);sea.addColorStop(0,'#1b8a70');sea.addColorStop(.5,'#0d5c4d');sea.addColorStop(1,'#063a32');g.fillStyle=sea;g.fillRect(0,wl,W,H-wl);
+ g.globalAlpha=.07;g.fillStyle='#fff';for(let i=0;i<7;i++){const a=R()*W;g.beginPath();g.moveTo(a,wl);g.lineTo(a+30+R()*60,wl);g.lineTo(a-90,H);g.lineTo(a-200,H);g.fill()}g.globalAlpha=1;
+ g.strokeStyle='#08231f';g.lineWidth=5*s;g.beginPath();g.moveTo(X(.68),Y(-.17));g.lineTo(X(.68),0);g.stroke();
+ g.lineWidth=1.5;g.beginPath();g.moveTo(X(.01),Y(-.17));g.lineTo(X(.68),W<=1100?0:wl*.3);g.lineTo(X(.99),Y(-.14));g.stroke();
+ g.lineWidth=9*s;g.beginPath();g.moveTo(X(.68),Y(-.28));g.lineTo(X(.96),Y(-.27));g.stroke();
+ g.fillStyle='#b83a22';g.fill(P);
+ g.save();g.clip(P);g.fillStyle='#f2fbf7';g.fillRect(x0,0,bl,wl-3);g.fillStyle='#08231f';g.fillRect(x0,wl-11*s,bl,8*s);
+ const sh=g.createLinearGradient(0,wl,0,Y(.72));sh.addColorStop(0,'#fff2');sh.addColorStop(1,'#0007');g.fillStyle=sh;g.fillRect(x0,wl,bl,d);g.restore();
+ g.drawImage(dirt,0,0,W,H);
+ g.fillStyle='#f2fbf7';g.strokeStyle='#f2fbf7';g.lineWidth=2;g.beginPath();g.moveTo(0,wl);for(let x=0;x<=W;x+=14)g.lineTo(x,wl+Math.sin(x/31)*2+R()*2);g.stroke();
+ /* foot marks along the waterline */
+ g.font=`700 ${W<=1100?14:15}px Archivo,sans-serif`;g.textAlign='center';
+ for(let f=0;f<=L;f++){const x=x0+bl*f/L,five=f%5==0;g.fillRect(x-1,wl+3,2,five?13:6);if(five&&(f<L-2))g.fillText(f?f:'0 ft',x,wl+31)}
+ g.fillText(L+' ft',x0+bl,wl+31);
+ /* diver at the edge of the clean part */
+ const dx=swipe?swipe[0]:X(.52),dy=swipe?swipe[1]:Y(.4),q=W<=1100?.45:bl/1100;
+ g.save();g.translate(dx+38*q,dy+34*q);g.scale(q,q);g.lineCap='round';g.lineJoin='round';
+ const ln=(c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+ ln('#08231f',17,70,38,122,48,160,30);ln('#08231f',17,70,44,112,78,158,80);
+ ln('#ffd21f',13,160,30,196,8);ln('#ffd21f',13,158,80,198,90);
+ ln('#aab8b6',24,30,14,76,26);ln('#08231f',34,20,20,72,42);ln('#08231f',13,26,20,0,-6,-30,-28);
+ g.fillStyle='#ffd21f';g.beginPath();g.ellipse(-36,-32,17,11,.7,0,7);g.fill();
+ g.fillStyle='#08231f';g.beginPath();g.arc(10,6,18,0,7);g.fill();g.fillStyle='#9fe6ee';g.beginPath();g.ellipse(2,0,9,7,.6,0,7);g.fill();
+ g.strokeStyle='#e8fff8';g.lineWidth=2;for(let i=0;i<14;i++){g.beginPath();g.arc(24+R()*44+i*3,-16-i*13,2+R()*7,0,7);g.stroke()}
+ g.restore();
+}
+function scrub(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;swipe=[x,y];dg.save();dg.globalCompositeOperation='destination-out';dg.beginPath();dg.arc(x,y,34,0,7);dg.fill();dg.restore();draw()}
+cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||e.buttons)scrub(e)});cv.addEventListener('pointerdown',scrub);
+const money=n=>'$'+n.toFixed(2);
+function set(v,from){const n=Math.round(+v);if(!(n>=20&&n<=55))return;L=n;
+ $('#ft').textContent=n+' ft';$('#mo').textContent=money(n*3.25);$('#once').textContent=money(n*4.5);
+ if(from!='len')$('#len').value=n;if(from!='len2')$('#len2').value=n;total();swipe=null;size()}
+function total(){const p=+$('#plan').value;$('#total').textContent=`${L} ft × $${p.toFixed(2)} = ${money(L*p)}${p<4?' a month':' once'}`}
+$('#len').oninput=e=>set(e.target.value,'len');$('#len2').oninput=e=>set(e.target.value,'len2');$('#plan').onchange=total;
+$('#f').onsubmit=e=>{e.preventDefault();$('#msg').textContent='Online booking is not connected yet, so nothing was sent and no dive is reserved.'};
+const boat='<svg viewBox="0 0 30 90"><path d="M15 2C27 22 29 50 24 86H6C1 50 3 22 15 2Z" fill="#fff" stroke="#08231f" stroke-width="2"/><path d="M15 30V68" stroke="#08231f" stroke-width="3"/></svg>';
+$('#pier').innerHTML=Array.from({length:14},(_,i)=>`<div class="slip">${boat}</div>`).join('');
+document.querySelectorAll('figure canvas').forEach((c,i)=>{const x=c.getContext('2d'),R=rng(31+i*7),k=c.dataset.k;
+ const bg=x.createLinearGradient(0,0,0,480);bg.addColorStop(0,'#2a9a7c');bg.addColorStop(1,'#06352d');x.fillStyle=bg;x.fillRect(0,0,640,480);
+ const P=new Path2D();
+ if(k=='keel'){P.moveTo(130,0);P.lineTo(560,0);P.lineTo(470,370);P.quadraticCurveTo(440,420,300,400);P.closePath();x.fillStyle='#b83a22';x.fill(P);x.save();x.clip(P);for(let j=0;j<900;j++){x.globalAlpha=.2;blob(x,R()*640,R()*480,2+R()*9,R()<.5?'#7a2314':'#d65b3c',R)}x.restore()}
+ else if(k=='prop'){x.fillStyle='#b83a22';x.fillRect(0,0,640,110);x.strokeStyle='#9aa7a2';x.lineWidth=30;x.beginPath();x.moveTo(40,100);x.lineTo(330,260);x.stroke();for(let j=0;j<3;j++){x.save();x.translate(345,268);x.rotate(j*2.094+.4);x.fillStyle=['#c99a4b','#a87b34','#dbb368'][j];x.beginPath();x.ellipse(0,-88,48,92,.35,0,7);x.fill();x.restore()}x.fillStyle='#6d5424';x.beginPath();x.arc(345,268,34,0,7);x.fill()}
+ else{x.fillStyle='#8d2f1d';x.fillRect(0,0,640,480);foul(x,0,0,640,440,650,2.2,R)}
+ x.globalAlpha=.5;x.fillStyle='#dff';for(let j=0;j<160;j++)x.fillRect(R()*640,R()*480,2,2);
+ const v=x.createRadialGradient(260,180,80,320,240,440);x.globalAlpha=1;v.addColorStop(0,'#0000');v.addColorStop(1,'#000b');x.fillStyle=v;x.fillRect(0,0,640,480)});
+total();size();document.fonts.ready.then(size);addEventListener('resize',size);
+</script></body></html>

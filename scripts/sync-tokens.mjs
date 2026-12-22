@@ -82,10 +82,15 @@ const addVar = (name, val) => { if (val !== undefined && val !== '') vars.push(`
 
 if (fm.colors && typeof fm.colors === 'object') {
   for (const [k, v] of Object.entries(fm.colors)) addVar(`color-${slug(k)}`, v);
-  const bg = fm.colors.background || fm.colors.neutral;
-  const text = fm.colors.text || fm.colors.primary;
-  const dim = fm.colors.secondary;
-  const accent = fm.colors.accent || fm.colors.tertiary;
+  // Roles are read by name only. "primary" is usually the brand colour, so it is never assumed to be body ink.
+  const bg = fm.colors.ground || fm.colors.background || fm.colors.neutral;
+  const text = fm.colors.ink || fm.colors.text;
+  const dim = fm.colors['ink-quiet'] || fm.colors['text-dim'];
+  const accent = fm.colors.accent || fm.colors.primary || fm.colors.tertiary;
+  if (!bg || !text) {
+    console.error('DESIGN.md colors need a named ground (or background) and ink (or text). Nothing was written.');
+    process.exit(2);
+  }
   addVar('bg', bg);
   addVar('text', text);
   addVar('text-dim', dim);
@@ -117,7 +122,6 @@ if (fm.spacing && typeof fm.spacing === 'object') {
 
 const css = `/* Auto-generated from ${designMdPath.split(/[\\/]/).pop()} via scripts/sync-tokens.mjs */
 :root {
-  color-scheme: light dark;
 ${vars.join('\n')}
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-fast: 160ms;
@@ -126,11 +130,10 @@ ${vars.join('\n')}
 
 html, body {
   margin: 0;
-  background: var(--bg, #FAF9F6);
-  color: var(--text, #1A1C1E);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-body, system-ui, sans-serif);
   overflow-x: clip;
-  scrollbar-gutter: stable;
 }
 
 :focus-visible {

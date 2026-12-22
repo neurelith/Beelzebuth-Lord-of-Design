@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hullwise — Boat bottom cleaning at your slip, Puget Sound</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2a33;--deep:#06333d;--water:#0e5563;--foam:#eef4f1;--paper:#fbfcfa;--buoy:#ff5a2b;--kelp:#6f8f3a;--line:#cddbd6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,.num,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;margin-bottom:14px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+.btn{display:inline-block;background:var(--buoy);color:#1c0a03;font:600 17px "Instrument Sans",sans-serif;padding:15px 26px;border:0;border-radius:99px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:3px}
+header{position:absolute;inset:0 0 auto;z-index:2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:20px}
+.logo{font-size:26px;font-weight:800;text-decoration:none}
+header .btn{padding:10px 20px;font-size:15px}
+.hero{position:relative;overflow:hidden;background:var(--foam)}
+.hero .copy{position:relative;z-index:1;padding-top:130px;padding-bottom:30px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+h1{font-size:clamp(46px,7.6vw,100px);font-weight:800}
+.lede{font-size:19px;max-width:40ch;margin-bottom:22px}
+.price-note{font-size:15px;margin-top:12px;color:#3d5a61}
+.scene{display:block;width:100%;height:auto}
+.facts{background:var(--deep);color:#dff0ec}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:30px;padding-bottom:36px}
+.facts b{display:block;font:800 40px "Bricolage Grotesque",sans-serif;color:#fff}
+section.pad{padding:96px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.sub{max-width:44ch;color:#3d5a61}
+.calc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.len{display:flex;justify-content:space-between;align-items:baseline}
+output.ft{font:800 44px "Bricolage Grotesque",sans-serif}
+input[type=range]{width:100%;accent-color:var(--buoy);height:36px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.plan{position:relative;cursor:pointer;margin:0}
+.plan input{position:absolute;opacity:0}
+.plan span{display:block;border:2px solid var(--line);border-radius:16px;padding:16px;font-weight:500;height:100%}
+.plan b{display:block;font:800 clamp(30px,4vw,42px) "Bricolage Grotesque",sans-serif;margin:6px 0}
+.plan small{color:#3d5a61;display:block;line-height:1.4}
+.plan input:checked+span{border-color:var(--ink);background:var(--foam)}
+.plan input:focus-visible+span{outline:3px solid var(--buoy)}
+.calc .btn{width:100%;text-align:center;margin-top:18px}
+.how{background:var(--foam)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px;list-style:none;counter-reset:s}
+.steps li{border-top:3px solid var(--ink);padding-top:18px;counter-increment:s}
+.steps h3{font-size:26px;margin-bottom:8px}
+.steps h3::before{content:counter(s) ". ";color:var(--water)}
+.report{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.shots svg{width:100%;border-radius:10px;display:block}
+.row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:11px 0;font-size:15px}
+.row b{text-align:right}
+.book{background:var(--deep);color:#fff}
+.book .sub{color:#bcd8d5}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--paper);color:var(--ink);padding:30px;border-radius:22px}
+.full{grid-column:1/-1}
+input:not([type=range]):not([type=radio]),select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #9fb8b1;border-radius:10px;background:#fff;color:var(--ink)}
+#done{display:none;background:var(--paper);color:var(--ink);padding:34px;border-radius:22px}
+#done h3{font-size:32px;margin-bottom:10px}
+#done .btn{margin-top:18px}
+footer{padding:30px 0;font-size:14px;color:#3d5a61}
+@media(max-width:820px){
+ .hero .copy,.two{grid-template-columns:1fr;gap:28px}
+ .hero .copy{padding-top:100px}
+ .facts .wrap{grid-template-columns:1fr;gap:14px}
+ .facts b{font-size:32px}
+ section.pad{padding:64px 0}
+ .steps{grid-template-columns:1fr;gap:24px}
+ form{grid-template-columns:1fr;padding:20px}
+ .calc{padding:20px}
+ .wrap{padding-left:20px;padding-right:20px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#">Hullwise</a><a class="btn" href="#book">Book a dive</a></div></header>
+
+<main>
+<div class="hero">
+ <div class="wrap copy">
+  <h1>Clean bottom. Boat never leaves the slip.</h1>
+  <div>
+   <p class="lede">Hullwise sends a diver to your sailboat to scrub the bottom where it floats. No haul-out, and a photo report within 24 hours. Serving Puget Sound from April 6.</p>
+   <a class="btn" href="#book">Book your first dive</a>
+   <p class="price-note">$4.50 per foot one-off, or $3.25 per foot monthly.</p>
+  </div>
+ </div>
+ <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" style="min-height:210px" role="img" aria-label="A diver cleaning the hull of a moored sailboat">
+  <path d="M0 150 Q75 138 150 150 T300 150 T450 150 T600 150 T750 150 T900 150 T1050 150 T1200 150 V420 H0Z" fill="#0e5563"/>
+  <path d="M0 270 Q150 250 300 270 T600 270 T900 270 T1200 270 V420 H0Z" fill="#06333d"/>
+  <!-- rig -->
+  <path d="M590 0V132" stroke="#0b2a33" stroke-width="6"/>
+  <path d="M590 8 L400 132 M590 8 L790 132" stroke="#0b2a33" stroke-width="1.5"/>
+  <path d="M598 20 Q640 70 735 112 L598 112Z" fill="#fff"/>
+  <!-- topsides, bottom, keel, rudder -->
+  <path d="M385 128 L805 122 L775 156 L420 156Z" fill="#fff" stroke="#0b2a33" stroke-width="3"/>
+  <path d="M420 156 H775 Q700 212 580 212 Q475 208 420 156Z" fill="#b8432a"/>
+  <path d="M548 209 L640 209 L622 300 L572 300Z" fill="#8f3320"/>
+  <path d="M722 190 L750 180 L752 254 L730 254Z" fill="#8f3320"/>
+  <!-- growth still to scrub -->
+  <g fill="#6f8f3a"><circle cx="448" cy="173" r="7"/><circle cx="465" cy="184" r="9"/><circle cx="484" cy="192" r="6"/><circle cx="499" cy="197" r="8"/><circle cx="476" cy="177" r="4"/></g>
+  <!-- diver -->
+  <g transform="translate(400 262) rotate(-32)">
+   <rect x="-78" y="-20" width="62" height="17" rx="8" fill="#e9c531"/>
+   <path d="M-80 0 Q-40 -12 12 0 Q-30 20 -80 8Z" fill="#051b21" stroke="#7fb6b4" stroke-width="2"/>
+   <path d="M-76 4 L-128 -6 L-150 -18 L-146 8Z M-76 8 L-120 24 L-144 40 L-112 42Z" fill="#ff5a2b"/>
+   <circle cx="24" cy="-5" r="15" fill="#051b21" stroke="#7fb6b4" stroke-width="2"/>
+   <rect x="25" y="-13" width="14" height="10" rx="3" fill="#bfeaf0"/>
+   <path d="M4 4 L50 -2" stroke="#7fb6b4" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="56" cy="-3" r="9" fill="#ff5a2b"/>
+  </g>
+  <g fill="none" stroke="#bfeaf0" stroke-width="2"><circle cx="394" cy="220" r="6"/><circle cx="380" cy="197" r="9"/><circle cx="390" cy="172" r="5"/></g>
+ </svg>
+</div>
+
+<div class="facts"><div class="wrap">
+ <div><b>No haul-out</b>Divers work at your slip. You don't need to be aboard.</div>
+ <div><b>24 hours</b>Photo report of what we found, after every dive.</div>
+ <div><b>14 marinas</b>Covered around Puget Sound. First season starts April 6.</div>
+</div></div>
+
+<section class="pad" id="price"><div class="wrap two">
+ <div>
+  <h2>Priced by the foot.</h2>
+  <p class="sub">Slide to your boat's length to see your price. Monthly saves $1.25 a foot on every cleaning compared with booking a one-off.</p>
+ </div>
+ <div class="calc">
+  <div class="len"><label for="len">Boat length</label><output class="ft" id="ft" for="len">32 ft</output></div>
+  <input type="range" id="len" min="20" max="60" value="32">
+  <div class="plans" role="radiogroup" aria-label="Plan">
+   <label class="plan"><input type="radio" name="plan" value="one" checked><span>One-off<b id="pOne">$144</b><small>$4.50 per foot. A good first dive.</small></span></label>
+   <label class="plan"><input type="radio" name="plan" value="mo"><span>Monthly<b id="pMo">$104</b><small>$3.25 per foot, each month.</small></span></label>
+  </div>
+  <a class="btn" href="#book">Book this dive</a>
+ </div>
+</div></section>
+
+<section class="pad how"><div class="wrap">
+ <h2>You book. We dive. You see it.</h2>
+ <ol class="steps">
+  <li><h3>Tell us your slip</h3><p>Send your marina, slip number and boat length, plus the week you'd like.</p></li>
+  <li><h3>A diver comes to you</h3><p>We clean the bottom in the water. Your boat stays tied up, so there's no yard date or lift to arrange.</p></li>
+  <li><h3>Photos within 24 hours</h3><p>You get pictures of your hull below the waterline, the part you normally can't see.</p></li>
+ </ol>
+</div></section>
+
+<section class="pad"><div class="wrap two">
+ <div>
+  <h2>See under your boat without getting wet.</h2>
+  <p class="sub">Every visit ends with a photo report. The layout here is a sample with illustrations in place of photos.</p>
+ </div>
+ <div class="report">
+  <strong>Sample dive report</strong>
+  <div class="shots" aria-hidden="true">
+   <svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#0e5563"/><path d="M0 0H100V34Q50 62 0 42Z" fill="#b8432a"/></svg>
+   <svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#0e5563"/><g fill="#9aa9a6"><path d="M46 8h10l-2 40h-6z"/><ellipse cx="51" cy="60" rx="8" ry="16" transform="rotate(50 51 60)"/><ellipse cx="51" cy="60" rx="8" ry="16" transform="rotate(-50 51 60)"/></g><circle cx="51" cy="60" r="6" fill="#d5dedb"/></svg>
+   <svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#0e5563"/><path d="M14 0H86L70 74H32Z" fill="#8f3320"/></svg>
+  </div>
+  <div class="row"><span>Hull</span><b>Light slime and some weed, removed</b></div>
+  <div class="row"><span>Propeller and shaft</span><b>Barnacles scraped off</b></div>
+  <div class="row"><span>Keel and rudder</span><b>Cleaned</b></div>
+ </div>
+</div></section>
+
+<section class="pad book" id="book"><div class="wrap two">
+ <div>
+  <h2>Book your first dive.</h2>
+  <p class="sub">The season opens April 6. Pick a week from then on and we'll confirm the day with you.</p>
+ </div>
+ <div>
+  <form id="f">
+   <div><label for="nm">Your name</label><input id="nm" name="name" autocomplete="name" required></div>
+   <div><label for="em">Email</label><input id="em" type="email" name="email" autocomplete="email" required></div>
+   <div><label for="ma">Marina</label><input id="ma" name="marina" required placeholder="Where you keep the boat"></div>
+   <div><label for="sl">Slip number</label><input id="sl" name="slip" required></div>
+   <div><label for="fl">Boat length (ft)</label><input id="fl" type="number" min="20" max="60" value="32" required></div>
+   <div><label for="pl">Plan</label><select id="pl"><option value="one">One-off, $4.50/ft</option><option value="mo">Monthly, $3.25/ft</option></select></div>
+   <div class="full"><label for="dt">Preferred date</label><input id="dt" type="date" min="2027-04-06" value="2027-04-06" required></div>
+   <div class="full"><button class="btn" type="submit" style="width:100%" id="sub">Request dive, $144</button></div>
+  </form>
+  <div id="done" tabindex="-1" role="status"><h3>Your request is ready.</h3><p id="sum"></p><p style="margin-top:10px;font-size:14px">Preview page: online booking isn't connected yet, so nothing has been sent.</p><button class="btn" type="button" id="edit">Edit details</button></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap">Hullwise. Mobile boat-bottom cleaning for sailboats around Puget Sound.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
+const radios=[...document.querySelectorAll('[name=plan]')];
+function update(len,plan){
+  $('ft').textContent=len+' ft';$('len').value=len;
+  $('pOne').textContent=money(len*4.5);$('pMo').textContent=money(len*3.25);
+  radios.forEach(r=>r.checked=r.value===plan);$('pl').value=plan;
+  $('sub').textContent='Request dive, '+money(len*(plan==='mo'?3.25:4.5))+(plan==='mo'?' a month':'');
+}
+$('len').oninput=e=>{$('fl').value=e.target.value;update(+e.target.value,$('pl').value)};
+$('fl').oninput=e=>{const v=+e.target.value;if(v>=20&&v<=60)update(v,$('pl').value)};
+$('pl').onchange=e=>update(+$('len').value,e.target.value);
+radios.forEach(r=>r.onchange=()=>update(+$('len').value,r.value));
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const len=+$('fl').value,mo=$('pl').value==='mo';
+  update(len,$('pl').value);
+  const d=new Date($('dt').value+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
+  $('sum').textContent=`${len} ft at ${$('ma').value}, slip ${$('sl').value}, around ${d}. ${mo?'Monthly':'One-off'}: ${money(len*(mo?3.25:4.5))}${mo?' a month':''}.`;
+  $('f').style.display='none';$('done').style.display='block';$('done').focus();
+};
+$('edit').onclick=()=>{$('done').style.display='none';$('f').style.display=''};
+</script>
+</body>
+</html>

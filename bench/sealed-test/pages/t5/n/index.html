@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Ring: overnight answering for independent funeral directors</title>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@500;800;900&family=Sofia+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--dusk:#3b1d45;--deep:#2a1332;--lamp:#ffbe85;--ink:#2a1332;--paper:#fbeff2;--soft:#d9bfdd;--c:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dusk);color:var(--paper);font:18px/1.45 "Sofia Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--deep)}
+h1,h2,.num{font-family:var(--c);font-weight:900;line-height:.86;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;background:var(--ink);color:var(--paper);font:800 20px "Sofia Sans",sans-serif;text-decoration:none;border:0;border-radius:40px;cursor:pointer}
+.btn:hover{background:#522a5e}
+
+/* the nine seconds */
+.hero{position:relative;min-height:max(100vh,760px);max-height:1100px;height:100vh;overflow:hidden}
+.brand{position:absolute;left:4vw;top:24px;font:900 30px var(--c);text-transform:uppercase;letter-spacing:.04em;z-index:3}
+.who{position:absolute;left:calc(4vw + 190px);top:30px;color:var(--soft);z-index:3}
+h1{position:absolute;left:4vw;top:88px;font-size:min(11.4vw,18vh);z-index:2;width:72vw}
+.lit{position:absolute;top:0;bottom:0;left:75%;right:0;background:var(--lamp);color:var(--ink)}
+.lit .in{position:absolute;left:28px;right:3vw;top:0;bottom:36px;display:flex;flex-direction:column;justify-content:flex-end}
+.lit .num{position:absolute;left:0;top:9%;font-size:min(30vw,46vh);white-space:nowrap}
+.lit .num small{display:block;font-size:max(.21em,56px);line-height:1}
+.lit p{font-size:20px;margin:6px 0 20px}
+.lit .btn{width:100%;padding:0 14px;text-align:center}
+#line{position:absolute;left:0;width:100%;top:56%;height:21%;z-index:1;pointer-events:none}
+.mark{position:absolute;top:79%;z-index:2;font:800 clamp(22px,2.4vw,36px)/1 var(--c);text-transform:uppercase}
+.mark small{display:block;font:400 16px/1.35 "Sofia Sans",sans-serif;color:var(--soft);text-transform:none;margin-top:4px}
+.secs{position:absolute;left:0;width:75%;bottom:22px;height:30px;font:500 22px var(--c);color:var(--soft)}
+.secs span{position:absolute;bottom:0;border-left:2px solid var(--soft);padding-left:6px;line-height:1}
+
+.mob{display:none}
+/* after pickup: the lamp is on */
+.answered{background:var(--lamp);color:var(--ink);padding:100px 4vw 110px}
+h2{font-size:clamp(64px,10vw,150px)}
+.say{font:800 clamp(38px,5.6vw,86px)/.98 var(--c);margin:56px 0 0;max-width:15em}
+.say i{font-style:normal;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.tag{font-size:16px;margin-top:14px}
+.sheet{margin-top:64px;border-top:4px solid var(--ink)}
+.sheet div{display:grid;grid-template-columns:90px 260px 1fr;gap:20px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding:16px 0}
+.sheet b{font:900 34px/1 var(--c)}
+.sheet strong{font-size:20px}
+.no{margin-top:56px;font:900 clamp(44px,7vw,108px)/.92 var(--c);text-transform:uppercase}
+.no s{text-decoration-thickness:.09em;opacity:.8}
+
+/* the homes */
+.homes{padding:100px 4vw 40px;position:relative}
+.count{color:var(--lamp);font-size:clamp(170px,28vw,400px)}
+#win{display:block;width:100%;height:auto;margin-top:30px}
+
+/* terms */
+.terms{padding:80px 4vw 100px}
+.price{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 36px}
+.price .num{font-size:clamp(150px,30vw,440px);color:var(--lamp)}
+.price p{font:800 clamp(34px,4vw,60px)/1 var(--c);text-transform:uppercase;padding-bottom:2vw;max-width:9em}
+.calls{display:grid;grid-template-columns:repeat(30,1fr);gap:6px;margin:44px 0 12px}
+.calls i{height:44px;border-radius:20px 20px 3px 3px;background:var(--paper)}
+.days{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;gap:8px}
+.days span{font:900 clamp(40px,7vw,100px)/1 var(--c);text-transform:uppercase;padding:14px 14px 4px;border-bottom:8px solid var(--paper)}
+.days span:last-child{background:var(--paper);color:var(--ink)}
+
+/* your turn */
+.turn{background:var(--lamp);color:var(--ink);padding:100px 4vw 60px;display:grid;grid-template-columns:1.1fr 1fr;gap:6vw}
+form{display:grid;gap:20px}
+label{display:block;font-weight:800;font-size:18px}
+input,select{display:block;width:100%;min-height:58px;margin-top:6px;background:transparent;border:0;border-bottom:3px solid var(--ink);font:600 24px "Sofia Sans",sans-serif;color:var(--ink);border-radius:0}
+input:focus,select:focus{background:#fff4e8}
+#msg{font-weight:800;min-height:1.5em}
+footer{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:20px;margin-top:40px;font-size:16px}
+
+@media(max-width:800px){
+ .hero{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column}
+ .brand{left:20px;top:16px}.who{display:none}
+ h1{position:static;width:auto;padding:70px 20px 0;font-size:16.4vw}
+ .hero .mob{display:flex;margin:22px 20px 0;background:var(--lamp);color:var(--ink)}
+ .nine{position:relative;height:440px;margin-top:26px}
+ #line{top:0;left:0;width:130px;height:100%}
+ .mark{left:136px!important;font-size:30px;right:16px}
+ .secs{left:auto;right:0;top:0;bottom:auto;width:0;height:100%}
+ .secs span{display:none}
+ .lit{position:static;padding:0}
+ .lit .in{position:static;display:block;padding:30px 20px 36px}
+ .lit .num{position:static;font-size:54vw;margin-bottom:14px}
+ .answered,.homes,.terms,.turn{padding-left:20px;padding-right:20px;padding-top:70px;padding-bottom:70px}
+ .sheet div{grid-template-columns:64px 1fr;gap:4px 14px}
+ .sheet div span{grid-column:2}
+ .calls{grid-template-columns:repeat(10,1fr)}
+ .calls i{height:34px}
+ .turn{grid-template-columns:1fr}
+}
+@media(min-width:801px){.nine{position:static}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="brand">Second Ring</div>
+ <p class="who">The overnight answering service for independent funeral directors</p>
+ <h1>A real person<br>picks up your<br>night calls.</h1>
+ <a class="btn mob" href="#test">Request a free test call</a>
+ <div class="nine">
+  <svg id="line" aria-hidden="true"></svg>
+  <p class="mark" style="left:4vw;top:var(--t1,77%)">First ring<small>A family is calling your home.</small></p>
+  <p class="mark" style="left:41vw;top:var(--t2,77%)">Second ring<small>No menu. No recording.</small></p>
+  <p class="mark" style="left:61vw;top:var(--t3,77%)">Picked up<small>By one of our people.</small></p>
+  <div class="secs" aria-hidden="true"></div>
+ </div>
+ <div class="lit"><div class="in">
+  <p class="num">9<small> seconds</small></p>
+  <p><strong>Our average pickup.</strong> Overnight, answered by real people. Never a phone tree.</p>
+  <a class="btn" href="#test">Request a free test call</a>
+ </div></div>
+</section>
+
+<section class="answered">
+ <h2>Then someone<br>is listening.</h2>
+ <p class="say">“<i>Your funeral home’s name</i>, this is Dana. I’m so sorry. I’m here. Who am I speaking with?”</p>
+ <p class="tag">Sample greeting. Dana is a made-up name.</p>
+ <div class="sheet">
+  <div><b>2:14</b><strong>Caller</strong><span>Ellen Marsh, daughter</span></div>
+  <div><b>2:15</b><strong>Who has died</strong><span>Her father, at home, hospice nurse present</span></div>
+  <div><b>2:16</b><strong>Callback number</strong><span>(555) 014-2290, read back to her</span></div>
+  <div><b>2:18</b><strong>Passed on</strong><span>Director on call woken and briefed</span></div>
+ </div>
+ <p class="tag">Sample night note, not a real call. Your own instructions would decide what we ask and whom we wake.</p>
+ <p class="no">No <s>“press 1”</s>.<br>No <s>“your call is important”</s>.</p>
+</section>
+
+<section class="homes">
+ <p class="num count">112</p>
+ <h2>funeral homes already with us.</h2>
+ <svg id="win" role="img" aria-label="112 lit windows, one for each funeral home with us"></svg>
+</section>
+
+<section class="terms">
+ <div class="price"><span class="num">$240</span><p>a month. Plans start here, with 60 calls.</p></div>
+ <div class="calls" aria-hidden="true"></div>
+ <p>Sixty calls. On the starting plan, that works out to $4 a call.</p>
+ <div class="days" aria-label="Set up in 3 days"><span>Day 1</span><span>Day 2</span><span>Day 3</span></div>
+ <p style="font:800 clamp(34px,4vw,60px)/1.05 var(--c);text-transform:uppercase;margin-top:20px">Set up in 3 days.</p>
+</section>
+
+<section class="turn" id="test">
+ <div>
+  <h2>Hear us before your families do.</h2>
+  <p style="font-size:22px;margin-top:26px;max-width:26em">Ask for a free test call. Listen to how we answer, and count the seconds yourself.</p>
+ </div>
+ <form id="f">
+  <label>Funeral home<input name="home" autocomplete="organization" required></label>
+  <label>Your name<input name="name" autocomplete="name" required></label>
+  <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
+  <label>Good time to reach you<select name="when"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+  <button class="btn">Request a free test call</button>
+  <p id="msg" role="status"></p>
+ </form>
+ <footer>Second Ring. Overnight answering for independent funeral directors.</footer>
+</section>
+</main>
+<script>
+let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;
+const svg=document.getElementById('line'),secs=document.querySelector('.secs');
+const P='#fbeff2',L='#ffbe85';
+// one phone line, nine seconds: ring 0–2, quiet, ring 6–8, answered at 9
+function draw(){
+ const m=innerWidth<=800,W=svg.clientWidth,H=svg.clientHeight;
+ const len=m?H:W*.75, mid=m?64:H/2, amp=m?54:H*.46;
+ const pt=(t,o)=>m?`${(mid+o).toFixed(1)} ${(t/9*len).toFixed(1)}`:`${(t/9*len).toFixed(1)} ${(mid+o).toFixed(1)}`;
+ s=7;let out='';
+ for(let k=0;k<3;k++){ // three strands: core plus two tremors
+  let d='M'+pt(0,0);
+  for(let t=0;t<=9;t+=.022){
+   const ring=(t<2)||(t>=6&&t<8), q=t<2?t/2:(t-6)/2;
+   const env=ring?Math.pow(Math.sin(Math.PI*q),.35):0;
+   const o=ring?(Math.round(t/.022)%2?1:-1)*amp*env*(.45+R()*.55)*(k?.7:1):(R()-.5)*(k?5:2);
+   d+='L'+pt(t,o);
+  }
+  out+=`<path d="${d}" fill="none" stroke="${k?L:P}" stroke-width="${k?1:2.5}" opacity="${k?.6:1}" stroke-linejoin="round"/>`;
+ }
+ if(m) out+=`<circle cx="${mid}" cy="${H-14}" r="14" fill="${L}"/>`;
+ else{ // the voice, inside the lamplight
+  let d='M'+len+' '+mid;
+  for(let x=0;x<=W-len;x+=3){const e=Math.sin(Math.PI*Math.min(1,x/(W-len)));d+=`L${len+x} ${mid+Math.sin(x/9)*e*(10+R()*30)}`}
+  out+=`<path d="${d}" fill="none" stroke="#2a1332" stroke-width="2.5"/><circle cx="${len}" cy="${mid}" r="13" fill="#2a1332"/>`;
+ }
+ svg.innerHTML=out;
+ const marks=document.querySelectorAll('.mark');
+ const tops=m?[20,6/9*440,440-64]:null;
+ marks.forEach((e,i)=>{e.style.top=m?tops[i]+'px':'79%'});
+ secs.innerHTML=[0,1,2,3,4,5,6,7,8].map(i=>`<span style="left:${i/9*100}%">${i}s</span>`).join('');
+}
+draw();addEventListener('resize',draw);
+// 112 homes, each a different house with one window lit
+function town(){
+ const m=innerWidth<=800,cols=m?8:28,rows=112/cols,cw=50,ch=64;s=41;let o='';
+ for(let i=0;i<112;i++){
+  const x=(i%cols)*cw,y=Math.floor(i/cols)*ch,w=30+R()*14,h=24+R()*18,l=x+(cw-w)/2+(R()-.5)*4,b=y+ch-4,t=b-h,roof=8+R()*14;
+  const peak=l+w*(R()<.7?.5:.25+R()*.5);
+  o+=`<path d="M${l} ${b}V${t}L${peak} ${t-roof}L${l+w} ${t}V${b}Z" fill="#2a1332"/>`;
+  const wx=l+5+R()*(w-18),wy=t+4+R()*(h-20);
+  o+=`<rect x="${wx}" y="${wy}" width="${7+R()*4}" height="${9+R()*5}" fill="#ffbe85" opacity="${.75+R()*.25}"/>`;
+ }
+ const v=document.getElementById('win');v.setAttribute('viewBox',`0 0 ${cols*cw} ${rows*ch}`);v.innerHTML=o;
+}
+town();addEventListener('resize',town);
+document.querySelector('.calls').innerHTML='<i></i>'.repeat(60);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').textContent='Nothing was sent. This form is not connected yet, so your request has not reached Second Ring.'});
+</script>
+</body>
+</html>

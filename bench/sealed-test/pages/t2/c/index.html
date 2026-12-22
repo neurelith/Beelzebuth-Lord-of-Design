@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning dispatch · Eastside Food Rescue</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ea;--panel:#fff;--ink:#17241d;--soft:#4b5a51;--line:#d3d9d0;--green:#1d5c41;--green-bg:#e2efe7;--cold:#175a8c;--cold-bg:#e3eff8;--hot:#a8321b;--hot-bg:#fbe9e4;--r:14px;--p:16px}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;overflow-x:clip}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1320px;margin:auto;padding:24px}
+h1,h2,h3,p{margin:0}
+header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+h1{font-size:32px;line-height:1.15;font-weight:800}
+h2{font-size:20px;font-weight:800;margin-bottom:12px}
+h3{font-size:18px;font-weight:800;line-height:1.3}
+.soft{color:var(--soft)}
+.tally{display:flex;gap:24px}
+.tally b{display:block;font-size:32px;line-height:1.1}
+.tally .warn b{color:var(--hot)}
+.tally .ok b{color:var(--green)}
+main{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:24px;align-items:start}
+section{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+.card.open{border:2px solid var(--ink)}
+.head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:4px 16px;width:100%;padding:var(--p);cursor:pointer;min-height:44px}
+.head .by{text-align:right;font-weight:800;font-size:20px;line-height:1.3}
+.head .by small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.urgent .by,.urgent .by small{color:var(--hot)}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tag{font-size:14px;border-radius:6px;padding:2px 8px;background:var(--bg)}
+.tag.cold{background:var(--cold-bg);color:var(--cold);font-weight:600}
+.pick{list-style:none;margin:0;padding:0 var(--p) var(--p)}
+.pick li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.pick p{font-size:14px;color:var(--soft)}
+.pick .no strong{color:var(--soft);font-weight:600}
+button,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--green);background:var(--panel);color:var(--green);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.best{background:var(--green);color:#fff}
+.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+.alert{background:var(--hot-bg);color:var(--hot);border-radius:8px;padding:12px;margin:0 var(--p) var(--p);font-weight:600}
+.done{padding:var(--p);background:var(--green-bg);border-color:var(--green)}
+.done .btn{margin-top:12px}
+.board{padding:var(--p)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.row strong{display:block;line-height:1.3}
+.row span{font-size:14px;color:var(--soft)}
+.row .van-c{color:var(--cold);font-weight:600}
+.track{position:relative;height:48px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 20%)}
+.blk{position:absolute;top:4px;bottom:4px;border-radius:6px;background:var(--green-bg);border-left:3px solid var(--green);font-size:13px;line-height:1.2;padding:4px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.blk.past{background:var(--bg);border-color:var(--soft);color:var(--soft)}
+.blk.ghost{background:transparent;border:2px dashed var(--ink);font-weight:600}
+.blk.ghost.clash{border-color:var(--hot);color:var(--hot);background:var(--hot-bg)}
+.hours{display:grid;grid-template-columns:repeat(5,1fr);font-size:13px;color:var(--soft);margin-left:162px}
+.all{margin-top:24px;padding:var(--p)}
+.all ol{list-style:none;margin:0;padding:0}
+.all li{display:grid;grid-template-columns:76px minmax(0,1fr) 250px;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.all li.need{color:var(--hot);font-weight:600}
+select{min-height:44px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);display:flex;gap:16px;align-items:center;background:var(--ink);color:#fff;border-radius:var(--r);padding:8px 8px 8px 16px}
+#toast[hidden]{display:none}
+#toast .btn{border-color:#fff;background:transparent;color:#fff}
+.note{font-size:14px;color:var(--soft);margin-top:16px;padding-bottom:64px}
+@media(max-width:900px){
+ .wrap{padding:16px}h1{font-size:26px}
+ main{grid-template-columns:minmax(0,1fr)}
+ .row{grid-template-columns:minmax(0,1fr);gap:4px}
+ .row>div:first-child{display:flex;gap:8px;align-items:baseline}
+ .hours{margin-left:0}
+ .blk{font-size:12px;padding:4px 3px}
+ .all li{grid-template-columns:64px minmax(0,1fr)}
+ .all select{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>Morning dispatch</h1><p class="soft">Eastside Food Rescue · now 7:40 am</p></div>
+ <div class="tally" id="tally" aria-live="polite"></div>
+</header>
+<main>
+ <section aria-labelledby="h-need"><h2 id="h-need">Needs a driver</h2><div id="queue"></div></section>
+ <section aria-labelledby="h-board"><h2 id="h-board">Drivers this morning</h2><div class="card board"><div class="hours" aria-hidden="true"><span>7 am</span><span>8</span><span>9</span><span>10</span><span>11</span></div><div id="board"></div></div></section>
+</main>
+<section class="card all" aria-labelledby="h-all"><h2 id="h-all">All 11 pickups</h2><ol id="all"></ol></section>
+<p class="note">Prototype: driver names, the other 8 pickups, run lengths (45 min) and Pilar's 11:00 slot are sample data. Weight not shown where none was given.</p>
+</div>
+<div id="toast" role="status" hidden><span></span><button class="btn" id="undo">Undo</button></div>
+<script>
+const NOW=460,LEN=45,T0=420,SPAN=300;
+const D=[["Dana","Van 1",1],["Marcus","Van 2",1],["Priya","Own car"],["Luis","Own car"],["Bea","Pickup truck"],["Sam","Own car"],["Ngozi","Hatchback"]];
+const P=[
+ {n:"Harbor Bakery",w:"Bread",s:420,d:"Priya"},
+ {n:"Fifth Street Deli",w:"Prepared meals",s:435,d:"Marcus",c:1},
+ {n:"Norcross",w:"Dairy",s:510,by:555,c:1},
+ {n:"Corner Pantry Co-op",w:"Dry goods",s:480,d:"Luis"},
+ {n:"Hillside Grocery",w:"Frozen",s:510,d:"Marcus",c:1},
+ {n:"Greenleaf Market",w:"Produce",lb:180,s:585,by:630,c:1},
+ {n:"Oakview School",w:"Packaged snacks",s:540,d:"Bea"},
+ {n:"Tillman Foods",w:"Canned goods",s:570,d:"Sam"},
+ {n:"St. Anne's Kitchen",w:"Prepared meals",s:630,d:"Dana",c:1},
+ {n:"Pilar's",w:"Bread",lb:45,s:660,soft:1},
+ {n:"Union Deli",w:"Sandwiches",s:645,d:"Ngozi"}];
+const $=id=>document.getElementById(id);
+const fmt=m=>((Math.floor(m/60)+11)%12+1)+":"+String(m%60).padStart(2,"0");
+const end=p=>p.s+LEN;
+let open=2,last=null;
+const clash=(name,p)=>P.find(q=>q!==p&&q.d===name&&q.s<end(p)&&p.s<end(q));
+const block=(dr,p)=>p.c&&!dr[2]?"No refrigeration":clash(dr[0],p)?"At "+clash(dr[0],p).n+" "+fmt(clash(dr[0],p).s)+"–"+fmt(end(clash(dr[0],p))):"";
+const load=n=>P.filter(p=>p.d===n).length;
+const info=p=>p.w+(p.lb?" · "+p.lb+" lb":"");
+/* prefer drivers who leave scarce cold vans free, then lightest load */
+const rank=p=>D.map(dr=>({dr,why:block(dr,p)})).sort((a,b)=>!!a.why-!!b.why||(a.dr[2]||0)-(b.dr[2]||0)||load(a.dr[0])-load(b.dr[0]));
+function assign(i,name){last={i,prev:P[i].d,open};P[i].d=name||undefined;
+ const next=P.map((p,k)=>[p,k]).filter(x=>!x[0].d).sort((a,b)=>a[0].s-b[0].s)[0];open=next?next[1]:-1;
+ $("toast").hidden=false;$("toast").firstChild.textContent=name?name+" takes "+P[i].n:P[i].n+" is unassigned";render();}
+const off=r=>{const x=r.filter(x=>x.why),cold=x.filter(x=>x.why[0]==="N").map(x=>x.dr[0]),busy=x.filter(x=>x.why[0]!=="N").map(x=>x.dr[0]+": "+x.why);
+ return x.length?`<li class="no"><p>${[...busy,cold.length?"No refrigeration: "+cold.join(", "):""].filter(Boolean).join("<br>")}</p></li>`:""};
+function render(){
+ const need=P.map((p,i)=>({p,i})).filter(x=>!x.p.d).sort((a,b)=>a.p.s-b.p.s);
+ $("tally").innerHTML=`<div class="${need.length?"warn":"ok"}"><b>${need.length}</b>unassigned</div><div><b>${11-need.length}</b>of 11 covered</div><div><b>7</b>drivers on</div>`;
+ $("queue").innerHTML=need.length?need.map(({p,i})=>{
+  const o=open===i,r=rank(p),ok=r.filter(x=>!x.why),mins=p.by-NOW;
+  return `<article class="card ${o?"open":""} ${mins<120?"urgent":""}"><button class="head" data-open="${i}" aria-expanded="${o}">
+  <span><h3>${p.n}</h3><span class="soft">${info(p)}</span></span>
+  <span class="by">${p.soft?"No cut-off<small>planned "+fmt(p.s)+"</small>":"by "+fmt(p.by)+"<small>"+(mins>=60?Math.floor(mins/60)+" h "+mins%60+" min left":mins+" min left")+"</small>"}</span>
+  <span class="tags">${p.c?'<span class="tag cold">❄ Refrigerated van</span>':'<span class="tag">Any vehicle</span>'}<span class="tag">${ok.length} driver${ok.length===1?"":"s"} can take it</span></span></button>
+  ${!ok.length?'<p class="alert">No driver is free for this. Move a run in the list below to open one up.</p>':""}
+  ${o?`<ul class="pick">${ok.map((x,k)=>{const [n,v,c]=x.dr;return `<li class="${x.why?"no":""}"><div><strong>${n}</strong> · ${v}${c?" ❄":""}<p>${x.why||"Free "+fmt(p.s)+"–"+fmt(end(p))+" · "+load(n)+" run"+(load(n)===1?"":"s")+" today"}</p></div>${x.why?"":`<button class="btn ${k?"":"best"}" data-i="${i}" data-n="${n}">Assign ${n}</button>`}</li>`}).join("")}${off(r)}</ul>`:""}</article>`}).join("")
+  :`<div class="card done"><h3>All 11 pickups have a driver.</h3><p>Copy the run list and send it to the team.</p><button class="btn best" id="copy">Copy run list</button></div>`;
+ const sel=P[open]&&!P[open].d?P[open]:null;
+ const pos=p=>`left:${(p.s-T0)/SPAN*100}%;width:${LEN/SPAN*100}%`;
+ $("board").innerHTML=D.map(([n,v,c])=>`<div class="row"><div><strong>${n}</strong><span class="${c?"van-c":""}">${v}${c?" ❄ cold":""}</span></div><div class="track">${
+  P.filter(p=>p.d===n).map(p=>`<div class="blk ${end(p)<=NOW?"past":""}" style="${pos(p)}" title="${p.n}, ${fmt(p.s)}–${fmt(end(p))}"><b>${fmt(p.s)}</b><br>${p.n}</div>`).join("")}${
+  sel&&(!sel.c||c)?`<div class="blk ghost ${clash(n,sel)?"clash":""}" style="${pos(sel)}">${clash(n,sel)?"Overlap":"Free"}</div>`:""}</div></div>`).join("");
+ $("all").innerHTML=P.map((p,i)=>({p,i})).sort((a,b)=>a.p.s-b.p.s).map(({p,i})=>`<li class="${p.d?"":"need"}"><span>${fmt(p.s)}</span><div><strong>${p.n}</strong><br><span class="soft">${info(p)}${p.c?" · ❄ cold":""}</span></div>
+  <select data-s="${i}" aria-label="Driver for ${p.n}" ${end(p)<=NOW?"disabled":""}><option value="">Unassigned</option>${D.map(dr=>{const why=p.d===dr[0]?"":block(dr,p);return `<option value="${dr[0]}" ${p.d===dr[0]?"selected":""} ${why?"disabled":""}>${dr[0]}${why?" ("+(why[0]==="N"?"no cold":"busy")+")":""}</option>`}).join("")}</select></li>`).join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.open){const i=+b.dataset.open;open=open===i?-1:i;render();document.querySelector(`[data-open="${i}"]`).focus({preventScroll:true});}
+ else if(b.dataset.n)assign(+b.dataset.i,b.dataset.n);
+ else if(b.id==="undo"){P[last.i].d=last.prev;open=last.open;$("toast").hidden=true;render();}
+ else if(b.id==="copy"){const t=D.map(([n])=>n+": "+P.filter(p=>p.d===n).sort((a,b)=>a.s-b.s).map(p=>fmt(p.s)+" "+p.n).join(", ")).join("\n");
+  navigator.clipboard.writeText(t).then(()=>b.textContent="Copied",()=>b.textContent="Copy failed: clipboard blocked");}});
+document.addEventListener("change",e=>{if(e.target.dataset.s)assign(+e.target.dataset.s,e.target.value)});
+render();
+</script>
+</body>
+</html>

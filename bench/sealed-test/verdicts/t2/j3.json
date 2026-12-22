@@ -1,0 +1,13 @@
+{"ranking":["D","A","B","E","C"],
+"scores":{
+"A":{"craft":7,"original":6,"useful":8},
+"B":{"craft":7,"original":5,"useful":9},
+"C":{"craft":6,"original":4,"useful":7},
+"D":{"craft":8,"original":9,"useful":8},
+"E":{"craft":7,"original":6,"useful":7}},
+"why":{
+"A":"Best: the yellow Norcross card carries straight into a yellow slot on the driver timeline with one clear Assign Marcus button and a reason beside every other driver; worst: it shows an invented 11:00 deadline for Pilar's as if real, and the 'Off' label and dashed conflict box collide with other marks.",
+"B":"Best: all three unassigned pickups show ranked drivers with their own Assign buttons, so the whole job can be done from one column, and the phone version is very clean; worst: the look is a polite generic scheduling dashboard with many similar buttons and small chips.",
+"C":"Best: the open Norcross card explains plainly who can take it and who cannot; worst: it is the plainest and most template-like, with truncated names on most timeline blocks, an invented refrigeration need for Greenleaf, and a long list of dropdowns that makes the phone page drag.",
+"D":"Best: the giant crimson 9:15 on yellow and the deadline line cutting through every driver's row make the urgent decision unmistakable and give the screen real character; worst: the big header pushes the last driver to the bottom edge, and the Assign control sits inside a name tag beside dashed boxes that are less obvious as buttons.",
+"E":"Best: the strong '3 pickups need a driver' headline and big condensed times lead neatly to one recommended driver with minutes to spare; worst: the unlabelled red deadline line runs through block text, and on the phone it strikes through driver and pickup names."}}

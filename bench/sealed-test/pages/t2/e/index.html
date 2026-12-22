@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning dispatch · Eastside Food Rescue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#eef2ee;--sheet:#fff;--ink:#12241b;--soft:#48594f;--rule:#d3ddd5;--green:#12553a;--green-ink:#e4f3e9;--cold:#1257b0;--cold-bg:#dcebff;--hot:#ffd23f;--late:#a8300f;--busy:#dde4df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--hot);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+h1,h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+header{background:var(--green);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap}
+header p{margin:4px 0 0;color:var(--green-ink)}
+h1{font-size:2.5rem}
+h1 b{background:var(--hot);color:var(--ink);padding:0 .22em;border-radius:4px}
+.stats{display:flex;gap:28px;margin:0}
+.stats div{display:flex;flex-direction:column-reverse}
+.stats dt{color:var(--green-ink);font-size:.875rem}
+.stats dd{margin:0;font:700 1.9rem/1 'Barlow Condensed',sans-serif}
+main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;padding:20px 24px;align-items:start}
+h2{font-size:1.5rem;margin-bottom:10px}
+.job{display:block;width:100%;text-align:left;background:var(--sheet);border:2px solid var(--rule);border-radius:10px;padding:12px 14px;margin-bottom:10px;transition:background .18s,border-color .18s}
+.job:hover{border-color:var(--green)}
+.job[aria-pressed=true]{border-color:var(--ink);background:var(--hot)}
+.job .due{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.job .due b{font:700 1.75rem/1 'Barlow Condensed',sans-serif}
+.job .left{font-weight:700;font-size:.875rem}
+.job .left.urgent{color:var(--late)}
+.job strong{display:block;font-size:1.15rem;margin-top:6px}
+.job small{font-size:.9375rem;color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--cold-bg);color:var(--cold);border-radius:4px;padding:1px 6px;font-weight:700;font-size:.8125rem;white-space:nowrap}
+.tag svg{width:13px;height:13px}
+.board{background:var(--sheet);border-radius:12px;padding:16px 16px 8px;box-shadow:0 2px 10px #12241b14}
+.brief{margin:0 0 12px;color:var(--soft);min-height:1.4em}
+.brief b{color:var(--ink)}
+.row{display:grid;grid-template-columns:184px minmax(0,1fr) 128px;gap:12px;align-items:center;border-top:1px solid var(--rule);min-height:68px;padding:6px 0}
+.row.axis{min-height:28px;border:0;padding:0;font-size:.8125rem;color:var(--soft)}
+.ticks{position:relative;height:20px}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.ticks .now{color:var(--late);font-weight:700}
+.who strong{display:block;line-height:1.2}
+.who>span{display:block;font-size:.8125rem;color:var(--soft)}
+.track{position:relative;height:50px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 20%);border-right:1px solid var(--rule)}
+.track::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--now);width:2px;background:var(--late)}
+.blk,.ghost,.off{position:absolute;top:3px;bottom:3px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.8125rem;line-height:1.25;padding:5px 6px;text-align:left}
+.blk{background:var(--busy);border:1px solid #b9c6bd;z-index:1}
+.blk.cold{background:var(--cold-bg);border-color:#97bcee}
+.blk.new{background:var(--green);border-color:var(--green);color:#fff;animation:drop .32s cubic-bezier(.16,1,.3,1)}
+@keyframes drop{from{transform:translateY(-12px);clip-path:inset(0 100% 0 0)}to{transform:none;clip-path:inset(0)}}
+.blk b,.ghost b{display:block;overflow:hidden;text-overflow:ellipsis}
+.ghost{border:2px dashed var(--ink);background:#ffd23fd9;z-index:2;pointer-events:none}
+.ghost.no{border-color:var(--late);background:none}
+.off{left:0;top:0;bottom:0;border-radius:0;color:var(--soft);background:repeating-linear-gradient(135deg,#dde4df 0 5px,transparent 5px 10px)}
+.act{text-align:right;font-size:.8125rem;line-height:1.25}
+.assign{background:var(--green);color:#fff;border:0;border-radius:8px;min-height:44px;width:100%;font-weight:700;font-size:1rem}
+.assign:hover{background:var(--ink)}
+.why{color:var(--late);font-weight:600}
+.row.dim .who{opacity:.75}
+details{margin:14px 0 6px;border-top:1px solid var(--rule);padding-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+ol{list-style:none;margin:6px 0;padding:0;columns:2 320px;column-gap:32px}
+li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+li .open{background:var(--hot);padding:0 6px;border-radius:4px;font-weight:700}
+.link{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100% - 24px);z-index:9;box-shadow:0 8px 24px #0004}
+.toast[hidden]{display:none}
+.toast button{color:var(--hot);font-weight:700;min-height:36px}
+.note{padding:0 24px 90px;color:var(--soft);font-size:.875rem;margin:0}
+.done{background:var(--sheet);border:2px solid var(--green);border-radius:10px;padding:16px}
+@media(max-width:1100px){main{grid-template-columns:1fr}#queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.job{margin:0}}
+@media(max-width:700px){
+ header{padding:14px 16px}h1{font-size:2rem}.stats{gap:22px}.stats dd{font-size:1.5rem}
+ main{padding:14px 12px;gap:18px}#queue{gap:8px}.board{padding:12px}
+ #lanes{display:flex;flex-direction:column}
+ .row{grid-template-columns:minmax(0,1fr) 128px;gap:6px 10px;padding:10px 0}
+ .row.dim{order:2}.row.dim:not(.busy) .track{display:none}
+ .who{grid-column:1;grid-row:1}.act{grid-column:2;grid-row:1}.track{grid-column:1/-1;grid-row:2;height:46px}
+ .row.axis{display:block}.row.axis>:not(.ticks){display:none}
+ .blk,.ghost{padding:5px 3px;font-size:.75rem}
+ .note{padding:0 16px 100px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!--
+THESIS: assigning is placing a pickup into a driver's free time; refuses the stat-card dashboard.
+OWN-WORLD: volunteer rota wall planner: leaf-green masthead, white sheet, yellow highlighter for the pickup in hand, cold blue for refrigeration, red now-line, Barlow.
+STORY: sees what is due first, sees who can take it and why not others, assigns, undoes.
+FIRST VIEWPORT: open count in masthead; unassigned queue left by deadline; seven driver lanes with the selected pickup previewed in each; Assign at lane end.
+FORM: shift rota timeline, candidate 5 of 7, seed 66b321e6.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<header>
+ <div><h1 id="head" aria-live="polite"></h1><p>Eastside Food Rescue · morning dispatch · 8:05 AM</p></div>
+ <dl class="stats"><div><dt>pickups today</dt><dd>11</dd></div><div><dt>drivers</dt><dd>7</dd></div><div><dt>assigned</dt><dd id="count"></dd></div></dl>
+</header>
+<main>
+ <section aria-labelledby="qh"><h2 id="qh">Needs a driver</h2><div id="queue"></div></section>
+ <section class="board" aria-labelledby="bh">
+  <h2 id="bh">Who can take it</h2>
+  <p class="brief" id="brief" aria-live="polite"></p>
+  <div class="row axis"><span>Driver</span><div class="ticks" id="ticks"></div><span></span></div>
+  <div id="lanes"></div>
+  <details><summary>All 11 pickups</summary><ol id="all"></ol></details>
+ </section>
+</main>
+<p class="note">Sample data for layout: the time now, driver names, vehicles and load limits, trip lengths, the other 8 pickups, and Pilar's 11:00 deadline. Replace with the real roster before use.</p>
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script>
+const START=480,SPAN=300,NOW=485;
+const flake='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 1v14M2 4.5l12 7M14 4.5l-12 7"/></svg>';
+const coldTag=t=>`<span class="tag">${flake}${t}</span>`;
+const clock=m=>`${((Math.floor(m/60)+11)%12)+1}:${String(m%60).padStart(2,'0')}`;
+const drivers=[
+ {n:'Marcus Bell',v:'Van 1',cold:1,cap:600},
+ {n:'Dee Alvarez',v:'Van 2',cold:1,cap:600},
+ {n:'Sam Okafor',v:'Truck',cap:500},
+ {n:'Priya Shah',v:'Hatchback',cap:120},
+ {n:'Tom Reyes',v:'SUV',cap:200},
+ {n:'Ana Lind',v:'Sedan',cap:100},
+ {n:'Jo Park',v:'Minivan',cap:250,from:570}
+];
+const P=(id,name,what,s,e,d,lb,cold)=>({id,name,what,s,e,d,lb,cold});
+const jobs=[
+ P('nor','Norcross','Dairy',510,555,null,null,1),
+ P('grn','Greenleaf Market','Produce',580,630,null,180),
+ P('pil',"Pilar's",'Bread',615,660,null,45),
+ P('a','Midtown Co-op','Deli',495,540,1,60,1),
+ P('b','Ferry St. Bakery','Bread',510,570,2,40),
+ P('c','Oak Hill School','Meals',540,585,3,50),
+ P('d','Lakeside Foods','Frozen',600,650,1,150,1),
+ P('e','Corner Deli','Prepared food',610,660,4,35),
+ P('f','Marlow Catering','Trays',645,690,0,80,1),
+ P('g','Union Hall Kitchen','Canned goods',675,720,5,70),
+ P('h','Bright Farm Stand','Produce',690,735,2,120)
+];
+const OPEN=['nor','grn','pil'];
+const byId=id=>jobs.find(j=>j.id===id);
+const open=()=>jobs.filter(j=>j.d===null).sort((a,b)=>a.e-b.e);
+let sel='nor',history=[],fresh=null;
+function reason(i,j){
+ const d=drivers[i];
+ if(j.cold&&!d.cold)return 'No refrigeration';
+ if(j.lb>d.cap)return `Holds ${d.cap} lb only`;
+ if(d.from&&j.s<d.from)return `Starts at ${clock(d.from)}`;
+ const c=jobs.find(k=>k.d===i&&k.s<j.e&&j.s<k.e);
+ return c?`Busy ${clock(c.s)}–${clock(c.e)}`:'';
+}
+const pos=(s,e)=>`left:${(s-START)/SPAN*100}%;width:${(e-s)/SPAN*100}%`;
+const due=m=>{const t=m-NOW;return t>=60?`${Math.floor(t/60)} h ${t%60} min`:`${t} min`};
+function render(){
+ const o=open();
+ if(!o.some(j=>j.id===sel))sel=o[0]?.id;
+ const j=sel&&byId(sel);
+ document.getElementById('head').innerHTML=o.length?`<b>${o.length}</b> ${o.length>1?'pickups need':'pickup needs'} a driver`:'Every pickup has a driver';
+ document.getElementById('count').textContent=`${11-o.length} of 11`;
+ document.getElementById('queue').innerHTML=o.length?o.map(k=>`<button type="button" class="job" data-pick="${k.id}" aria-pressed="${k.id===sel}">
+  <span class="due"><b>By ${clock(k.e)}</b><span class="left ${k.s-NOW<45?'urgent':''}">${k.s-NOW<45?`leave in ${k.s-NOW} min`:`due in ${due(k.e)}`}</span></span>
+  <strong>${k.name}</strong><small>${k.what} · ${k.lb?k.lb+' lb':'weight not given'} ${k.cold?coldTag('Needs cold van'):''}</small></button>`).join('')
+  :'<div class="done"><strong>All covered.</strong> Tap a green block on the board to take a driver off.</div>';
+ const able=j?drivers.filter((d,i)=>!reason(i,j)).length:0;
+ document.getElementById('bh').textContent=j?'Who can take it':"Today's runs";
+ document.getElementById('brief').innerHTML=j?`<b>${j.what} from ${j.name}</b>, on the road ${clock(j.s)}–${clock(j.e)}. ${able?`${able} of 7 drivers can take it.`:'Nobody is free. Undo or take a run off a driver first.'}`:'All 11 pickups are on a driver.';
+ document.getElementById('lanes').innerHTML=drivers.map((d,i)=>{
+  const why=j?reason(i,j):'';
+  return `<div class="row ${why?'dim':''} ${why.startsWith('Busy')?'busy':''}"><div class="who"><strong>${d.n}</strong><span>${d.v} · ${d.cap} lb ${d.cold?coldTag('Cold'):''}</span></div>
+  <div class="track">${d.from?`<div class="off" style="${pos(START,d.from)}">Off</div>`:''}
+  ${jobs.filter(k=>k.d===i).map(k=>{const mine=OPEN.includes(k.id),tip=`${k.what} from ${k.name}, ${clock(k.s)} to ${clock(k.e)}`;
+   return `<${mine?'button type="button" data-drop="'+k.id+'" aria-label="Take '+d.n+' off '+tip+'"':'div'} class="blk ${k.cold?'cold':''} ${mine?'new':''}" style="${pos(k.s,k.e)};${mine&&k.id!==fresh?'animation:none':''}" title="${tip}"><b>${k.name}</b>${clock(k.s)}</${mine?'button':'div'}>`}).join('')}
+  ${j&&(!why||why.startsWith('Busy'))?`<div class="ghost ${why?'no':''}" style="${pos(j.s,j.e)}" aria-hidden="true"><b>${why?'':j.name}</b>${why?'':clock(j.s)}</div>`:''}</div>
+  <div class="act">${!j?'':why?`<span class="why">${why}</span>`:`<button type="button" class="assign" data-to="${i}" aria-label="Assign ${d.n} to ${j.name}">Assign ${d.n.split(' ')[0]}</button>`}</div></div>`}).join('');
+ document.getElementById('all').innerHTML=[...jobs].sort((a,b)=>a.e-b.e).map(k=>`<li><span>${clock(k.e)} · ${k.name}, ${k.what.toLowerCase()}</span>${k.d===null?'<span class="open">No driver</span>':`<span>${drivers[k.d].n.split(' ')[0]}</span>`}</li>`).join('');
+}
+const toast=document.getElementById('toast');
+function say(text){toast.querySelector('span').textContent=text;toast.hidden=false}
+function change(id,to){history.push([id,byId(id).d]);byId(id).d=to;fresh=to===null?null:id;if(to===null)sel=id;render()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {pick,to,drop}=b.dataset;
+ if(pick){sel=pick;fresh=null;render();document.querySelector(`[data-pick="${pick}"]`).focus()}
+ else if(to!==undefined){const j=byId(sel);change(j.id,+to);say(`${drivers[to].n} has ${j.name}, leaving ${clock(j.s)}.`);document.querySelector('[data-pick][aria-pressed=true]')?.focus({preventScroll:true})}
+ else if(drop){const j=byId(drop),n=drivers[j.d].n;change(drop,null);say(`${n} taken off ${j.name}.`)}
+ else if(b.parentNode===toast){const [id,d]=history.pop();byId(id).d=d;if(d===null)sel=id;fresh=null;toast.hidden=true;render()}
+});
+document.getElementById('ticks').innerHTML=[8,9,10,11,12,13].map(h=>`<span style="left:${(h-8)*20}%">${(h+11)%12+1}${h===8?' AM':''}</span>`).join('');
+document.documentElement.style.setProperty('--now',(NOW-START)/SPAN*100+'%');
+render();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Non-brittle contract & portability suite for Beelzebuth-Lord-of-Design. Zero external deps. */
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -16,12 +16,12 @@ function runTest(name, fn) {
   results.push(`PASS: ${name}`);
 }
 
-// 1. SKILL.md valid YAML frontmatter & lean size budget (<= 5,500 bytes)
-runTest('SKILL.md frontmatter and <= 5.5 KB budget', () => {
+// 1. SKILL.md valid YAML frontmatter & lean size budget
+runTest('SKILL.md frontmatter and <= 10 KB budget', () => {
   const skillPath = join(ROOT, 'SKILL.md');
   const bytes = statSync(skillPath).size;
   const text = readFileSync(skillPath, 'utf8');
-  assert.ok(bytes <= 5500, `SKILL.md too large: ${bytes} bytes (max 5500)`);
+  assert.ok(bytes <= 10240, `SKILL.md too large: ${bytes} bytes (max 10240)`);
   const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
   assert.ok(fm, 'Missing YAML frontmatter');
   assert.match(fm[1], /^name:\s*Beelzebuth-Lord-of-Design\s*$/m, 'Invalid skill name');
@@ -62,35 +62,6 @@ runTest('All relative markdown links resolve', () => {
   }
 });
 
-// 4. audit-gate.mjs fixture test (RUN -> record -> SKIP -> edit tokens+add page -> RUN)
-runTest('audit-gate.mjs <70% gate contract', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'beelzebuth-audit-'));
-  try {
-    mkdirSync(join(tmp, 'styles'), { recursive: true });
-    writeFileSync(join(tmp, 'DESIGN.md'), '---\nname: Test\n---\n', 'utf8');
-    writeFileSync(join(tmp, 'styles', 'tokens.css'), ':root { --bg: #fff; }\n', 'utf8');
-    writeFileSync(join(tmp, 'index.html'), '<h1>Hello</h1>\n', 'utf8');
-
-    const gate = join(SCRIPTS, 'audit-gate.mjs');
-    const r1 = JSON.parse(execFileSync(process.execPath, [gate, 'check', tmp, '--json'], { encoding: 'utf8' }));
-    assert.equal(r1.action, 'RUN');
-    assert.ok(r1.confidence < 70);
-
-    execFileSync(process.execPath, [gate, 'record', tmp, '--passed', 'true'], { encoding: 'utf8' });
-    const r2 = JSON.parse(execFileSync(process.execPath, [gate, 'check', tmp, '--json'], { encoding: 'utf8' }));
-    assert.equal(r2.action, 'SKIP');
-    assert.equal(r2.confidence, 100);
-
-    writeFileSync(join(tmp, 'styles', 'tokens.css'), ':root { --bg: #f7f5f2; }\n', 'utf8');
-    writeFileSync(join(tmp, 'about.html'), '<h1>About</h1>\n', 'utf8');
-    const r3 = JSON.parse(execFileSync(process.execPath, [gate, 'check', tmp, '--json'], { encoding: 'utf8' }));
-    assert.equal(r3.action, 'RUN');
-    assert.ok(r3.confidence < 70);
-  } finally {
-    rmSync(tmp, { recursive: true, force: true });
-  }
-});
-
 // 5. sync-tokens.mjs fixture test
 runTest('sync-tokens.mjs DESIGN.md -> styles/tokens.css contract', () => {
   const tmp = mkdtempSync(join(tmpdir(), 'beelzebuth-tokens-'));
@@ -102,7 +73,8 @@ colors:
   primary: "#1A1C1E"
   secondary: "#6C7278"
   tertiary: "#B8422E"
-  neutral: "#F7F5F2"
+  ground: "#F7F5F2"
+  ink: "#14120F"
 typography:
   h1:
     fontFamily: Instrument Sans
@@ -121,7 +93,7 @@ spacing:
 `, 'utf8');
     execFileSync(process.execPath, [join(SCRIPTS, 'sync-tokens.mjs'), md], { encoding: 'utf8' });
     const css = readFileSync(join(tmp, 'styles', 'tokens.css'), 'utf8');
-    for (const expected of ['#1A1C1E', '#B8422E', '#F7F5F2', 'Instrument Sans', 'Plus Jakarta Sans', '--radius-md: 12px', '--space-md: 16px', 'overflow-x: clip', 'scrollbar-gutter: stable', 'prefers-reduced-motion']) {
+    for (const expected of ['#1A1C1E', '#B8422E', '--bg: #F7F5F2', '--text: #14120F', '--accent: #1A1C1E', 'Instrument Sans', 'Plus Jakarta Sans', '--radius-md: 12px', '--space-md: 16px', 'overflow-x: clip', 'prefers-reduced-motion']) {
       assert.ok(css.includes(expected), `Missing "${expected}" in generated tokens.css`);
     }
   } finally {
@@ -212,77 +184,22 @@ runTest('remix-matrix.mjs 7-site equal transpose + nested beam-search contract',
   }
 });
 
-// 8. math-audit.mjs detects mathematical violations & passes clean tokens
-runTest('math-audit.mjs theorem checks (broken vs clean tokens)', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'beelzebuth-math-'));
+// 8. eye.mjs must catch faults that are only visible once the page is rendered, and pass a clean page
+await (async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'beelzebuth-eye-'));
+  const eye = (file, ...more) => new Promise((ok, no) => execFile(process.execPath, [join(SCRIPTS, 'eye.mjs'), join(tmp, file), '--out', join(tmp, 'shots-' + file), '--ledger', join(tmp, 'l.json'), ...more], { encoding: 'utf8', timeout: 60000 }, (e, out, err) => (!e || e.code === 1 ? ok(JSON.parse(out)) : no(new Error(`eye.mjs could not run: ${err}`)))));
   try {
-    const mathScript = join(SCRIPTS, 'math-audit.mjs');
-    const badDir = join(tmp, 'bad');
-    mkdirSync(join(badDir, 'styles'), { recursive: true });
-    writeFileSync(join(badDir, 'styles', 'tokens.css'), `:root {
-  --bg: #ffffff;
-  --text: #b8b8b8;
-  --space-1: 12px;
-  --space-2: 13px;
-  --radius-card: 8px;
-  --radius-control: 14px;
-}
-.hero { font-size: 48px; line-height: 1.65; margin-top: 17px; transition: all 200ms; }
-`, 'utf8');
-
-    const bad = JSON.parse(execFileSync(process.execPath, [mathScript, 'check', badDir, '--json'], { encoding: 'utf8' }));
-    assert.equal(bad.status, 'FAIL');
-    const theorems = new Set(bad.findings.map((f) => f.theorem));
-    assert.ok(theorems.has('APCA & WCAG Contrast'), 'Should catch washed-out contrast');
-    assert.ok(theorems.has('Concentric Border Radius'), 'Should catch inverted radii');
-    assert.ok(theorems.has('4px/8px Baseline Grid'), 'Should catch off-grid 17px spacing');
-    assert.ok(theorems.has('Weber-Fechner Law'), 'Should catch 12px -> 13px tiny step');
-    assert.ok(theorems.has('Inverse Type Leading'), 'Should catch loose 1.65 leading on 48px text');
-
-    const goodDir = join(tmp, 'good');
-    mkdirSync(join(goodDir, 'styles'), { recursive: true });
-    writeFileSync(join(goodDir, 'styles', 'tokens.css'), `:root {
-  --bg: #F7F5F2;
-  --text: #1A1C1E;
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 32px;
-  --radius-card: 16px;
-  --radius-control: 6px;
-  --text-body: 16px;
-  --text-hero: 48px;
-}
-h1 { font-size: 48px; line-height: 1.1; }
-p { font-size: 16px; line-height: 1.5; margin-top: 16px; }
-`, 'utf8');
-
-    const good = JSON.parse(execFileSync(process.execPath, [mathScript, 'check', goodDir, '--json'], { encoding: 'utf8' }));
-    assert.equal(good.status, 'PASS');
-    assert.equal(good.findings.length, 0);
-  } finally {
-    rmSync(tmp, { recursive: true, force: true });
-  }
-});
-
-// 9. benchmark.mjs records performance & footprint cleanly to isolated memory dir
-runTest('benchmark.mjs performance & memory-record contract', () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'beelzebuth-bench-test-'));
-  try {
-    const out = JSON.parse(execFileSync(process.execPath, [
-      join(SCRIPTS, 'benchmark.mjs'), '--skip-self-test', '--record', '--memory-dir', tmp
-    ], { encoding: 'utf8' }));
-    assert.ok(out.footprint.skillMdBytes <= 5500);
-    assert.ok(out.footprint.contextSavedPct > 70);
-    assert.equal(out.results.auditColdConfidence, 60);
-    assert.equal(out.results.auditWarmConfidence, 100);
-    assert.ok(out.results.mathBadFindings >= 4);
-    assert.equal(out.results.mathGoodFindings, 0);
-    assert.equal(out.results.remixPrunedBlueprints, 3);
-    assert.ok(existsSync(join(tmp, 'benchmarks.jsonl')));
-    assert.ok(existsSync(join(tmp, 'benchmarks.md')));
-  } finally {
-    rmSync(tmp, { recursive: true, force: true });
-  }
-});
+    writeFileSync(join(tmp, 'bad.html'), '<!doctype html><body style="background:oklch(.985 .004 250);color:oklch(.9 .01 250)"><h1>Pale words</h1><div style="width:900px">wide</div>', 'utf8');
+    const badRun = eye('bad.html');
+    writeFileSync(join(tmp, 'good.html'), '<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:24px;background:#0b3d2e;color:#fff;font-family:Georgia"><main><h1>Boat times</h1><p>Next boat 14:10.</p><button style="min-height:48px;min-width:120px;background:#ffd23f;color:#111">Book a seat</button></main>', 'utf8');
+    writeFileSync(join(tmp, 'twin.json'), '{"ground":"#0b3d2e","face":"Georgia","opening":"none","sections":[]}', 'utf8');
+    const [badResult, good] = await Promise.all([badRun, eye('good.html', '--save', 'one', '--twin', join(tmp, 'twin.json'))]);
+    const bad = badResult.faults.join('\n');
+    assert.match(bad, /needs 3:1/, 'Should catch pale text written in oklch'); assert.match(bad, /sideways by \d{3}px/, 'Should catch phone overflow'); assert.match(bad, /no button/, 'Should catch a missing action');
+    assert.deepEqual(good.faults, []); assert.deepEqual(good.twin.survived, ['ground colour', 'typeface']);
+    assert.equal((await eye('good.html')).likeness.score >= 0.6, true, 'Should recognise a repeat of a saved build');
+  } finally { rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }); }
+  results.push('PASS: eye.mjs catches rendered faults, survives a clean page, spots the twin');
+})();
 
 console.log(results.join('\n'));

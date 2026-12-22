@@ -1,0 +1,38 @@
+missing verdicts: none
+
+overall
+  Beelzebuth rebuilt       beat others 67/72 = 93%  mean scores {'craft': 7.78, 'original': 9.06, 'useful': 7.67}
+  impeccable               beat others 44/72 = 61%  mean scores {'craft': 7.17, 'original': 7.33, 'useful': 7.72}
+  frontend-design          beat others 43/72 = 60%  mean scores {'craft': 7.06, 'original': 6.67, 'useful': 7.89}
+  Beelzebuth original      beat others 17/72 = 24%  mean scores {'craft': 6.5, 'original': 5.39, 'useful': 7.22}
+  no skill                 beat others 9/72 = 12%  mean scores {'craft': 6.17, 'original': 4.67, 'useful': 7.33}
+
+ no skill head to head
+   vs frontend-design          3-15  win rate 17%  95% interval 0%-50%
+   vs Beelzebuth original      6-12  win rate 33%  95% interval 0%-67%
+   vs impeccable               0-18  win rate 0%  95% interval 0%-0%
+   vs Beelzebuth rebuilt       0-18  win rate 0%  95% interval 0%-0%
+
+ frontend-design head to head
+   vs no skill                 15-3  win rate 83%  95% interval 50%-100%
+   vs Beelzebuth original      15-3  win rate 83%  95% interval 50%-100%
+   vs impeccable               9-9  win rate 50%  95% interval 17%-83%
+   vs Beelzebuth rebuilt       4-14  win rate 22%  95% interval 0%-56%
+
+ Beelzebuth original head to head
+   vs no skill                 12-6  win rate 67%  95% interval 33%-100%
+   vs frontend-design          3-15  win rate 17%  95% interval 0%-50%
+   vs impeccable               1-17  win rate 6%  95% interval 0%-17%
+   vs Beelzebuth rebuilt       1-17  win rate 6%  95% interval 0%-17%
+
+ impeccable head to head
+   vs no skill                 18-0  win rate 100%  95% interval 100%-100%
+   vs frontend-design          9-9  win rate 50%  95% interval 17%-83%
+   vs Beelzebuth original      17-1  win rate 94%  95% interval 83%-100%
+   vs Beelzebuth rebuilt       0-18  win rate 0%  95% interval 0%-0%
+
+ Beelzebuth rebuilt head to head
+   vs no skill                 18-0  win rate 100%  95% interval 100%-100%
+   vs frontend-design          14-4  win rate 78%  95% interval 44%-100%
+   vs Beelzebuth original      17-1  win rate 94%  95% interval 83%-100%
+   vs impeccable               18-0  win rate 100%  95% interval 100%-100%

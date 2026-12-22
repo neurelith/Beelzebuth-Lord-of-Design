@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel horse restoration · Lancaster, Pennsylvania</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10251f;--ink2:#17332b;--ivory:#f1e9d6;--paper:#f6f1e4;--gold:#d5a84a;--red:#96271f}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:17px/1.65 "Libre Franklin",sans-serif;background:var(--ink);color:var(--ivory)}
+h1,h2,h3,.num{font-family:"Bodoni Moda",serif;font-weight:400;line-height:1.08;font-variation-settings:"opsz" 24}
+.w{max-width:1200px;margin:auto;padding:0 40px}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;font-size:15px;align-items:center}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);padding:13px 24px;font:600 15px "Libre Franklin";text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#ecc36b}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-bottom:64px}
+h1{font-size:clamp(46px,6vw,82px);letter-spacing:-.01em}h1 em{color:var(--gold)}
+.lead{margin:24px 0 32px;max-width:30em;color:#cfd8cd}
+figure{text-align:center}svg{width:100%;height:auto;max-height:620px;display:block}
+.tabs{display:inline-flex;border:1px solid #5d7268;margin-top:12px}
+.tabs button{background:none;color:var(--ivory);border:0;padding:10px 18px;font:500 14px "Libre Franklin";cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ivory);color:var(--ink)}
+figcaption{font-size:14px;color:#a9bbb0;margin-top:10px;min-height:3.3em}
+.ol{fill:none;stroke:#1c120c;stroke-width:5;stroke-linejoin:round}
+.coat,.far,.hair,.hoof,.cloth,.saddle,.gold,.gilt,.j1,.j2{transition:fill .6s}
+.coat{fill:#efe6d2}.far{fill:#c6baa0}.hair{fill:#c9922f}.hoof{fill:#2b1c14}.cloth{fill:#96271f}.saddle{fill:#1f4a63}.gold,.gilt{fill:#e2b24e}.j1{fill:#b4202a}.j2{fill:#1d7a63}
+.shade{fill:#7d6a55;opacity:.18}.dapple{stroke:#9d937f;stroke-width:13;stroke-linecap:round;opacity:.3;fill:none}
+.grain{stroke:#6b4423;stroke-width:1.6;fill:none;opacity:0}.line{stroke:#5c3a0e;stroke-width:2.5;fill:none}
+.cloth,.saddle,.gold{stroke:#1c120c;stroke-width:2}.strap{stroke:#7a1d17;stroke-width:8;fill:none;stroke-linecap:round}
+.received .coat{fill:#8d8471}.received .far{fill:#6f6758}.received .hair{fill:#5d4b39}.received .cloth{fill:#6b4a42}.received .saddle{fill:#474a48}.received .gold,.received .gilt{fill:#8a7650}.received .j1,.received .j2{fill:#55524a}.received .strap{stroke:#4b3a32}
+.wood .coat,.wood .cloth,.wood .saddle,.wood .gold,.wood .gilt,.wood .j1,.wood .j2{fill:#c08a53}.wood .far{fill:#96683d}.wood .hair{fill:#a87343}.wood .hoof{fill:#7d5230}.wood .strap{stroke:#8a5a30}.wood .grain{opacity:.65}.wood .dapple{opacity:0}
+.facts{background:var(--red);padding:36px 0}
+.facts .w{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.num{font-size:64px;display:block}
+.light{background:var(--paper);color:#1d1a15;padding:96px 0}
+h2{font-size:clamp(34px,4vw,52px);margin-bottom:20px}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+ol.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid #1d1a1533;padding:22px 0 22px 64px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:16px;font:italic 38px "Bodoni Moda";font-variation-settings:"opsz" 18;color:var(--red)}
+h3{font-size:26px;margin-bottom:6px}
+.case{padding:96px 0;background:var(--ink2)}
+.hours{font-size:clamp(110px,19vw,240px);color:var(--gold);line-height:.9;display:block}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.ph{aspect-ratio:4/5;border:1px dashed #7c6f55;display:grid;place-items:center;text-align:center;padding:24px;color:#6a604c;font-size:14px;background:#ece4d0}
+.works p{margin-top:10px;font-size:15px}
+.enq{padding:96px 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-size:14px;font-weight:500}.full{grid-column:1/-1}
+input,select,textarea{width:100%;margin-top:6px;background:#f6f1e4;color:#1d1a15;border:0;padding:12px;font:16px "Libre Franklin"}
+dl{margin-top:28px}dt{font-size:14px;color:#a9bbb0}dd{font:26px "Bodoni Moda";margin-bottom:16px}
+#out{grid-column:1/-1;display:none}#out textarea{height:220px}
+footer{border-top:1px solid #ffffff22;padding:28px 0;font-size:14px;color:#a9bbb0}
+@media(max-width:820px){.w{padding:0 20px}.hero,.two{grid-template-columns:1fr;gap:32px}.facts .w,.works,form{grid-template-columns:1fr}.facts .w{gap:12px}.num{font-size:48px}.num.hours{font-size:150px}.light,.case,.enq{padding:64px 0}nav span{font-size:13px}.btn{padding:11px 16px}.tabs button{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="w"><nav><span>Carousel horse restoration<br>Lancaster, Pennsylvania</span><a class="btn" href="#enquire">Enquire</a></nav>
+<div class="hero"><div><h1>Old carousel horses, <em>carved true</em> and painted again.</h1>
+<p class="lead">Restoration and repainting of vintage fairground horses for museum collections and private owners, from a studio with 31 years at the bench.</p>
+<a class="btn" href="#enquire">Enquire about a commission</a>
+<p style="margin-top:16px;font-size:15px;color:#a9bbb0">From $6,800. Waitlist opens March 2027.</p></div>
+<figure><svg id="horse" class="finished" viewBox="40 0 580 600" role="img" aria-label="Illustration of a carved standing carousel horse on a brass pole">
+<defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#6d4c16"/><stop offset=".4" stop-color="#ffe9a8"/><stop offset="1" stop-color="#7c5819"/></linearGradient>
+<clipPath id="cb"><path d="M205 268C215 238 262 232 300 246C335 258 372 244 408 238C462 232 492 270 484 318C478 362 446 380 410 372C372 366 340 390 290 386C240 384 196 370 190 330C186 306 194 286 205 268Z"/><path d="M196 300C190 250 196 200 168 168L150 150C168 122 214 112 240 140C270 172 262 224 312 252L280 330Z"/><path d="M178 128C152 126 132 148 118 176L84 222C74 238 82 256 100 256C112 258 122 250 130 240C146 230 166 226 180 208C194 192 214 176 214 156C214 138 198 128 178 128Z"/></clipPath></defs>
+<ellipse cx="330" cy="548" rx="230" ry="12" fill="#000" opacity=".35"/>
+<rect x="318" y="0" width="14" height="560" fill="url(#br)"/>
+<path d="M318 20l14-9M318 40l14-9M318 60l14-9M318 80l14-9M318 100l14-9M318 120l14-9M318 140l14-9M318 160l14-9M318 180l14-9M318 200l14-9" stroke="#6d4c16" stroke-width="3" fill="none"/>
+<path class="ol" d="M250 350C262 390 250 420 236 446L232 516L250 516L258 452C280 420 292 390 290 360Z"/><path class="ol" d="M398 340C392 388 420 420 418 450L404 516L424 516L444 452C446 420 434 392 444 350Z"/><path class="far" d="M250 350C262 390 250 420 236 446L232 516L250 516L258 452C280 420 292 390 290 360Z"/><path class="far" d="M398 340C392 388 420 420 418 450L404 516L424 516L444 452C446 420 434 392 444 350Z"/>
+<path class="ol" d="M474 262C530 250 560 292 552 344C546 386 566 418 590 430C552 456 510 432 508 392C506 362 520 340 508 314C500 296 488 290 470 294Z"/><path class="hair" d="M474 262C530 250 560 292 552 344C546 386 566 418 590 430C552 456 510 432 508 392C506 362 520 340 508 314C500 296 488 290 470 294Z"/>
+<path class="ol" d="M176 134L174 96L194 130ZM196 134L208 100L214 144Z"/><path class="ol" d="M196 300C190 250 196 200 168 168L150 150C168 122 214 112 240 140C270 172 262 224 312 252L280 330Z"/><path class="ol" d="M205 268C215 238 262 232 300 246C335 258 372 244 408 238C462 232 492 270 484 318C478 362 446 380 410 372C372 366 340 390 290 386C240 384 196 370 190 330C186 306 194 286 205 268Z"/><path class="ol" d="M178 128C152 126 132 148 118 176L84 222C74 238 82 256 100 256C112 258 122 250 130 240C146 230 166 226 180 208C194 192 214 176 214 156C214 138 198 128 178 128Z"/><path class="ol" d="M204 330C196 366 168 372 142 380C124 388 122 402 126 430L132 462L150 458L146 408C170 410 214 404 240 370Z"/><path class="ol" d="M448 318C478 354 470 398 488 434L482 516L502 516L512 432C506 396 514 350 482 300Z"/><path class="coat" d="M176 134L174 96L194 130ZM196 134L208 100L214 144Z"/><path class="coat" d="M196 300C190 250 196 200 168 168L150 150C168 122 214 112 240 140C270 172 262 224 312 252L280 330Z"/><path class="coat" d="M205 268C215 238 262 232 300 246C335 258 372 244 408 238C462 232 492 270 484 318C478 362 446 380 410 372C372 366 340 390 290 386C240 384 196 370 190 330C186 306 194 286 205 268Z"/><path class="coat" d="M178 128C152 126 132 148 118 176L84 222C74 238 82 256 100 256C112 258 122 250 130 240C146 230 166 226 180 208C194 192 214 176 214 156C214 138 198 128 178 128Z"/><path class="coat" d="M204 330C196 366 168 372 142 380C124 388 122 402 126 430L132 462L150 458L146 408C170 410 214 404 240 370Z"/><path class="coat" d="M448 318C478 354 470 398 488 434L482 516L502 516L512 432C506 396 514 350 482 300Z"/>
+<g clip-path="url(#cb)">
+ <path class="shade" d="M180 345C260 395 380 395 490 325L500 420L170 420Z"/>
+ <path class="dapple" d="M430 262h.1M452 280h.1M462 306h.1M438 296h.1M420 276h.1M446 330h.1M466 342h.1M222 320h.1M240 342h.1M214 346h.1M232 296h.1M200 214h.1M214 236h.1M196 246h.1"/>
+ <path class="grain" d="M60 170Q300 150 540 190M60 205Q300 225 540 215M60 262Q300 250 540 275M60 310Q300 330 540 300M60 352Q300 340 540 362"/>
+</g>
+<path class="ol" d="M230 512L252 512L256 534L224 534Z"/><path class="ol" d="M402 512L426 512L426 534L396 534Z"/><path class="ol" d="M131 456L152 452L162 472L134 480Z"/><path class="ol" d="M480 512L504 512L508 534L474 534Z"/><path class="hoof" d="M230 512L252 512L256 534L224 534Z"/><path class="hoof" d="M402 512L426 512L426 534L396 534Z"/><path class="hoof" d="M131 456L152 452L162 472L134 480Z"/><path class="hoof" d="M480 512L504 512L508 534L474 534Z"/>
+<path class="ol" d="M186 126C232 104 276 136 276 178C278 206 296 222 330 236C300 244 286 238 274 230C290 258 280 280 262 290C262 264 250 254 238 246C244 268 232 288 214 296C222 268 214 250 208 238C226 196 218 156 186 126Z"/><path class="hair" d="M186 126C232 104 276 136 276 178C278 206 296 222 330 236C300 244 286 238 274 230C290 258 280 280 262 290C262 264 250 254 238 246C244 268 232 288 214 296C222 268 214 250 208 238C226 196 218 156 186 126Z"/>
+<path class="line" d="M226 140C250 170 244 208 262 232M210 150C240 190 230 232 236 262M492 280C540 290 524 350 540 386M504 270C552 300 530 360 566 422"/>
+<g class="trim">
+ <path class="cloth" d="M290 252C330 262 372 250 410 244L424 344C392 366 368 344 346 366C326 346 304 368 280 346Z"/>
+ <path class="gold" d="M284 334C304 354 326 332 346 352C368 330 392 352 421 332L424 344C392 366 368 344 346 366C326 346 304 368 280 346Z"/>
+ <path class="saddle" d="M298 250C302 222 318 232 330 248C350 256 370 250 384 226C400 222 398 244 394 256C390 292 372 302 344 300C316 300 298 286 298 250Z"/>
+ <path class="strap" d="M340 300L346 388M196 262C214 310 250 330 298 270M394 254C430 262 466 252 484 280M118 182L152 222M152 222C170 190 176 160 180 134M92 236C130 232 150 196 214 164"/>
+ <circle cx="214" cy="302" r="12" class="gilt"/><circle cx="214" cy="302" r="9" class="j1"/><circle cx="211.3" cy="299.3" r="2.6999999999999997" fill="#fff" opacity=".8"/><circle cx="250" cy="312" r="10" class="gilt"/><circle cx="250" cy="312" r="7" class="j2"/><circle cx="247.9" cy="309.9" r="2.1" fill="#fff" opacity=".8"/><circle cx="436" cy="258" r="11" class="gilt"/><circle cx="436" cy="258" r="8" class="j2"/><circle cx="433.6" cy="255.6" r="2.4" fill="#fff" opacity=".8"/><circle cx="346" cy="328" r="14" class="gilt"/><circle cx="346" cy="328" r="11" class="j1"/><circle cx="342.7" cy="324.7" r="3.3" fill="#fff" opacity=".8"/><circle cx="132" cy="197" r="8" class="gilt"/><circle cx="132" cy="197" r="5" class="j2"/><circle cx="130.5" cy="195.5" r="1.5" fill="#fff" opacity=".8"/>
+</g>
+<path d="M148 172q10-9 21-1q-11 9-21 1Z" fill="#f7f0de" stroke="#1c120c" stroke-width="2"/><circle cx="158" cy="171" r="4" fill="#1c120c"/>
+<ellipse cx="94" cy="238" rx="4" ry="6" fill="#4a1a12" transform="rotate(35 94 238)"/>
+<path d="M88 250q14 2 28-8" stroke="#1c120c" stroke-width="2.5" fill="none"/>
+</svg><div class="tabs" role="group" aria-label="Restoration stage">
+<button data-s="received" aria-pressed="false">As received</button><button data-s="wood" aria-pressed="false">Stripped to wood</button><button data-s="finished" aria-pressed="true">Repainted</button></div>
+<figcaption id="cap" aria-live="polite"></figcaption></figure></div></header>
+<section class="facts" aria-label="Studio record"><div class="w"><p><span class="num">31</span>years restoring carousel figures</p><p><span class="num">140+</span>figures restored</p><p><span class="num">420</span>hours on one 1912 Dentzel stander</p></div></section>
+<main>
+<section class="light"><div class="w two"><div><h2>How a figure moves through the studio</h2><p>A typical sequence. The scope for your figure is agreed with you before any paint is touched, including how much original surface is to be kept.</p></div>
+<ol class="steps">
+<li><h3>Examination</h3>Photographs, condition notes, and a look beneath later layers to find what paint and carving survive.</li>
+<li><h3>Stripping</h3>Later coats come off in stages. Original paint worth keeping is recorded or left in place.</li>
+<li><h3>Joinery and carving</h3>Open glue joints, cracks, rot and missing pieces such as ears, hooves and tail sections are repaired in wood.</li>
+<li><h3>Paint and leaf</h3>Priming, body colour, shading, trappings, metal leaf and jewels, then a protective varnish.</li></ol></div></section>
+<section class="case"><div class="w two"><div><span class="num hours">420</span><p>hours of work</p></div>
+<div><h2>A 1912 Dentzel stander</h2><p>The Dentzel company of Philadelphia made some of the most admired American carousel figures, known for naturalistic carving. A stander is a horse carved with its feet on the platform, usually placed on the outer ring where the public sees it closest.</p>
+<p style="margin-top:16px">This one took 420 hours: more than ten full working weeks on a single horse. Ask to see its record when you enquire.</p></div></div></section>
+<section class="light"><div class="w"><h2>Recent work</h2><p>Before-and-after photographs belong here. The horse at the top of this page is a drawing, not a restored figure.</p>
+<div class="works"><div><div class="ph">Photograph to come:<br>1912 Dentzel stander, full side view</div><p>1912 Dentzel stander, 420 hours</p></div>
+<div><div class="ph">Photograph to come:<br>head and mane detail</div><p>Carving and paint detail</p></div>
+<div><div class="ph">Photograph to come:<br>the same figure before treatment</div><p>Condition on arrival</p></div></div></div></section>
+<section class="enq" id="enquire"><div class="w two"><div><h2>Ask about a commission</h2><p>Tell me about the figure. Rough answers are fine.</p>
+<dl><dt>Commissions start at</dt><dd>$6,800</dd><dt>Waitlist opens</dt><dd>March 2027</dd><dt>Studio</dt><dd>Lancaster, Pennsylvania</dd></dl></div>
+<form id="f"><label>Your name<input name="n" required autocomplete="name"></label><label>Email<input name="e" type="email" required autocomplete="email"></label>
+<label class="full">You are<select name="w"><option>A museum curator</option><option>A private collector</option><option>Someone else</option></select></label>
+<label class="full">The figure: maker and date if known, size, condition<textarea name="m" rows="5" required></textarea></label>
+<div class="full"><button class="btn">Prepare my enquiry</button></div>
+<div id="out" role="status"><label>Your enquiry is ready. Copy it into an email to the studio (address to be added).<textarea id="msg" readonly></textarea></label><button type="button" class="btn" id="copy" style="margin-top:10px">Copy text</button></div></form></div></section>
+</main>
+<footer><div class="w">Carousel horse restoration and repainting · Lancaster, Pennsylvania</div></footer>
+<script>
+const caps={received:"As received: layers of later park paint, dulled and flattened. (Illustration)",wood:"Stripped to wood: joints, grain and old repairs can be seen and treated. (Illustration)",finished:"Repainted: body colour, shading, leaf and jewels. (Illustration)"};
+const h=document.getElementById('horse'),c=document.getElementById('cap'),bs=document.querySelectorAll('[data-s]');
+function set(s){h.setAttribute('class',s);c.textContent=caps[s];bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s))}
+bs.forEach(b=>b.onclick=()=>set(b.dataset.s));set('finished');
+const f=document.getElementById('f'),m=document.getElementById('msg');
+f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);m.value=`Commission enquiry\n\nName: ${d.get('n')}\nEmail: ${d.get('e')}\nI am: ${d.get('w')}\n\nThe figure:\n${d.get('m')}`;document.getElementById('out').style.display='block'};
+document.getElementById('copy').onclick=async e=>{m.select();try{await navigator.clipboard.writeText(m.value)}catch(_){document.execCommand('copy')}e.target.textContent='Copied'};
+</script></body></html>

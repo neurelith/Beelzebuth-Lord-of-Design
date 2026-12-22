@@ -13,7 +13,7 @@
 | **AI Product UI** | `Low` | `ui-design-brain/components.md` + thinking/streaming/approval/undo states |
 | **Redesign Existing App / Screen** | `Low-Med` | `mobbin` `redesign-screen` + `impeccable` + `sloplint.mjs --before` -> `--kept` |
 | **3D Models / WebGL Hero / CAD** | `Low` | `wrong-nebula/sculta` (`npx -y sculta-3d` -> `.glb` / studio `.png` / `.svg`) + `AnimMasterLib` / Three.js |
-| **Generic UI Rescue** | `Low` | `audit-gate.mjs` + `sloplint.mjs` + `impeccable` (`audit`, `polish`) |
+| **Generic UI Rescue** | `Low` | `eye.mjs` + `impeccable` (`audit`, `polish`) |
 | **URL / Repo / Image / Video Taste** | `Med` | `extract-taste` (`measure.mjs` + `canvas/`) or direct source read for GitHub repos |
 | **Multi-Screen Flow Study** | `Med` | `mobbin` MCP (read its `best-practices` + `search` skills first) |
 | **Flagship Multi-Direction Explore** | `High` | `explore`: 2–3 parallel `invoke_subagent` builds (flagship launches only) |

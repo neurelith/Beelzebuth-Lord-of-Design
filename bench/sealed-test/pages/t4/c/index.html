@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hullwise | Boat-bottom cleaning at your slip, Puget Sound</title>
+<meta name="description" content="Divers clean your sailboat's bottom at your slip. No haul-out. $3.25 per foot monthly. Photo report within 24 hours. 14 Puget Sound marinas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--paper:#eef2ee;--white:#fbfcfa;--ink:#08222b;--muted:#3d545b;--deep:#06303a;--deeper:#041f27;--foam:#e6f4f1;--soft:#a9cbc8;
+--flag:#e4451f;--flag-ink:#b23010;--line:#c5d2cf;--weed:#5d7d2c;--weed2:#8a8f2e;--shell:#d8d0b4;--paint:#a83a2a;--sea:#0b4551;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;
+--ease-out:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:1.0625rem;line-height:1.55;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.2vw,4.5rem);font-weight:800}
+h2{font-size:clamp(2.1rem,4vw,3.25rem);font-weight:800}
+h3{font-size:1.5rem;font-weight:600}
+p{text-wrap:pretty}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flag);outline-offset:3px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:12px;font:800 1.5rem var(--display);text-decoration:none;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:0;border-radius:8px;background:var(--flag-ink);color:var(--white);font:600 1.0625rem var(--body);text-decoration:none;cursor:pointer;transition:transform .16s var(--ease-out),background-color .16s var(--ease-out)}
+.btn:hover{background:var(--ink)}.btn:active{transform:scale(.97)}
+.btn.sm{min-height:44px;padding:8px 18px;font-size:1rem}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:32px;padding-bottom:64px}
+.hero p.lede{font-size:1.25rem;color:var(--muted);margin:24px 0 32px;max-width:30ch}
+.cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.cta span{font-weight:600;font-variant-numeric:tabular-nums}
+.scene{border-radius:16px;overflow:hidden;background:var(--sea)}
+.scene svg{display:block;width:100%;height:auto}
+.scrub{background:var(--deeper);color:var(--foam);padding:12px 20px 14px}
+.scrub label{display:flex;justify-content:space-between;gap:12px;font-size:.9375rem;font-weight:500}
+input[type=range]{width:100%;height:44px;accent-color:var(--flag);cursor:ew-resize}
+.facts{background:var(--ink);color:var(--foam)}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:28px;padding-bottom:28px}
+.facts b{display:block;font:800 2.25rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.facts li{color:var(--soft);font-size:.9375rem}.facts b{color:var(--foam)}
+.pad{padding-top:96px;padding-bottom:96px}
+.steps{list-style:none;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.steps li{border-top:3px solid var(--ink);padding-top:20px}
+.steps small{display:block;font-weight:600;color:var(--flag-ink);margin-bottom:8px;font-size:.9375rem}
+.steps p{color:var(--muted);margin-top:10px}
+.water{background:var(--deep);color:var(--foam)}
+.price{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start}
+.price>div>p{color:var(--soft);margin-top:20px;max-width:36ch}
+.len{margin-top:32px}
+.len output{font:800 4rem/1 var(--display);font-variant-numeric:tabular-nums;display:block}
+.len label{font-weight:600;display:block;margin-bottom:8px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{display:flex;flex-direction:column;text-align:left;border:2px solid var(--soft);border-radius:12px;padding:24px;cursor:pointer;position:relative}
+.plan input{position:absolute;top:20px;right:20px;width:22px;height:22px;accent-color:var(--flag-ink)}
+.plan strong{font:600 1.25rem var(--display)}
+.plan .tot{font:800 clamp(2.2rem,4.4vw,3.5rem)/1.1 var(--display);margin:20px 0 4px;font-variant-numeric:tabular-nums}
+.plan span{font-size:.9375rem;font-variant-numeric:tabular-nums}
+.plan:has(input:checked){background:var(--white);color:var(--ink);border-color:var(--white)}
+.plan:has(input:focus-visible){outline:3px solid var(--flag);outline-offset:3px}
+.price .btn{margin-top:24px;width:100%}.price .btn:hover{background:var(--deeper)}
+.book{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start}
+.book>div>p{color:var(--muted);margin-top:20px;max-width:34ch}
+.sum{margin-top:32px;border-top:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sum dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+form{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.f{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}
+.f label{font-weight:600;font-size:.9375rem}
+.f input,.f textarea{font:400 1rem var(--body);color:var(--ink);background:var(--white);border:1.5px solid #6d858a;border-radius:8px;padding:12px;min-height:48px;width:100%}
+.f textarea{resize:vertical}
+.f [aria-invalid=true]{border-color:var(--flag-ink);border-width:2px}
+.err{color:var(--flag-ink);font-size:.875rem;font-weight:600;min-height:0}
+#result{margin-top:4px;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:20px}
+#result pre{font:400 .9375rem/1.6 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+footer{background:var(--deeper);color:var(--soft);padding:32px 0;font-size:.9375rem}
+[hidden]{display:none!important}
+@media(max-width:860px){
+.hero,.price,.book{grid-template-columns:1fr;gap:32px}
+.hero{padding-top:16px;padding-bottom:40px}
+.facts ul{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr}
+.pad{padding-top:64px;padding-bottom:64px}
+}
+@media(max-width:520px){
+.wrap{padding-left:18px;padding-right:18px}
+form{grid-template-columns:1fr;padding:20px}
+.plans{grid-template-columns:1fr}
+.cta .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#b23010"/><path d="M0 6 6 0l26 26-6 6Z" fill="#fbfcfa"/></svg>Hullwise</a>
+<a class="btn sm" href="#book">Book a dive</a>
+</div></header>
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Clean bottom. Boat stays put.</h1>
+<p class="lede">Our divers come to your slip and clean your sailboat's hull in the water. No haul-out.</p>
+<div class="cta"><a class="btn" href="#book">Book your first dive</a><span>From $3.25 per foot, monthly</span></div>
+</div>
+<div class="scene">
+<svg viewBox="0 0 640 520" role="img" aria-label="Illustration of a sailboat at its slip. Below the waterline, a diver's pass removes growth from the hull.">
+<rect width="640" height="150" fill="#cfe3e4"/>
+<path d="M0 138q80-22 150-6t150-4t180-8t160 6v24H0Z" fill="#8fb1b2"/>
+<rect y="150" width="640" height="370" fill="#0b4551"/>
+<rect x="318" y="6" width="7" height="112" fill="#08222b"/>
+<path d="M317 10 160 108h157Z" fill="#fbfcfa"/><path d="M327 26 440 108H327Z" fill="#e4451f"/>
+<path d="M70 112H586L566 150H112Z" fill="#fbfcfa"/>
+<path d="M236 112l16-22h120l24 22Z" fill="#e8ece9"/>
+<path id="bottom" d="M112 150H566Q520 224 410 236L392 250L372 420Q370 436 352 436H306Q288 436 292 420L300 244Q180 232 112 150ZM500 214l22-6 4 86q-18 8-30-2Z" fill="#a83a2a"/>
+<clipPath id="hull"><use href="#bottom"/><path d="M112 150H566Q520 224 410 236L392 250L372 420Q370 436 352 436H306Q288 436 292 420L300 244Q180 232 112 150Z"/><path d="M500 214l22-6 4 86q-18 8-30-2Z"/></clipPath>
+<clipPath id="wipe"><rect id="wiperect" x="250" y="150" width="400" height="320"/></clipPath>
+<g clip-path="url(#wipe)"><g clip-path="url(#hull)" id="growth"><rect x="100" y="150" width="480" height="300" fill="#5d7d2c"/></g><g id="tufts"></g></g>
+<path d="M0 150q20-6 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#e6f4f1" stroke-width="3"/>
+<g id="diver" transform="translate(250 330)">
+<g stroke="#041f27" stroke-width="14" stroke-linecap="round" fill="none"><path d="M-22 14-78 42"/><path d="M-22 20-62 70"/></g>
+<path d="M-78 34l-34 12 8 22 30-20ZM-62 66l-28 28 18 14 16-36Z" fill="#e4451f"/>
+<rect x="-52" y="-6" width="56" height="20" rx="10" transform="rotate(-24)" fill="#f2b33d"/>
+<path d="M-26 18 10-12" stroke="#041f27" stroke-width="28" stroke-linecap="round"/>
+<circle cx="26" cy="-27" r="17" fill="#041f27"/><rect x="27" y="-38" width="18" height="13" rx="4" fill="#cfe3e4"/>
+<path d="M8-8 30-6 44-44" stroke="#041f27" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="30" y="-58" width="34" height="13" rx="4" fill="#e6f4f1" transform="rotate(14 47 -52)"/>
+<g fill="none" stroke="#a9cbc8" stroke-width="2"><circle cx="4" cy="-52" r="5"/><circle cx="-10" cy="-78" r="8"/><circle cx="2" cy="-108" r="4"/></g>
+</g>
+</svg>
+<div class="scrub"><label for="clean"><span>Drag to send the diver along the hull</span><output id="pct" for="clean">Illustration</output></label><input id="clean" type="range" min="0" max="100" value="35"></div>
+</div>
+</div>
+
+<div class="facts"><ul class="wrap">
+<li><b>14</b>Puget Sound marinas covered</li>
+<li><b>24 hr</b>Photo report after your dive</li>
+<li><b>0</b>Haul-outs needed</li>
+<li><b>April 6</b>First season starts</li>
+</ul></div>
+
+<section class="wrap pad" aria-labelledby="how">
+<h2 id="how">You don't move the boat.</h2>
+<ol class="steps">
+<li><small>Before the dive</small><h3>Tell us where she sits</h3><p>Send your marina, slip number and boat length. We cover 14 marinas around Puget Sound.</p></li>
+<li><small>Dive day</small><h3>We dive at your slip</h3><p>A diver comes to you and cleans the bottom in the water. No yard booking, no travel lift.</p></li>
+<li><small>Within 24 hours</small><h3>See what's down there</h3><p>You get a photo report, so you can check the part of your boat you never see.</p></li>
+</ol>
+</section>
+
+<section class="water" aria-labelledby="pr"><div class="wrap pad price">
+<div>
+<h2 id="pr">Priced by the foot.</h2>
+<p>Set your boat length and pick how often you want us under it.</p>
+<div class="len"><label for="len">Boat length</label><output id="lenOut" for="len">32 ft</output><input id="len" type="range" min="20" max="60" value="32"></div>
+</div>
+<div>
+<fieldset style="border:0"><legend style="position:absolute;left:-9999px">Choose a plan</legend>
+<div class="plans">
+<label class="plan"><input type="radio" name="plan" value="Monthly" checked><strong>Monthly</strong><span class="tot" id="tm">$104.00</span><span>per month at $3.25 per foot</span></label>
+<label class="plan"><input type="radio" name="plan" value="One-off"><strong>One-off</strong><span class="tot" id="to">$144.00</span><span>single dive at $4.50 per foot</span></label>
+</div></fieldset>
+<a class="btn" href="#book" id="priceCta">Book monthly for $104.00</a>
+</div>
+</div></section>
+
+<section class="wrap pad book" id="book" aria-labelledby="bk">
+<div>
+<h2 id="bk">Book your first dive.</h2>
+<p>The season starts April 6. Pick the earliest date that suits you.</p>
+<dl class="sum">
+<div><dt>Plan</dt><dd id="sPlan">Monthly</dd></div>
+<div><dt>Boat length</dt><dd id="sLen">32 ft</dd></div>
+<div><dt>Price</dt><dd id="sPrice">$104.00 per month</dd></div>
+</dl>
+<p><a href="#pr">Change plan or length</a></p>
+</div>
+<form id="form" novalidate>
+<div class="f"><label for="name">Your name</label><input id="name" name="Name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+<div class="f"><label for="contact">Phone or email</label><input id="contact" name="Contact" required aria-describedby="e-contact"><span class="err" id="e-contact"></span></div>
+<div class="f"><label for="marina">Marina</label><input id="marina" name="Marina" required aria-describedby="e-marina"><span class="err" id="e-marina"></span></div>
+<div class="f"><label for="slip">Slip number</label><input id="slip" name="Slip" required aria-describedby="e-slip"><span class="err" id="e-slip"></span></div>
+<div class="f full"><label for="date">Earliest dive date</label><input id="date" name="Earliest date" type="date" min="2027-04-06" value="2027-04-06" required aria-describedby="e-date"><span class="err" id="e-date"></span></div>
+<div class="f full"><label for="notes">Anything the diver should know (optional)</label><textarea id="notes" name="Notes" rows="3"></textarea></div>
+<button class="btn full" type="submit" id="send">Request my dive</button>
+<div class="full" id="result" role="status" tabindex="-1" hidden><strong id="rTitle"></strong><pre id="rText"></pre><button type="button" class="btn sm" id="copy">Copy request</button></div>
+</form>
+</section>
+</main>
+<footer><div class="wrap">Hullwise. In-water boat-bottom cleaning for sailboats around Puget Sound.</div></footer>
+<script>
+// Set to the URL that should receive booking requests (POST, JSON). Empty = nothing is sent.
+const BOOKING_ENDPOINT = "";
+const $ = id => document.getElementById(id);
+const money = n => '$' + n.toFixed(2);
+
+// hull growth (illustration)
+let s = 7, rnd = () => (s = s * 16807 % 2147483647) / 2147483647, blobs = '', tufts = '';
+for (let i = 0; i < 330; i++) {
+  const x = 110 + rnd()*460, y = 150 + rnd()*290, shell = rnd() < .3;
+  blobs += `<circle cx="${x|0}" cy="${y|0}" r="${(shell ? 2+rnd()*3 : 5+rnd()*11).toFixed(1)}" fill="${shell ? '#d8d0b4' : rnd()<.5 ? '#8a8f2e' : '#3f5f24'}"/>`;
+}
+[[140,175],[175,199],[215,218],[260,231],[298,262],[296,320],[294,385],[330,436],[378,370],[386,300],[430,232],[475,220],[505,285],[540,183]].forEach(([x,y]) => {
+  for (let k = -1; k < 2; k++) tufts += `<path d="M${x+k*7} ${y}q${k*6-5} 12 ${k*8} ${18+rnd()*14}" stroke="#8a8f2e" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+});
+$('growth').insertAdjacentHTML('beforeend', blobs);
+$('tufts').innerHTML = tufts;
+const sweep = () => {
+  const x = 100 + $('clean').value * 4.8;
+  $('wiperect').setAttribute('x', x);
+  const y = x < 290 ? 250 + (x-100)*.4 : x < 390 ? 468 : 300;
+  $('diver').setAttribute('transform', `translate(${x-55} ${Math.min(y,455)})`);
+};
+$('clean').addEventListener('input', sweep); sweep();
+
+// price
+const plan = () => document.querySelector('[name=plan]:checked').value;
+function price() {
+  const L = +$('len').value, m = money(L*3.25), o = money(L*4.5), monthly = plan() === 'Monthly';
+  $('lenOut').textContent = $('sLen').textContent = L + ' ft';
+  $('tm').textContent = m; $('to').textContent = o;
+  $('sPlan').textContent = plan();
+  $('sPrice').textContent = monthly ? m + ' per month' : o + ' one time';
+  $('priceCta').textContent = monthly ? 'Book monthly for ' + m : 'Book one dive for ' + o;
+  $('result').hidden = true;
+}
+$('len').addEventListener('input', price);
+document.querySelectorAll('[name=plan]').forEach(r => r.addEventListener('change', price));
+
+// booking
+const fields = [...$('form').querySelectorAll('[required]')];
+const msg = { name:'Enter your name.', contact:'Enter a phone number or email.', marina:'Enter your marina.', slip:'Enter your slip number.', date:'Choose April 6, 2027 or later.' };
+function check(el) {
+  const v = el.value.trim();
+  let ok = v !== '' && el.validity.valid;
+  if (el.id === 'contact') ok = /^\S+@\S+\.\S+$/.test(v) || v.replace(/\D/g,'').length >= 10;
+  el.setAttribute('aria-invalid', !ok);
+  $('e-' + el.id).textContent = ok ? '' : msg[el.id];
+  return ok;
+}
+fields.forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); $('result').hidden = true; }));
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = fields.filter(el => !check(el));
+  if (bad.length) { bad[0].focus(); return; }
+  const data = Object.fromEntries(new FormData($('form')));
+  Object.assign(data, { Plan: plan(), 'Boat length': $('len').value + ' ft', Price: $('sPrice').textContent });
+  $('rText').textContent = Object.entries(data).filter(([,v]) => v).map(([k,v]) => k + ': ' + v).join('\n');
+  let title = 'Online booking is not connected yet, so this has not been sent. Copy your request to keep it.';
+  if (BOOKING_ENDPOINT) {
+    $('send').disabled = true; $('send').textContent = 'Sending…';
+    try {
+      const r = await fetch(BOOKING_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+      if (!r.ok) throw 0;
+      title = 'Request sent. Here is what you asked for.';
+    } catch { title = 'Your request did not go through. Try again, or copy it below.'; }
+    $('send').disabled = false; $('send').textContent = 'Request my dive';
+  }
+  $('rTitle').textContent = title;
+  $('result').hidden = false; $('result').focus();
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('rText').textContent); $('copy').textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('rText')); $('copy').textContent = 'Selected, press copy'; }
+});
+</script>
+</body>
+</html>

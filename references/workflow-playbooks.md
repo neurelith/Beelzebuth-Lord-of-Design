@@ -77,7 +77,7 @@ Reserve for flagship launches (spawns 2–3x tokens): pick 2–3 orthogonal dire
    - **Pass 2 — Layout & Spacing:** Resolve overlaps, switch posture (`split` <-> `poster`), align grids.
    - **Pass 3 — Color & Accent:** Tune contrast or variant-linked accent states.
    - **Pass 4 — Micro-Interactions:** Layer `stagger`, `spring`, `wipe`, or sticky controls one at a time.
-3. **2-Miss & "Feels Off" Reset Rule:** Whenever the user feels results aren't right without naming exact CSS terms — or two consecutive diffs miss on the same spot — **stop relying on visual tweaks or screenshots alone**. Run `node <skill-dir>/scripts/math-audit.mjs check <target>` and map the defect to [design-math-theorems.md](./design-math-theorems.md) (Modular Scale, Concentric Radii, Gestalt Proximity, APCA $L_c$, $\phi$, optical balance), fix the root ratio in `DESIGN.md`, run `sync-tokens.mjs DESIGN.md`, and rebuild cleanly.
+3. **Two misses, then stop:** when two edits in a row miss, or the user says it feels off without naming why, stop nudging. Run `node <skill-dir>/scripts/eye.mjs <page>`, fix its faults, then answer the three questions in step 6 of `SKILL.md`.
 
 ---
 

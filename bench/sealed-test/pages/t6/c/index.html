@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okafor &amp; Daughter Cobblers · 58 Delancey Row</title>
+<meta name="description" content="Boot and shoe repair at 58 Delancey Row. Resoling from $65, heel tips $18, zippers $40. Tue to Sat, 8 to 6.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f4ef;--white:#fff;--ink:#14251f;--soft:#47574f;--green:#174a3a;--brass:#e8b447;--leather:#9a4f27;--line:#cdd3cb;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{font:400 1.0625rem/1.55 var(--body);color:var(--ink);background:var(--paper);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:700}
+.wrap{max-width:1296px;margin:auto;padding-inline:var(--pad)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
+.name{font:800 1.25rem/1.1 var(--display)}
+.name small{display:block;font:500 .875rem var(--body);color:var(--soft);margin-top:3px}
+.status{font-weight:600;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--leather)}
+.status.open::before{background:#1f8a55}
+.hero{padding-block:clamp(36px,6vw,80px) clamp(32px,4vw,56px)}
+h1{font-size:clamp(3.25rem,10.5vw,8.75rem);font-weight:800;font-stretch:80%;max-width:11ch}
+.intro{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between;margin-top:24px}
+.intro p{font-size:1.25rem;max-width:34ch;color:var(--soft)}
+.btn{display:inline-flex;min-height:52px;align-items:center;padding:0 24px;background:var(--green);color:var(--white);border-radius:6px;font-weight:600;text-decoration:none;transition:background-color .15s}
+.btn:hover{background:var(--ink)}
+.bench{background:var(--green);color:var(--white);padding-block:clamp(40px,6vw,80px)}
+.bench-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:32px}
+figure svg{display:block;width:100%;height:auto}
+.pin circle{fill:var(--brass);stroke:var(--ink);stroke-width:3}
+.pin text{font:800 24px var(--display);fill:var(--ink);text-anchor:middle}
+.part{transition:opacity .2s,filter .2s}
+svg.lit .part{opacity:.45}
+svg.lit .part.on{opacity:1;filter:brightness(1.2)}
+ol{list-style:none;padding:0}
+.jobs li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 16px;padding-block:24px;border-top:1px solid #ffffff40}
+.num{width:36px;height:36px;border-radius:50%;background:var(--brass);color:var(--ink);display:grid;place-items:center;font:800 1.1rem var(--display)}
+.jobs h3{font-size:1.75rem;font-weight:700;align-self:center}
+.price{font:800 2.25rem/1 var(--display);color:var(--brass);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{font:500 .9375rem var(--body);margin-right:6px}
+.jobs p{grid-column:2/-1;color:#dce7e0}
+.note{border-top:1px solid #ffffff40;padding-top:20px;color:#dce7e0}
+.drop{padding-block:clamp(48px,7vw,96px);display:grid;grid-template-columns:1fr minmax(0,440px);gap:48px;align-items:start}
+.steps{counter-reset:s;margin-top:32px}
+.steps li{padding-block:20px;border-top:1px solid var(--line)}
+.steps h3{font-size:1.5rem;margin-bottom:8px}
+.steps p{color:var(--soft);max-width:48ch}
+.ticket{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:32px;box-shadow:0 24px 40px -28px #14251f66}
+.hole{width:22px;height:22px;border-radius:50%;background:var(--paper);border:3px solid var(--brass);margin:0 auto 20px}
+.addr{font:800 clamp(2.5rem,5vw,3.5rem)/.95 var(--display);font-stretch:80%}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:left;border-top:1px dashed var(--line);font-weight:400}
+td{text-align:right}
+tr.today{background:#fbeccb}
+tr.today th,tr.today td{font-weight:600}
+footer{background:var(--ink);color:var(--white);padding-block:40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer strong{font:800 1.5rem var(--display)}
+@media(max-width:860px){.bench-grid,.drop{grid-template-columns:1fr}.intro .btn{width:100%;justify-content:center}}
+@media(max-width:460px){.ticket{padding:24px 20px}.price{font-size:1.875rem}.jobs h3{font-size:1.4rem}.price small{display:block;margin:0 0 2px}.pin circle{r:30px}.pin text{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="name">Okafor &amp; Daughter Cobblers<small>58 Delancey Row · family business since 1987</small></div>
+  <div class="status" id="status">Open Tue to Sat, 8 to 6</div>
+</header>
+<main>
+<section class="wrap hero">
+  <h1>We can save those boots.</h1>
+  <div class="intro">
+    <p>Worn-through soles, ground-down heels, a zipper that quit. Bring them to the counter at 58 Delancey Row.</p>
+    <a class="btn" href="#drop">How to drop them off</a>
+  </div>
+</section>
+
+<section class="bench" aria-labelledby="fix">
+  <div class="wrap">
+    <h2 id="fix">What we fix, and what it costs</h2>
+    <div class="bench-grid">
+      <figure>
+        <svg id="boot" viewBox="0 0 640 560" role="img" aria-label="Side view of a boot. Marker 1 is on the sole, 2 on the heel, 3 on the side zipper.">
+          <path d="M150 55 Q250 30 350 55 L356 250 Q370 300 440 325 Q585 350 592 425 L592 446 L150 446 Q128 330 160 250 Z" fill="#9a4f27"/>
+          <path d="M150 55 Q250 30 350 55 L351 92 Q250 68 151 92 Z" fill="#7b3b1b"/>
+          <path d="M455 331 Q430 385 448 446 M158 340 Q235 350 245 446" fill="none" stroke="#f0d9b0" stroke-width="3" stroke-dasharray="9 7"/>
+          <g class="part" data-p="3">
+            <path d="M250 70 L250 370" stroke="#2a1a10" stroke-width="22" stroke-linecap="round"/>
+            <path d="M250 74 L250 368" stroke="#d8dbd6" stroke-width="12" stroke-dasharray="4 6"/>
+            <path d="M250 98 l-13 16 v34 q13 14 26 0 v-34z" fill="#e6e8e3"/>
+          </g>
+          <g class="part" data-p="1">
+            <path d="M146 446 H592 V480 Q590 516 545 520 L322 520 L292 470 H146Z" fill="#14100d"/>
+            <path d="M150 453 H586" stroke="#f0d9b0" stroke-width="3" stroke-dasharray="9 7"/>
+          </g>
+          <g class="part" data-p="2">
+            <path d="M146 470 H292 L288 506 H150Z" fill="#4a2a18"/>
+            <path d="M149 506 H289 V520 H152Z" fill="#14100d"/>
+          </g>
+          <g class="pin"><circle cx="455" cy="494" r="23"/><text x="455" y="503">1</text></g>
+          <g class="pin"><circle cx="106" cy="508" r="23"/><text x="106" y="517">2</text></g>
+          <g class="pin"><circle cx="305" cy="190" r="23"/><text x="305" y="199">3</text></g>
+        </svg>
+      </figure>
+      <div>
+        <ol class="jobs">
+          <li data-p="1"><span class="num">1</span><h3>Resoling</h3><div class="price"><small>from</small>$65</div><p>For soles worn thin, split or letting water in. A new sole, so the boot you broke in stays yours.</p></li>
+          <li data-p="2"><span class="num">2</span><h3>Heel tips</h3><div class="price">$18</div><p>Done while you wait. Best caught before the wear reaches the heel itself.</p></li>
+          <li data-p="3"><span class="num">3</span><h3>Zipper replacement</h3><div class="price">$40</div><p>A stuck or broken zipper doesn't mean the boots are finished.</p></li>
+        </ol>
+        <p class="note">Something else wrong? Bring it in and we'll take a look.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap drop" id="drop">
+  <div>
+    <h2>Dropping them off</h2>
+    <ol class="steps">
+      <li><h3>Bring the pair</h3><p>Both boots, even if only one looks worn, so they can be matched.</p></li>
+      <li><h3>Show us the trouble</h3><p>Tell us where it leaks, rubs or sticks. Resoling starts at $65, so ask for your price at the counter.</p></li>
+      <li><h3>Pick them up</h3><p>Usual turnaround is 5 working days. Heel tips you can wait for.</p></li>
+    </ol>
+  </div>
+  <aside class="ticket" aria-label="Address and opening hours">
+    <div class="hole" aria-hidden="true"></div>
+    <p class="addr">58 Delancey Row</p>
+    <table>
+      <tr data-d="2"><th scope="row">Tuesday</th><td>8 am to 6 pm</td></tr>
+      <tr data-d="3"><th scope="row">Wednesday</th><td>8 am to 6 pm</td></tr>
+      <tr data-d="4"><th scope="row">Thursday</th><td>8 am to 6 pm</td></tr>
+      <tr data-d="5"><th scope="row">Friday</th><td>8 am to 6 pm</td></tr>
+      <tr data-d="6"><th scope="row">Saturday</th><td>8 am to 6 pm</td></tr>
+      <tr data-d="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+      <tr data-d="1"><th scope="row">Monday</th><td>Closed</td></tr>
+    </table>
+  </aside>
+</section>
+</main>
+<footer><div class="wrap"><strong>Okafor &amp; Daughter Cobblers</strong><span>58 Delancey Row · Tue to Sat, 8 to 6 · since 1987</span></div></footer>
+<script>
+const now=new Date(),d=now.getDay(),h=now.getHours(),st=document.getElementById('status');
+const open=d>=2&&h>=8&&h<18;
+st.classList.toggle('open',open);
+st.textContent=open?'Open now, until 6 pm':(d>=2&&h<8)?'Closed now, opens 8 am today':(d>=2&&d<6)?'Closed now, opens 8 am tomorrow':'Closed now, opens Tuesday 8 am';
+document.querySelector(`tr[data-d="${d}"]`).classList.add('today');
+const boot=document.getElementById('boot');
+document.querySelectorAll('.jobs li').forEach(li=>{
+  const set=on=>{boot.classList.toggle('lit',on);boot.querySelector(`.part[data-p="${li.dataset.p}"]`).classList.toggle('on',on)};
+  li.addEventListener('pointerenter',()=>set(true));li.addEventListener('pointerleave',()=>set(false));
+});
+</script>
+</body>
+</html>

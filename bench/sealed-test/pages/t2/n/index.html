@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning dispatch · Eastside Food Rescue</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10231b;--crate:#ffc62e;--beet:#a70f3d;--ice:#cbe8f6;--iceink:#0b4a68;--floor:#e7e9e4;--leaf:#1f5c3f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--floor)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
+:focus-visible{outline:4px solid #1457d9;outline-offset:2px}
+.num{font-family:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;font-weight:900;font-variant-numeric:tabular-nums}
+header{background:var(--crate);padding:14px 28px 0}
+.top{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;align-items:baseline}
+h1{font-size:18px}.tally b{font-size:20px}
+.hero{margin-top:18px!important;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin-top:6px}
+.clock{font-size:clamp(128px,15vw,218px);line-height:.82;letter-spacing:-.01em;color:var(--beet);padding-bottom:14px;min-width:2.5em}
+.what{padding-bottom:14px}
+.what h2{font:800 clamp(34px,3.6vw,56px)/1 "Big Shoulders Display",Impact,sans-serif}
+.what p{font-size:19px;margin-top:6px}
+.queue{display:flex;gap:6px;margin-top:4px;align-items:flex-end}
+.queue button{flex:1;background:#ffe08a;padding:9px 16px;border-radius:10px 10px 0 0;min-height:64px}
+.queue button b{display:block;font-size:19px}
+.queue button[aria-pressed=true]{background:var(--ink);color:#fff}
+.board{position:relative;padding:0 28px 8px;background:var(--floor)}
+.axis,.lane{display:grid;grid-template-columns:250px 1fr}
+.axis{height:58px}.ticks{position:relative}
+.ticks span{position:absolute;top:36px;transform:translateX(-50%);font-size:14px;white-space:nowrap}
+.lane{background:#fff;margin-bottom:4px;min-height:72px}
+.lane.cold{background:var(--ice)}
+.who{padding:6px 10px;display:flex;flex-direction:column;justify-content:center}
+.give{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:58px;padding:6px 12px;border-radius:8px;background:var(--ink);color:#fff;width:100%}
+.give b{font-size:20px}.give small{font-size:14px;display:block}
+.give.best{background:var(--beet)}
+.give:disabled{background:transparent;color:var(--ink);border:2px dashed #7b8a82;cursor:not-allowed}
+.cold .give:disabled{border-color:var(--iceink)}
+.track{position:relative;min-height:72px}
+.job,.ghost{position:absolute;top:8px;bottom:8px;border-radius:6px;padding:5px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;line-height:1.35}
+.job{background:#5d6d65;color:#fff;z-index:3}
+.job.new{background:var(--leaf);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-22px);opacity:0}}
+.job b,.ghost b{display:block;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.ghost{border:3px dashed var(--ink);background:#fff9;text-align:left}
+.ghost.best{border:3px solid var(--beet);background:var(--crate)}
+.ghost.late{border-color:var(--beet);color:var(--beet)}
+.wall,.now{position:absolute;top:50px;bottom:8px;width:0;pointer-events:none;z-index:2}
+.wall{border-left:6px solid var(--beet)}
+.wall span,.now span{position:absolute;top:-44px;left:-3px;transform:translateX(-50%);background:var(--beet);color:#fff;font-weight:700;font-size:14px;padding:4px 8px;white-space:nowrap;border-radius:4px}
+.now{border-left:2px solid var(--ink)}.now span{background:var(--ink)}
+.plain{display:none}
+.foot{padding:4px 28px 96px;font-size:14px;max-width:900px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(680px,calc(100% - 20px));background:var(--ink);color:#fff;border-radius:12px;padding:10px 10px 10px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5;box-shadow:0 8px 24px #0005}
+.bar[hidden]{display:none}
+.bar button{background:var(--crate);color:var(--ink);font-weight:700;min-height:44px;padding:0 16px;border-radius:8px;white-space:nowrap}
+@media(max-width:800px){
+header{padding:12px 12px 0;display:flex;flex-direction:column}
+.hero{grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.clock{font-size:104px;min-width:0;padding-bottom:10px}
+.what{padding-bottom:10px}.what h2{font-size:30px}.what p{font-size:16px}
+.queue{gap:4px}.queue button{padding:8px}.queue button b{font-size:16px}.queue button span{font-size:14px}
+.board{padding:0 8px 8px}
+.lane{display:block}.axis{display:block}
+.axis>div:first-child{display:none}.ticks{height:36px;margin:0 8px}
+.ticks span:nth-child(even){display:none}
+.lane{padding:6px 8px 8px}
+.who{padding:0}.give:disabled{min-height:0;border:0;padding:2px 0}.axis,.ticks{height:30px}.ticks span{top:8px}
+.track{min-height:22px;height:22px;margin-top:6px;background:#10231b14}
+.job,.ghost{top:2px;bottom:2px;padding:0;border-radius:3px;font-size:0;min-width:3px}
+.ghost{border-width:2px}.job b,.ghost b{display:none}
+.wall,.now{display:none}
+.track i{position:absolute;top:-3px;bottom:-3px;border-left:4px solid var(--beet)}
+.plain{display:block;font-size:14px;margin-top:5px}
+.foot{padding:8px 12px 100px}
+}
+@media(min-width:801px){.track i{display:none}.bar{bottom:auto;top:52px;left:auto;right:28px;transform:none;width:min(560px,48vw)}}
+@media(prefers-reduced-motion:reduce){.job.new{animation:none}}
+</style></head><body>
+<header>
+ <div class="top"><h1>Eastside Food Rescue · Morning dispatch</h1><p class="tally" id="tally" role="status">11 pickups · 7 drivers · <b>3 unassigned</b></p></div>
+ <div class="hero"><div class="clock num" id="clock">9:15</div><div class="what" id="what"><h2>Dairy from Norcross</h2><p>3 pickups still need a driver.</p></div></div>
+ <nav class="queue" id="queue" aria-label="Pickups without a driver"></nav>
+</header>
+<main class="board" id="board"><noscript><p style="padding:16px 0">Unassigned: dairy from Norcross (by 9:15), produce from Greenleaf Market (180 lb, by 10:30), bread from Pilar's (45 lb). 11 pickups, 7 drivers, two refrigerated vans. Turn on scripts to assign.</p></noscript></main>
+<p class="foot">Blue rows are the two refrigerated vans. <strong>Sample data:</strong> the clock (8:10), driver names, which drivers have the cold vans, drive and loading times, and the eight already-assigned pickups. Not connected yet: changes stay on this page and drivers are not notified. Tap an assigned pickup to take it back.</p>
+<div class="bar" id="bar" role="status" hidden><span></span><button></button></div>
+<script>
+const NOW=490,A=480,B=750,$=s=>document.querySelector(s);
+const t=m=>`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,'0')}`, x=m=>(m-A)/(B-A)*100;
+const D=[['Ana',1],['Ben',1],['Carmen'],['Dev'],['Ezra'],['Farah'],['Gus']].map(([n,c])=>({n,c,j:[]}));
+const P=[
+{id:'d',name:'Norcross',title:'Dairy from Norcross',short:'Dairy',due:555,drive:35,load:15,cold:1,info:'Weight not given. Needs a refrigerated van.'},
+{id:'p',name:'Greenleaf Market',title:'Produce from Greenleaf Market',short:'Produce',lb:180,due:630,drive:30,load:20,info:'180 lb. A cold van is nice but not required.'},
+{id:'b',name:"Pilar's",title:"Bread from Pilar's",short:'Bread',lb:45,drive:20,load:10,info:'45 lb. No pickup time given. Any vehicle.'}];
+[[0,'Harbor Deli',NOW,530],[1,'Oak St. Bakery',600,650],[2,'Sunrise Foods',495,570],[3,'Corner Co-op',NOW,545],[3,'Hillside School',630,690],[4,'St. Mark’s Hall',540,600],[5,'Union Grocer',510,590],[6,'Lakeview Café',660,715]].forEach(([d,name,s,e])=>D[d].j.push({name,s,e}));
+let sel='d',last=null;
+const open=()=>P.filter(p=>p.who==null).sort((a,b)=>(a.due||999)-(b.due||999));
+function fit(d,p){let s=NOW;const len=p.drive+p.load;for(const j of [...d.j].sort((a,b)=>a.s-b.s)){if(s+len<=j.s)break;s=Math.max(s,j.e)}
+ const at=s+p.drive,no=p.cold&&!d.c?'No fridge':p.due&&at>p.due?`Too late: there ${t(at)}`:'';return{s,e:s+len,at,no,late:p.due&&at>p.due}}
+function assign(i){const p=P.find(p=>p.id===sel),d=D[i],f=fit(d,p);if(f.no)return;d.j.push({name:p.name,s:f.s,e:f.e,p});p.who=i;last=p.id;
+ sel=open()[0]?.id;render();say(`${d.n} has ${p.short.toLowerCase()} from ${p.name}, there ${t(f.at)}.`,'Undo',()=>back(p))}
+function back(p){const d=D[p.who];d.j=d.j.filter(j=>j.p!==p);delete p.who;sel=p.id;last=null;$('#bar').hidden=true;render()}
+function say(m,label,fn){const b=$('#bar');b.hidden=false;b.querySelector('span').textContent=m;const k=b.querySelector('button');k.textContent=label;k.onclick=fn}
+function render(){
+ const o=open(),p=P.find(p=>p.id===sel);
+ $('#tally').innerHTML=`11 pickups · 7 drivers · <b>${o.length?o.length+' unassigned':'all assigned'}</b>`;
+ const c=$('#clock');c.textContent=!p?'11/11':p.due?t(p.due):'45 lb';
+ $('#what').innerHTML=p?`<h2>${p.due?'':'Then: '}${p.title}</h2><p>${p.due?`<strong>Be there by ${t(p.due)}, ${p.due-NOW} minutes from now.</strong> `:''}${p.info}</p>`:`<h2>Every pickup has a driver</h2><p>Check the board, then tell your drivers.</p>`;
+ $('#queue').innerHTML=o.map(q=>`<button data-q="${q.id}" aria-pressed="${q.id===sel}"><b>${q.short} · ${q.name}</b><span>${[q.lb&&q.lb+' lb',q.due?'by '+t(q.due):'no time given'].filter(Boolean).join(' · ')}</span></button>`).join('');
+ const fits=p?D.map((d,i)=>({i,d,...fit(d,p)})):[];
+ // fridge vans are kept free unless the load benefits
+ const best=fits.filter(f=>!f.no).sort((a,b)=>(p.id==='b'?a.d.c-b.d.c:0)||a.at-b.at||a.d.c-b.d.c)[0]?.i;
+ let h=`<div class="axis"><div></div><div class="ticks">${[480,540,600,660,720].map(m=>`<span style="left:${x(m)}%">${t(m)}</span>${m<720?`<span style="left:${x(m+30)}%">${t(m+30)}</span>`:''}`).join('')}</div></div>`;
+ D.forEach((d,i)=>{const f=fits[i],jobs=[...d.j].sort((a,b)=>a.s-b.s),who=d.n+(d.c?' <small style="display:inline;white-space:nowrap">cold van</small>':'');
+  h+=`<div class="lane ${d.c?'cold':''}"><div class="who">`;
+  h+=f?`<button class="give ${i===best?'best':''}" data-d="${i}" ${f.no?'disabled':''}><span><b>${who}</b><small>${f.no||`${i===best?'Best fit · ':''}there ${t(f.at)}`}</small></span>${f.no?'':'<b>Assign</b>'}</button>`:`<b style="font-size:19px">${who}</b>`;
+  h+=`<div class="plain">${jobs.map(j=>j.p?`<button data-b="${j.p.id}" style="min-height:44px;text-decoration:underline">${t(j.s)} ${j.name}</button>`:`${t(j.s)}–${t(j.e)} ${j.name}`).join(' · ')||'Nothing yet'}</div></div><div class="track">`;
+  const T=matchMedia('(max-width:800px)').matches?'span':'button';
+  h+=jobs.map(j=>`<${T} class="job ${j.p&&j.p.id===last?'new':''}" style="left:${x(j.s)}%;width:calc(${x(j.e)-x(j.s)}% - 2px)" data-j="${i}|${j.s}" aria-label="${j.name}, ${t(j.s)} to ${t(j.e)}"><b>${j.name}</b>${t(j.s)}–${t(j.e)}</${T}>`).join('');
+  if(f&&!(p.cold&&!d.c))h+=`<${T} class="ghost ${i===best?'best':''} ${f.late?'late':''}" tabindex="-1" data-d="${i}" style="left:${x(f.s)}%;width:${x(f.e)-x(f.s)}%" ${f.no?'disabled':''}><b>${f.late?'Too late':p.short}</b>there ${t(f.at)}</${T}>`;
+  if(p&&p.due)h+=`<i style="left:${x(p.due)}%" title="Deadline"></i>`;
+  h+='</div></div>'});
+ const line=(cls,m,label)=>`<div class="${cls}" style="left:calc(278px + (100% - 306px) * ${x(m)/100})"><span>${label}</span></div>`;
+ $('#board').innerHTML=h+line('now',NOW,'Now 8:10')+(p&&p.due?line('wall',p.due,'Deadline '+t(p.due)):'');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-q],[data-d],[data-j],[data-b]');if(!b)return;
+ const{q,d,j,b:pid}=b.dataset;
+ if(q){sel=q;render()}else if(d!=null)assign(+d);else if(pid)back(P.find(p=>p.id===pid));
+ else{const[i,s]=j.split('|'),job=D[i].j.find(k=>k.s==s);
+  if(job.p)say(`${job.name}: ${D[i].n}, ${t(job.s)}–${t(job.e)}`,'Take back',()=>back(job.p));
+  else say(`${job.name}: ${D[i].n}, ${t(job.s)}–${t(job.e)} (sample, already set)`,'Close',()=>$('#bar').hidden=true)}});
+render();
+matchMedia('(max-width:800px)').addEventListener('change',render);
+</script></body></html>

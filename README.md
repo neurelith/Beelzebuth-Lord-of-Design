@@ -1,10 +1,6 @@
 # Beelzebuth, Lord of Design
 
-<p align="center">
-  <img src="./assets/architecture.svg" alt="Beelzebuth, Lord of Design drafting sheet showing Master Chef and Predation, Mimicry and Static Build, Raphael, Uriel and Octagram, and Food Chain memory" width="100%" />
-</p>
-
-An agent skill (`/Beelzebuth-Lord-of-Design`) that keeps UI builds grounded in real design systems, verifiable math ratios, and your own private taste memory.
+A design skill for AI coding agents. It stops the agent making the same page every time, then checks the finished page in a real browser.
 
 ```text
   ██████╗ ███████╗███████╗██╗     ███████╗███████╗██████╗ ██╗   ██╗████████╗██╗  ██╗
@@ -15,219 +11,170 @@ An agent skill (`/Beelzebuth-Lord-of-Design`) that keeps UI builds grounded in r
   ╚═════╝ ╚══════╝╚══════╝╚══════╝╚══════╝╚══════╝╚═════╝  ╚═════╝    ╚═╝   ╚═╝  ╚═╝
   ═══ /Beelzebuth-Lord-of-Design ══════════════ Ultimate Skill · Gluttonous King ═══
 
-                    ╱╲                     rimuru@tempest
-     ·            ╱    ╲            ·      ─────────────────────────────────────────
-       ┌────────╱────────╲────────┐        Skill     /Beelzebuth-Lord-of-Design
-       │      ╱            ╲      │        Rank      Ultimate Skill (Gluttony)
-   •   │    ╱                ╲    │   •    Lineage   Predator -> Beelzebuth -> Void
-       │  ╱                    ╲  │        ─────────────────────────────────────────
-       │╱     ▄▄██▀▀▀▀▀▀██▄▄     ╲│        Master    Master Chef  (1-file brief)
-      ╱│    ▄█▀     ▄      ▀█▄    │╲       Extract   Predation    (up to 10 refs)
-    ╱  │  ▄█▀   ███ ▀        ▀█▄  │  ╲     Synth     Degenerate   (nested remix)
-    ╲  │  ██    ▄▄▄    ▄▄▄    ██  │  ╱     Build     Mimicry      (static preview)
-      ╲│  ██▄░░░░░░░░░░░░░░░░▄██  │╱       Math      Raphael      (phi / Birkhoff)
-       │╲  ▀▀█▄▄▄▄▄▄▄▄▄▄▄▄▄▄█▀▀  ╱│        Gate      Uriel        (audit <70% only)
-       │  ╲     ▀▀▀▀▀▀▀▀▀▀     ╱  │        Council   Octagram     (LLM Council)
-   •   │    ╲                ╱    │   •    Memory    Food Chain   (local outside)
-       │      ╲            ╱      │        ─────────────────────────────────────────
-       └────────╲────────╱────────┘        Notice.   All spatial ratios hold.
-     ·            ╲    ╱            ·
-                    ╲╱                     █████ ▓▓▓▓▓ ▒▒▒▒▒ ░░░░░    OCTAGRAM SEAL
+                     ╱╲                      rimuru@tempest
+      ·            ╱    ╲            ·       ──────────────────────────────────────────
+                 ╱        ╲                  Skill     /Beelzebuth-Lord-of-Design
+      ┌────────╱────────────╲────────┐       Rank      Ultimate Skill (Gluttony)
+      │      ╱                ╲      │       ──────────────────────────────────────────
+      │    ╱                    ╲    │       Twin      names the autopilot page first
+      │  ╱      ▄▄▀▀▀▀▀▀▀▀▄▄      ╲  │       Form      lets the subject shape layout
+      │╱     ▄▀▀ ▄▄         ▀▀▄     ╲│       Eye       checks it in a real browser
+     ╱│    ▄▀   █              ▀▄    │╲      Extract   taste from 1-3 references
+   ╱  │   █      ▄        ▄      █   │  ╲    Remix     combines 4-10 references
+   ╲  │  █      ██        ██      █  │  ╱    Council   shuffled-letter voting
+     ╲│  █       ▀  ▄  ▄  ▀       █  │╱      Memory    private notes on your machine
+      │╲ ▀▄    ░░░░░░▀▀░░░░░░    ▄▀ ╱│       ──────────────────────────────────────────
+      │  ╲ ▀▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▀▀ ╱  │       Sealed    17-1 vs the original skill
+      │    ╲                    ╱    │                 6 briefs, blind AI judges
+      │      ╲                ╱      │       Needs     Node 22+, Chrome or Edge
+      └────────╲────────────╱────────┘       ──────────────────────────────────────────
+                 ╲        ╱                  Notice.   Look before you ship.
+      ·            ╲    ╱            ·
+                     ╲╱                      █████ ▓▓▓▓▓ ▒▒▒▒▒ ░░░░░   OCTAGRAM SEAL
 ```
 
-## Why the name (trivia)
+**In a blind test on six briefs it had never seen, version 2 won 17 of 18 head-to-head rankings against the original Beelzebuth (version 1), and 18 of 18 against both impeccable and no skill.** Against frontend-design it led 14 to 4, which is not settled. The judges were AI, and the sample is small. [Full results and limits](#evidence) are below.
 
-The name comes from Rimuru Tempest's Ultimate Skill, **Beelzebuth, Lord of Gluttony**, in *That Time I Got Reincarnated as a Slime* (*Tensura*). In the story, Beelzebuth swallows external abilities into an isolated Stomach Dimension, breaks them down with Analysis, synthesizes stronger combinations without carrying over junk, and passes learned traits back to allies through Food Chain.
+[Install](#install) · [How it works](#how-it-works) · [Commands](#commands) · [Evidence](#evidence) · [Limits](#limits)
 
-That turned out to be the cleanest mental model for how an AI design skill should behave: consume reference sites inside a sealed sandbox instead of cloning someone else's brand, enforce math and contrast barriers instead of guessing from screenshots, and pass proven patterns into local laptop memory for future builds.
+![First screens of pages built in the sealed test](bench/sealed-first-screens.png)
 
-| Rimuru Skill / Concept | Inner Skill in Beelzebuth | Engineering Role |
-| --- | --- | --- |
-| **Master Chef** (Shion) | `master-chef` (`ingredients`) | Skips deep CSS trivia; asks only for real facts, A/B/C headlines, and asset prompts to hit the target outcome |
-| **Predation & Stomach** | `predation` (`extract`) | Devours 1 to 3 sites, images, or GitHub repos into isolated tokens so third-party logos never leak into builds |
-| **Degenerate** (Synthesize & Separate) | `degenerate` (`remix`) | Splits 4 to 10+ sites equally into 6 axes (`remix-matrix.mjs`) and fuses only compatible pairs |
-| **Mimicry & Turn Null** | `mimicry` (`system`) / Void Forge | Generates `styles/tokens.css` from `DESIGN.md` (`sync-tokens.mjs`) and carves 3D `.glb` assets via `sculta` |
-| **Raphael: Analyze and Assess** | `raphael` (`diagnose`) | Opens diagnostics with *"Notice."* and runs `math-audit.mjs` on grids, modular type, concentric radii, and APCA contrast |
-| **Uriel: Universal Barrier** | `uriel` (`audit-smart`) | Hashes files (`audit-gate.mjs`) so clean builds skip at `>= 70%` confidence while blocking hard floor violations |
-| **Octagram** (Demon Lord Council) | `octagram` (`council`) | Blinds 3 parallel critic reviews as `Response A/B/C` (`council-tally.mjs`) before a Chairman verdict |
-| **Food Chain & Soul Corridor** | `food-chain` (`lock` / `evolve`) | Syncs locked winners back to `DESIGN.md` and stores lessons privately at `~/.beelzebuth-memory/` |
+## The problem
 
-Lighter fast models stay in **Predator** tier (`--tier fast`: 1 core world, 2 blueprints max), while larger reasoning models run **Beelzebuth** tier (`--tier high`: 4 to 10+ sites, 3 blueprints, blind Octagram judging) and full cross-page **Azathoth** scaling (`scale`).
+Give several design skills the same brief and you mostly get one page back: headline left, picture in a box right, dark band, three columns, three steps, a form, questions. The colours and fonts change. The skeleton does not.
 
-## Why it exists
+Beelzebuth changes the skeleton.
 
-Coding agents often trip up on UI work. They fall back to generic purple gradients from a one-line prompt, grill you with CSS questions you should not have to answer, or burn tokens taking screenshots after every small edit.
+## How it works
 
-When a page still feels wrong to your eye even after linters pass, agents tend to guess random pixel tweaks instead of checking the underlying proportions. Beelzebuth replaces those habits with Node scripts that check the math, hash unchanged files to skip duplicate audits, and sync CSS tokens straight out of `DESIGN.md`.
+Three ideas do most of the work.
+
+| | What the agent does |
+| --- | --- |
+| **The twin** | Before designing, it writes down the page it would make on autopilot: ground colour, typeface, opening layout, running order. |
+| **The form** | It finds what the page should *be* from the subject itself: how the thing behaves, its timetable, its paperwork, the tool in the user's hand. Ideas another designer would probably have are thrown away. The brief's facts decide the layout. |
+| **The eye** | `eye.mjs` opens the finished page in your installed Chrome or Edge at desktop and phone size. It reports real faults, machine-made habits, how much of the twin survived, and how alike the page is to your earlier builds. |
+
+A new page goes through seven steps:
+
+1. **Read the brief as evidence.** List the facts, who opens the page, and the one thing they must be able to do.
+2. **Write down the twin.** Save it as `twin.json`, to measure against later.
+3. **Find the form.** Draft six, drop the obvious ones, keep the one where the facts carry the structure.
+4. **Compose the first view.** Sketch desktop and phone before writing code.
+5. **Make it.** Spend about half the code on one memorable set piece and keep the rest quiet.
+6. **Look at it.** Run `eye.mjs`, fix every fault, and review the screenshots.
+7. **Hand over.** Say what was built, what is sample content and what is not connected.
+
+Working screens such as dashboards and tools take their form from the job: the repeated action gets the best position and the fewest steps. There is also a floor every page must meet, including readable text contrast, 44px tap targets, visible keyboard focus and no sideways scroll on a phone.
+
+The whole method is in [`SKILL.md`](SKILL.md). Nothing else has to be read for a normal build.
 
 ## Install
 
-Clone into your global or project skills folder. It needs Node 18+ and zero npm packages.
+You need Node 22 or newer and Chrome or Edge. There are no npm packages.
 
 ```bash
-# Antigravity / Gemini CLI global install
-git clone https://github.com/neurelith/Beelzebuth-Lord-of-Design.git ~/.gemini/config/skills/Beelzebuth-Lord-of-Design
-
-# Project-local install (Claude Code, Codex, Cursor, OpenCode, Antigravity)
-git clone https://github.com/neurelith/Beelzebuth-Lord-of-Design.git .agents/skills/Beelzebuth-Lord-of-Design
+git clone https://github.com/neurelith/Beelzebuth-Lord-of-Design.git ~/.claude/skills/Beelzebuth-Lord-of-Design
+node ~/.claude/skills/Beelzebuth-Lord-of-Design/scripts/self-test.mjs
 ```
 
-Run the memory initializer once on your machine so personal notes and benchmark logs live outside the repository:
+## Commands
 
-```bash
-node scripts/memory-init.mjs
+For a new page, give it the idea:
+
+```text
+/Beelzebuth-Lord-of-Design <brief>
 ```
 
-Verify the install and record your own local baseline:
-
-```bash
-node scripts/self-test.mjs
-node scripts/benchmark.mjs --markdown --record
-```
-
-## Start here
-
-Pick the command that matches what you have right now:
-
-| Situation | Command | What happens |
-| --- | --- | --- |
-| You have a rough product idea and want to save tokens | `/Beelzebuth-Lord-of-Design ingredients <brief>` (`master-chef`) | Agent handles palette, type, and layout; asks only for real facts, A/B/C headline picks, and image prompts |
-| You have 1 to 3 reference sites, images, or GitHub repos | `/Beelzebuth-Lord-of-Design extract <url\|repo>` (`predation`) | Captures tokens onto one canvas; reads repo source files directly instead of scraping GitHub chrome |
-| You want to combine 4 to 10 reference sites | `/Beelzebuth-Lord-of-Design remix <urls>` (`degenerate`) | Extracts equal 6-axis DNA cards in batches and prunes clashes via nested compatibility layers |
-| A build feels off and you cannot name the flaw | `/Beelzebuth-Lord-of-Design diagnose <path>` (`raphael`) | Reports *"Notice."* with `math-audit.mjs` checks on spacing grids, Weber-Fechner steps, concentric radii, and APCA contrast |
-| You want to audit only when code meaningfully changed | `/Beelzebuth-Lord-of-Design audit-smart <path>` (`uriel`) | Hashes files against `.beelzebuth/audit-cache.json`; skips at `>= 70%` confidence, runs once below `70%` |
-| You have two competing variants or a contested flagship build | `/Beelzebuth-Lord-of-Design council <target>` (`octagram`) | Runs 3 parallel critics, blinds their outputs as `Response A/B/C`, and synthesizes a Chairman verdict |
-
-## Benchmarks
-
-Every number below comes from running `node scripts/benchmark.mjs --markdown --record` on Node v26.1.0 against the skill's isolated fixture suite (and appends historical rows privately to `~/.beelzebuth-memory/benchmarks.md`):
-
-| Metric | Measured Result |
+| You have | Say |
 | --- | --- |
-| `SKILL.md` trigger size | 5351 B (~1338 tokens, budget 5,500 B) |
-| Progressive disclosure context reduction | 82.5% (11257 B active vs 64410 B full dump) |
-| `audit-gate.mjs` confidence check | 60% RUN (58.8 ms) -> 100% SKIP (56.6 ms) |
-| `math-audit.mjs` ratio detection | 5 violations caught on defect fixture, 0 on clean (54.9 ms) |
-| `remix-matrix.mjs` 7-site search | 117,649 combinations -> 3 blueprints (60.8 ms) |
-| `council-tally.mjs` blind rank tally | Winner `blueprint-1` across 3 critics (102.6 ms) |
-| `sync-tokens.mjs` CSS sync | `DESIGN.md` -> `styles/tokens.css` (54.6 ms) |
-| `self-test.mjs` suite | 9 PASS (1334.2 ms) |
+| A page that feels off | `/Beelzebuth-Lord-of-Design diagnose <path>` |
+| 1 to 3 references | `/Beelzebuth-Lord-of-Design extract <urls>` |
+| 4 to 10 references | `/Beelzebuth-Lord-of-Design remix <urls>` |
+| Several finished versions | `/Beelzebuth-Lord-of-Design council <paths>` |
+| Missing facts or photos | `/Beelzebuth-Lord-of-Design ingredients <brief>` |
 
-## Deterministic checks in practice
+An existing `DESIGN.md`, brand or named style in your brief outranks the skill's own choices.
 
-Instead of asking a vision model whether spacing or contrast looks right after every edit, Beelzebuth checks the numbers locally first.
+## Evidence
 
-Checking whether an unchanged project even needs another audit:
+Version 2 was tested on 23 December 2026. The skill was frozen first, then given six briefs it had never seen. One builder model (Claude Sonnet 5.6) made one page per brief with each skill. Three fresh AI judges per brief ranked the pages from screenshots, without knowing which skill made which.
 
-```bash
-node scripts/audit-gate.mjs check ./site --json
-```
+### Head to head
 
-```json
-{
-  "action": "SKIP",
-  "confidence": 100,
-  "threshold": 70,
-  "changedFiles": [],
-  "newFiles": [],
-  "reasons": ["all tracked files match last clean pass"]
-}
-```
+| This version against | Head-to-head wins | Briefs won | Plausible range of win rate (95%) |
+| --- | --- | --- | --- |
+| The original Beelzebuth | 17 to 1 | 6 of 6 | 83 to 100% |
+| impeccable | 18 to 0 | 6 of 6 | too few briefs to say |
+| No skill | 18 to 0 | 6 of 6 | too few briefs to say |
+| frontend-design | 14 to 4 | 5 of 6 | 44 to 100%, **so not settled** |
 
-Checking why a page looks awkward to the eye even when basic linters pass:
+### Average scores out of 10
 
-```bash
-node scripts/math-audit.mjs check ./site --json
-```
+| | Craft | Originality | Usefulness |
+| --- | --- | --- | --- |
+| **This version** | **7.8** | **9.1** | 7.7 |
+| impeccable | 7.2 | 7.3 | 7.7 |
+| frontend-design | 7.1 | 6.7 | **7.9** |
+| Original Beelzebuth | 6.5 | 5.4 | 7.2 |
+| No skill | 6.2 | 4.7 | 7.3 |
 
-```json
-{
-  "status": "FAIL",
-  "notice": "Notice. 2 mathematical alignment issue(s) detected.",
-  "findings": [
-    {
-      "theorem": "Concentric Border Radius",
-      "severity": "FAIL",
-      "detail": "Inner radius (14px) >= outer card radius (8px)",
-      "formulaFix": "Enforce R_inner = max(0, R_outer - Padding)"
-    },
-    {
-      "theorem": "APCA & WCAG Contrast",
-      "severity": "FAIL",
-      "detail": "Primary text (#b8b8b8) on bg (#ffffff) scores WCAG 1.98:1, APCA Lc 35",
-      "formulaFix": "Target WCAG >= 4.5:1 and APCA Lc >= 75 for body ink"
-    }
-  ]
-}
-```
+The gain is mostly originality. It is not ahead on usefulness.
 
-Once your `DESIGN.md` frontmatter holds the corrected values, regenerate `styles/tokens.css` directly from it so documentation and CSS never drift apart:
+Its pages also resembled each other least across the six briefs. On the test's sameness score, where 0 means all different, it scored 0.09, against 0.13 for impeccable, 0.25 for no skill, 0.27 for frontend-design and 0.47 for the original.
+
+### Where it lost
+
+On the cobbler brief, all three judges put frontend-design first. They liked this version's giant boot and day-by-day timeline, but said the price tags covered the heel and sole being sold. On other briefs, judges noted crowded headers and small text.
+
+### Check it yourself
+
+- [Test plan](bench/PROTOCOL.md), written before any design was built or judged
+- [Sealed briefs](bench/sealed/test_briefs.json) and [judge instructions](bench/judge.md)
+- [Tally](bench/sealed-test/tally.txt) and [judges' comments](bench/sealed-test/reveal.txt)
+- [Frozen file hashes](bench/FROZEN.sha256)
+
+Recalculate the scores from the judges' files with Python:
 
 ```bash
-node scripts/sync-tokens.mjs DESIGN.md
+python bench/tools/tally.py bench/sealed-test/verdicts bench/keys/test.json bench/names.json
 ```
 
-## Mixing 4 to 10 references without design soup
+## Limits
 
-Extracting four or more sites at once usually breaks visual coherence because competing radii, margins, and font scales fight each other. Assigning fixed roles by URL order does not work either, because the fifth site in your list might have the best typography while the second has the best palette.
+**About the test**
 
-Beelzebuth splits multi-site extraction into four layers using `scripts/remix-matrix.mjs`:
+- The judges were AI, and studies find AI judges agree only moderately with professional designers. Two of the three on each brief were Claude Opus 5.6 and one was Claude Sonnet 5.6, the builder model.
+- Six briefs is a small sample, and the three judges on a brief saw the same pages, so their votes are not independent.
+- Only one builder model was used.
+- The lead over frontend-design is not settled, and there is no lead on usefulness.
+- This version's builds opened 4 to 11 screenshots each and rivals opened 2 to 7, partly because it has its own checker and partly because rivals waited in a shared screenshot queue.
+- UI/UX Pro Max was not tested.
 
-1. Extract every URL equally in parallel `flash` batches of 3 to 4 into compact 6-axis JSON cards (`palette`, `typography`, `layout`, `chrome`, `motion`, `signature`).
-2. Transpose those cards by axis and sort strictly by score so URL order has no bias.
-3. Layer compatibility from the inside out: lock `palette x typography` cores first, wrap `layout x chrome`, then attach compatible `motion` and `signature` moves. Lighter models cap at 2 narrow blueprints; larger reasoning models evaluate 3.
-4. Blind the surviving blueprints through Karpathy's `council-tally.mjs` and build only the #1 winner as static `v1`.
+**About the skill**
 
-## Private memory stays on your machine
+- It cannot judge text over photographs or gradients. It counts those and asks for a look by eye.
+- It judges still pages. Motion and feel need a person.
+- It does not make a weak brief strong. Real facts and real photographs still matter most.
 
-Your personal palette preferences, locked patterns, past audit failures, and benchmark history are stored at `~/.beelzebuth-memory/` (or `$BEELZEBUTH_MEMORY_DIR`). Nothing personal is ever written inside this skill directory.
+## Files
 
-If you clone or fork this repo to share with a team, the skill carries only the folder map ([references/memory-map.md](./references/memory-map.md)) and an admission filter that keeps generic textbook trivia out of your notes.
-
-<details>
-<summary>Full command, script, and companion reference</summary>
-
-### Subcommands
-
-| Command | Stage | Purpose |
-| --- | --- | --- |
-| `<brief>` | Full flow | Runs `ingredients` first if facts or assets are missing, then builds `v1` through `scale` |
-| `ingredients [brief]` (`master-chef`) | Stage 1 | Facts basket, A/B/C headline picks, and copy-paste prompts for external image tools (`code-only` and `3d-sculta` supported) |
-| `extract <url\|repo\|img\|vid\|brand>` (`predation`) | Stage 1 to 2 | Single-canvas taste extraction into an isolated stomach for 1 to 3 sources |
-| `remix <4-10 urls\|brands>` (`degenerate`) | Stage 1 to 2 | 4-layer nested batch extraction and model-tier beam search (`Predator` vs `Beelzebuth`) |
-| `system <brief>` (`mimicry`) | Stage 2 | Generates `SPEC.md`, `DESIGN.md`, synced `styles/tokens.css`, `components/README.md`, and specimen canvas |
-| `explore <brief>` | Optional | Parallel subagent direction comparison for flagship launches |
-| `build <target>` | Stage 3 | Static `v1` at `375px` and `1280px` using real copy |
-| `iterate` | Stage 4 | Versioned `v2`/`v3` passes changing one axis at a time (`Type -> Layout -> Color -> Motion`) |
-| `lock` (`food-chain`) | Stage 5 | Promotes winning variant back into `DESIGN.md`, CSS tokens, canvas, and private memory |
-| `polish [target]` | Stage 5 | Adds purposeful motion (`@skiper-ui`, `@vengeanceui`, `AnimMasterLib`) and optical craft checks |
-| `diagnose <path>` (`raphael`) | Stage 4 to 5 | Opens with *"Notice."*, runs `math-audit.mjs`, and maps vague visual issues to formal design ratios |
-| `audit-smart <path>` (`uriel`) | Stage 5 | Runs `audit-gate.mjs` (`< 70%` skip gate) plus Hallmark `sloplint.mjs` (`audit <path> --force` bypasses) |
-| `council <target\|variants>` (`octagram`) | Stage 4 to 5 | 3 parallel critics, `Response A/B/C` blind ranking, and Chairman verdict |
-| `scale <pages...>` (`azathoth`) | Stage 6 | Verifies `375px` to `1920px` and builds remaining pages from locked tokens |
-| `evolve [note]` (`food-chain`) | Any | Records corrections, real audit catches, or locked wins to `~/.beelzebuth-memory/` |
-
-### Included scripts (Node 18+)
-
-| Script | Purpose |
+| File | Job |
 | --- | --- |
-| `scripts/audit-gate.mjs` | SHA-256 delta check and `< 70%` confidence score (`check` and `record`) |
-| `scripts/math-audit.mjs` | Checks 4px grid alignment, Weber-Fechner steps, type leading, concentric radii, and WCAG + APCA contrast |
-| `scripts/sync-tokens.mjs` | Generates `styles/tokens.css` from `DESIGN.md` YAML frontmatter |
-| `scripts/remix-matrix.mjs` | Transposes 4 to 10+ site DNA cards and builds compatibility-ranked blueprints |
-| `scripts/council-tally.mjs` | Anonymizes Stage 1 critiques (`Response A/B/C`) and parses `FINAL RANKING:` votes |
-| `scripts/benchmark.mjs` | Measures skill context size, script timings, and detection counts (`--markdown`, `--record`) |
-| `scripts/memory-init.mjs` | Creates external `~/.beelzebuth-memory/` files idempotently |
-| `scripts/self-test.mjs` | Runs the 9 contract and portability checks |
+| [`SKILL.md`](SKILL.md) | The whole method |
+| [`scripts/eye.mjs`](scripts/eye.mjs), [`scripts/eye-page.js`](scripts/eye-page.js) | Look at the rendered page |
+| [`scripts/sync-tokens.mjs`](scripts/sync-tokens.mjs) | Writes `tokens.css` from `DESIGN.md` |
+| [`scripts/remix-matrix.mjs`](scripts/remix-matrix.mjs) | Combines notes from 4 to 10 reference sites |
+| [`scripts/council-tally.mjs`](scripts/council-tally.mjs) | Shuffled-letter voting between versions |
+| [`scripts/memory-init.mjs`](scripts/memory-init.mjs) | Sets up private notes in `~/.beelzebuth-memory/` |
+| [`scripts/self-test.mjs`](scripts/self-test.mjs) | 7 checks, including a page that must fail |
+| [`references/`](references/workflow-playbooks.md) | Guides for the special paths: [extract](references/workflow-playbooks.md), [remix](references/nested-remix.md), [council](references/council-judge.md), [ingredients](references/ingredient-handoff.md) |
+| `bench/` | The test: plan, briefs, pages, verdicts and tools |
 
-### Compatible companions (optional)
+## Why the name
 
-Works standalone out of the box. When installed alongside this skill, Beelzebuth routes directly to `hallmark` (`sloplint.mjs`, `theme.mjs`), `ux-skill` (`ux-lint.py`, 161 brand specs), `impeccable`, `extract-taste`, `emil-design-eng`, `antialgorithm`, `mobbin` (`redesign-screen`), `wrong-nebula/sculta` (`.glb` models and studio PNGs), `karpathy/llm-council`, `google-labs-code/design.md`, `nextlevelbuilder/ui-ux-pro-max-skill`, `Owl-Listener/designer-skills` (optional deep-UX escalation), and `alexpate/awesome-design-systems` (open DS lookup).
+In *That Time I Got Reincarnated as a Slime*, Rimuru Tempest has a skill called Beelzebuth, Lord of Gluttony, which swallows abilities and makes something new from them. That is the aim here: take in the brief and its world, and give back a page that could only belong to it.
 
-</details>
+## Licence
 
-## Verification and license
-
-`node scripts/self-test.mjs` validates `SKILL.md` size limits (`<= 5.5 KB`), zero hardcoded personal paths across all skill files, internal markdown link resolution, and fixture contracts for `audit-gate.mjs`, `sync-tokens.mjs`, `council-tally.mjs`, `remix-matrix.mjs`, `math-audit.mjs`, and `benchmark.mjs`.
-
-[MIT License](./LICENSE).
+[MIT License](LICENSE)

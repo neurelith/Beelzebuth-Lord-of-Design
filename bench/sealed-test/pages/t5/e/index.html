@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Ring · Overnight answering for independent funeral directors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--enamel:#0e4b44;--deep:#08332f;--slat:#f6f8f5;--ink:#0d2421;--wall:#dfe7e3;--brass:#c9a24b;--brass-d:#8a6a22;--red:#a92f24;--soft:#bcd5ce;
+--cond:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--body:"Sofia Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--wall);color:var(--ink);font:400 1.1875rem/1.55 var(--body);font-variant-numeric:tabular-nums;caret-color:var(--red)}
+::selection{background:var(--brass);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+h1,h2,h3{font-family:var(--cond);font-weight:800;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(3.2rem,6.6vw,5.5rem);letter-spacing:-.005em}
+h2{font-size:clamp(2.6rem,5vw,4.25rem);margin-bottom:1rem}
+h3{font-size:1.75rem;line-height:1.05}
+p{max-width:62ch;text-wrap:pretty}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-block;font:800 1.5rem/1 var(--cond);letter-spacing:.02em;background:var(--brass);color:var(--ink);border:0;border-radius:4px;padding:18px 28px;text-decoration:none;cursor:pointer;box-shadow:0 3px 8px rgba(3,24,21,.3);transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s}
+.btn:hover{background:#ddb65c;transform:translateY(-2px)}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+header{background:var(--enamel);color:var(--slat)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px}
+.mark{font:800 2rem/1 var(--cond);display:flex;align-items:center;gap:10px;white-space:nowrap}
+nav .btn{font-size:1.2rem;padding:11px 16px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:36px 0 84px}
+.hero p{color:var(--soft);font-size:1.3rem;margin:22px 0 30px;max-width:34ch}
+.hero .note{font-size:1rem;margin:16px 0 0}
+/* duty board */
+.board{background:var(--deep);border:10px solid var(--brass);border-radius:6px;padding:18px;box-shadow:0 24px 48px -12px rgba(0,0,0,.55),inset 0 2px 10px rgba(0,0,0,.5)}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;font:800 1.9rem/1 var(--cond);padding:2px 4px 14px}
+.clock{color:var(--brass)}
+.slat{background:var(--slat);color:var(--ink);border-radius:2px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 16px;margin-top:8px;min-height:74px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.slat b{font:800 1.6rem/1.05 var(--cond);display:block}
+.slat small{display:block;font-size:.95rem;line-height:1.35;color:#3c5751}
+.flag{font:800 1.3rem/1 var(--cond);min-width:104px;text-align:center;padding:10px;border-radius:2px;background:var(--enamel);color:var(--slat)}
+.flag.off{background:#d5ddda;color:var(--ink)}
+.flag.ring{background:var(--red);color:#fff}
+.flip{animation:flip .5s cubic-bezier(.16,1,.3,1)}
+@keyframes flip{from{transform:perspective(500px) rotateX(-88deg);filter:brightness(.6)}}
+.ringing{animation:shake .5s 2}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.bfoot button{font:700 1.05rem var(--body);background:none;color:var(--slat);border:2px solid var(--brass);border-radius:4px;padding:11px 18px;cursor:pointer}
+.bfoot button:hover{background:rgba(201,162,75,.18)}
+.bfoot button:disabled{opacity:.55;cursor:default}
+.bfoot span{font-size:.9rem;color:var(--soft)}
+section{padding:96px 0}
+.facts{background:var(--slat);padding:0}
+.facts ul{list-style:none;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;padding:26px 0}
+.facts li{font:600 1.65rem/1.2 var(--cond)}
+.facts strong{font-weight:800;font-size:2.1rem;color:var(--enamel)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.tree,.person{border-radius:4px;padding:28px}
+.tree{border:2px solid #7f958f;color:#344c47}
+.tree ol{list-style:none}
+.tree li{padding:12px 0;border-bottom:1px solid #aabbb5;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.tree li:last-child{border:0}
+.person{background:var(--enamel);color:var(--slat);box-shadow:0 18px 36px -14px rgba(8,51,47,.6)}
+.person dl{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;margin-top:14px}
+.person dt{font:800 1.3rem/1.35 var(--cond);color:#e6c676}
+.cmp{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;margin-top:36px;align-items:start}
+.small{font-size:.95rem;margin-top:14px}
+.plan{background:var(--deep);color:var(--slat)}
+.plan p{color:var(--soft)}
+.price{background:var(--slat);color:var(--ink);border:10px solid var(--brass);border-radius:6px;padding:28px 32px}
+.price .p{font:800 clamp(4rem,8vw,6rem)/1 var(--cond)}
+.price .p small{font-size:1.7rem;font-weight:600}
+.price ul{list-style:none;margin:16px 0 26px}
+.price li{padding:11px 0;border-top:1px solid #c3d0cc}
+#test form{background:var(--slat);border-radius:6px;padding:30px;box-shadow:0 22px 44px -18px rgba(8,51,47,.45);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:700;font-size:1rem}
+input,select{width:100%;font:500 1.125rem var(--body);color:var(--ink);background:#fff;border:2px solid #7f958f;border-radius:4px;padding:12px;margin-top:6px;height:52px}
+input:user-invalid{border-color:var(--red)}
+.full{grid-column:1/-1}
+#status{font-weight:700;max-width:none}
+#status:empty{display:none}
+footer{background:var(--enamel);color:var(--soft);padding:34px 0;font-size:1rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:880px){
+.hero,.split,.cmp{grid-template-columns:1fr;gap:36px}
+.hero{padding:20px 0 56px}
+section{padding:64px 0}
+.board{border-width:7px;padding:12px}
+.slat{padding:10px 12px}.flag{min-width:86px}
+.facts ul{display:grid;grid-template-columns:1fr 1fr}
+.facts li{font-size:1.3rem}.facts strong{display:block}
+#test form{grid-template-columns:1fr;padding:20px}
+nav .btn{font-size:1.05rem;padding:10px 12px}.mark{font-size:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!--
+THESIS: The night duty board: who is on tonight is settled, so the director can sleep. Refuses the soft navy-and-candle funeral page and the SaaS dashboard.
+OWN-WORLD: green enamel board, brass frame, white slide-in slats, red only for a ringing line; condensed signwritten caps.
+STORY: a person picks up fast; it costs from $240; ask for a free test call.
+FIRST VIEWPORT: headline and brass button left; working duty board right.
+FORM: rota board, candidate 7, seed fcea40d0.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<header>
+<nav class="wrap">
+  <span class="mark"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#c9a24b" stroke-width="2.5" aria-hidden="true"><circle cx="15" cy="15" r="4" fill="#c9a24b"/><circle cx="15" cy="15" r="9"/><circle cx="15" cy="15" r="13.5"/></svg>Second Ring</span>
+  <a class="btn" href="#test">Free test call</a>
+</nav>
+<div class="wrap hero">
+  <div>
+    <h1>You sleep.<br>A person answers.</h1>
+    <p>Overnight call answering for independent funeral directors. Real people, never a phone tree.</p>
+    <a class="btn" href="#test">Request a free test call</a>
+    <p class="note">Plans from $240 a month for 60 calls.</p>
+  </div>
+  <div class="board" role="group" aria-label="Demonstration of an overnight call">
+    <div class="bhead"><span>On duty tonight</span><span class="clock">2:14 am</span></div>
+    <div class="slat"><div><b>You</b><small>Director, off the phones</small></div><span class="flag off">Asleep</span></div>
+    <div class="slat"><div><b>Second Ring</b><small>Real people, all night</small></div><span class="flag">In</span></div>
+    <div class="slat" id="line"><div><b id="lt">Your line</b><small id="ls">Quiet</small></div><span class="flag off" id="lf">Waiting</span></div>
+    <div class="slat" id="msg"><div><b id="mt">Message</b><small id="ms">Nothing yet tonight</small></div><span class="flag off" id="mf">None</span></div>
+    <div class="bfoot"><button type="button" id="ring">Ring the line</button><span>Illustration, sped up. Not a real call.</span></div>
+  </div>
+</div>
+</header>
+
+<div class="facts"><ul class="wrap">
+  <li><strong>9 seconds</strong> average pickup</li>
+  <li><strong>3 days</strong> to set up</li>
+  <li><strong>112</strong> homes already with us</li>
+  <li><strong>0</strong> phone trees</li>
+</ul></div>
+
+<main>
+<section>
+<div class="wrap">
+  <h2>A family calling at night should not be told to press 2</h2>
+  <p>The first call after a death is often the first thing a family ever hears from your home. We put a person on it.</p>
+  <div class="cmp">
+    <div class="tree">
+      <h3>What they will not hear</h3>
+      <ol><li>&ldquo;Your call is important to us.&rdquo;</li><li>&ldquo;For arrangements, press 1.&rdquo;</li><li>&ldquo;For all other enquiries, press 2.&rdquo;</li><li>&ldquo;Please leave a message after the tone.&rdquo;</li></ol>
+    </div>
+    <div class="person">
+      <h3>How a night call can sound</h3>
+      <dl>
+        <dt>Us</dt><dd>&ldquo;Good evening, Harlow &amp; Sons. This is Dana. How can I help?&rdquo;</dd>
+        <dt>Caller</dt><dd>&ldquo;My father has just died. I don&rsquo;t know what to do.&rdquo;</dd>
+        <dt>Us</dt><dd>&ldquo;I&rsquo;m so sorry. You&rsquo;ve reached the right place. May I take your name and a number, so the director can call you?&rdquo;</dd>
+      </dl>
+      <p class="small">Example only. The funeral home and names are invented.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="plan">
+<div class="wrap split">
+  <div>
+    <h2>A plain price for quiet nights</h2>
+    <p>Plans start at $240 a month and include 60 calls. That works out to $4 a call if you use all sixty.</p>
+    <p style="margin-top:16px">If your home takes more than that, say so when you request your test call and ask what a larger plan costs.</p>
+  </div>
+  <div class="price">
+    <div class="p">$240 <small>a month and up</small></div>
+    <ul><li><b>60 calls</b> in the starting plan</li><li><b>Real people</b> answering overnight</li><li><b>Set up in 3 days</b></li></ul>
+    <a class="btn" href="#test">Request a free test call</a>
+  </div>
+</div>
+</section>
+
+<section id="test">
+<div class="wrap split">
+  <div>
+    <h2>Hear us pick up before you decide</h2>
+    <p>Ask for a free test call. Tell us where to reach you and when suits, and judge for yourself how we would sound to a family.</p>
+  </div>
+  <form id="f">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Funeral home<input name="home" autocomplete="organization" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+()\-. ]{7,}" title="At least 7 digits"></label>
+    <label>Best time to reach you<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+    <button class="btn full">Request my free test call</button>
+    <p class="full" id="status" role="status"></p>
+  </form>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>Second Ring. Answering service for independent funeral directors.</span><a href="#test">Request a free test call</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+function set(el,text,cls){el.textContent=text;if(cls!==undefined){el.className='flag '+cls;const s=el.closest('.slat');s.classList.remove('flip');void s.offsetWidth;s.classList.add('flip')}}
+let timers=[];
+function play(){
+  timers.forEach(clearTimeout);timers=[];
+  const b=$('ring'),at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  b.disabled=true;set($('ms'),'Nothing yet tonight');set($('mf'),'None','off');
+  set($('lt'),'Your line');set($('ls'),'First ring');set($('lf'),'Ringing','ring');$('line').classList.add('ringing');
+  at(1100,()=>set($('ls'),'Second ring'));
+  at(2200,()=>{$('line').classList.remove('ringing');set($('ls'),'A person picks up');set($('lf'),'Answered','')});
+  at(3600,()=>{set($('ms'),'Name, number and reason for calling');set($('mf'),'Taken','');b.disabled=false;b.textContent='Ring again'});
+}
+$('ring').onclick=play;
+timers.push(setTimeout(play,1400));
+/* Set ENDPOINT to the form handler URL before launch. */
+const ENDPOINT='';
+$('f').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,s=$('status'),b=f.querySelector('button');
+  if(!ENDPOINT){s.textContent='Preview only: this form is not connected yet, so nothing was sent.';return}
+  b.disabled=true;s.textContent='Sending…';
+  try{const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(f)});if(!r.ok)throw 0;s.textContent='Request received. We will be in touch to arrange your test call.';f.reset()}
+  catch{s.textContent='That did not send. Your details are still here, so please try again.'}
+  b.disabled=false;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{"ranking":["D","E","A","C","F","B"],
+"scores":{"A":{"craft":7,"original":6,"useful":8},"B":{"craft":5,"original":4,"useful":6},"C":{"craft":7,"original":5,"useful":8},"D":{"craft":8,"original":9,"useful":8},"E":{"craft":8,"original":8,"useful":9},"F":{"craft":6,"original":5,"useful":7}},
+"why":{
+"A":"Best: the whole ward reads as a bold bed board where red, amber and blue tiles jump out, and the phone gets a mini bed map; worst: 26 identical outlined Hand over buttons add noise and leave the main action without emphasis.",
+"B":"Best: calm, warm near-black two-column list that is easy on the eyes at night; worst: it is a bare table with names only, bed 12 falls below the first desktop view, hourly obs are tucked under the theatre panel, and the thin mono figures feel generic.",
+"C":"Best: a clear split between an Overdue, Watching and Coming from A&E rail and beds grouped by bay, each with the right button; worst: it looks like a standard dark dashboard, and on the phone the beds sit a long way down.",
+"D":"Best: every bed runs on a timeline to a yellow 07:15 edge, with all 28 beds in one view and a huge bed 12 panel holding one unmistakable hand over button; worst: the small legend and faint ticks need learning, and the phone's fixed bar is cramped.",
+"E":"Best: beds drawn as little beds in their bays beside an urgency list and a patient panel with a clear green handover button, and a phone version led by Start handover; worst: three dense columns of small text, with the urgent list repeating what the map already shows.",
+"F":"Best: an urgent-first strip with countdowns and a fixed progress bar with Next to hand over; worst: the strip's cards are cramped with awkward line wraps, side-striped cards feel stock, and half the beds fall below the first view."}}

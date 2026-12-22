@@ -10,7 +10,7 @@ Invoke via `/Beelzebuth-Lord-of-Design council <target | variants>` (or `octagra
 - Judging multiple `explore` variants (`Design A` vs `Design B` vs `Design C`) or `v1/v2/v3` iterations.
 - Breaking a **2-miss critique deadlock** when single-pass edits conflict.
 
-**Never** run `council` on trivial passes where `audit-gate.mjs` returns `SKIP`.
+Do not run `council` on small edits. Judge screenshots, not code, and shuffle the letters for every judge.
 
 ---
 

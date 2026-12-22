@@ -44,10 +44,10 @@ Compact starter scaffolds for Stage 1–2 of `/Beelzebuth-Lord-of-Design`.
 ---
 name: <Project Name>
 colors:
-  primary: "#1A1C1E"
-  secondary: "#6C7278"
-  tertiary: "#B8422E"
-  neutral: "#F7F5F2"
+  ground: "#..."
+  ink: "#..."
+  ink-quiet: "#..."
+  accent: "#..."
 typography:
   h1:
     fontFamily: Instrument Sans
@@ -90,7 +90,6 @@ spacing:
 
 ```css
 :root {
-  color-scheme: light dark;
   --bg: oklch(0.985 0.004 250);
   --surface: oklch(0.96 0.006 250);
   --surface-raised: oklch(0.995 0.002 250);
@@ -129,7 +128,7 @@ spacing:
   --accent-ink: oklch(0.145 0.008 255);
 }
 
-html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip; scrollbar-gutter: stable; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: clip; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

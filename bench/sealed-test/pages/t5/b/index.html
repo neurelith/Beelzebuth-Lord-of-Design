@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Ring: overnight answering for independent funeral directors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--damson:#2f1f38;--damson2:#46304f;--mist:#e8ecea;--paper:#f8faf9;--lamp:#f3b94d;--slate:#56606a;--line:#c8d0cc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.6 Figtree,system-ui,sans-serif;background:var(--mist);color:var(--damson)}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:22px}
+p{max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;background:var(--lamp);color:var(--damson);border:0;border-radius:40px;padding:15px 28px;font:600 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffcb6b}
+.night{background:var(--damson);color:var(--mist)}
+header.wrap{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;gap:12px}
+.logo{display:flex;align-items:center;gap:11px;font:500 22px Literata,serif;white-space:nowrap}
+header .btn{padding:9px 18px;font-size:15px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;padding-top:56px;padding-bottom:64px}
+h1{font-size:clamp(42px,5.6vw,76px);margin-bottom:26px}
+.hero p{font-size:20px;color:#d5cddb;max-width:48ch;margin-bottom:32px}
+.hero small{display:block;margin-top:16px;font-size:15px;color:#bcb0c4}
+.call{background:var(--damson2);border-radius:22px;padding:28px;min-height:480px}
+.clock{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.clock b{font:400 34px Literata,serif}
+.clock span{font-size:15px;color:#cfc5d5;font-variant-numeric:tabular-nums}
+svg.trace{width:100%;height:86px;display:block;margin:14px 0 4px}
+.talk{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.talk li{padding:13px 17px;border-radius:16px;font-size:16px;line-height:1.5;max-width:88%;opacity:0;transition:opacity .5s}
+.talk li.on{opacity:1}
+.us{background:var(--lamp);color:var(--damson);border-bottom-left-radius:4px}
+.them{background:var(--mist);color:var(--damson);align-self:flex-end;border-bottom-right-radius:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;color:#cfc5d5;gap:12px}
+.foot button{background:none;border:1px solid #9d8ca8;color:inherit;border-radius:30px;padding:6px 14px;font:inherit;cursor:pointer;white-space:nowrap}
+.facts{border-top:1px solid #5a4464;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:28px;padding-bottom:34px;list-style:none}
+.facts li{font-size:16px;color:#d5cddb}
+.facts b{display:block;font:400 30px Literata,serif;color:var(--mist)}
+section.band{padding:96px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.split p.lead{margin-top:20px;color:var(--slate)}
+.note{background:var(--paper);border-radius:6px;padding:30px;box-shadow:10px 10px 0 var(--line)}
+.note h3{margin-bottom:6px}
+.note>p{font-size:15px;color:var(--slate);margin-bottom:14px}
+dl div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+dt{color:var(--slate);font-size:15px}
+dd{font-weight:500;font-size:16px}
+.setup{background:var(--paper)}
+ol.days{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px}
+ol.days li{border-top:3px solid var(--damson);padding:22px 32px 0 0;position:relative}
+ol.days li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--lamp);border:3px solid var(--damson)}
+ol.days p{margin-top:10px;color:var(--slate);font-size:17px}
+.price{font:400 clamp(72px,10vw,128px)/1 Literata,serif;letter-spacing:-.04em}
+.price small{font:500 18px Figtree,sans-serif;letter-spacing:0;color:var(--slate);margin-left:8px}
+.ask{padding-top:96px;padding-bottom:96px}
+.ask p.lead{color:#d5cddb;margin-top:20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--mist);color:var(--damson);padding:32px;border-radius:22px}
+label{font-size:15px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+.full{grid-column:1/-1}
+input,select{font:400 17px Figtree,sans-serif;color:var(--damson);background:#fff;border:1px solid #9aa5a0;border-radius:9px;padding:12px;width:100%}
+#status{grid-column:1/-1;font-weight:600;font-size:16px}
+#status:empty{display:none}
+footer.wrap{font-size:15px;color:#bcb0c4;padding-top:28px;padding-bottom:36px;border-top:1px solid #5a4464}
+@media(max-width:860px){
+.hero,.split{grid-template-columns:1fr;gap:40px}
+.hero{padding-top:28px}
+.call{padding:20px;min-height:540px}
+.facts,ol.days{grid-template-columns:1fr}
+.facts{gap:16px}
+ol.days{gap:32px}
+section.band{padding:64px 0}.ask{padding-top:64px;padding-bottom:64px}
+}
+@media(max-width:480px){form{grid-template-columns:1fr;padding:22px}form>*{grid-column:1/-1}header .btn{font-size:14px;padding:8px 13px}.logo{font-size:19px}dl div{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.talk li{transition:none}}
+</style>
+</head>
+<body>
+<div class="night">
+<header class="wrap">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="#f3b94d" stroke-width="2.5" stroke-linecap="round"><circle cx="7" cy="15" r="3" fill="#f3b94d"/><path d="M13 9a9 9 0 0 1 0 12M19 4a17 17 0 0 1 0 22"/></svg>Second Ring</div>
+  <a class="btn" href="#test">Request a test call</a>
+</header>
+<main class="wrap hero">
+  <div>
+    <h1>When a family calls at night, a person answers.</h1>
+    <p>Second Ring is the overnight answering service for independent funeral directors. Real people pick up, in your home's name. There is never a phone tree.</p>
+    <a class="btn" href="#test">Request a free test call</a>
+    <small>Hear how we answer for your home before you decide anything.</small>
+  </div>
+  <div class="call" aria-label="Example of an overnight call">
+    <div class="clock"><b>3:12 am</b><span id="timer" role="timer">Answered in 9 seconds</span></div>
+    <svg class="trace" viewBox="0 0 400 86" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 43H400" stroke="#7d6788" stroke-width="2"/>
+      <g id="bars" stroke="#f3b94d" stroke-width="3" stroke-linecap="round"></g>
+    </svg>
+    <ol class="talk">
+      <li class="us on">Good morning, Hollis and Daughters. This is Ruth. How can I help?</li>
+      <li class="them on">It's my dad. He died a few minutes ago, at home. I don't know what I'm supposed to do.</li>
+      <li class="us on">I'm so sorry. You don't have to work that out alone. Is someone there with you?</li>
+      <li class="them on">My sister's on her way.</li>
+      <li class="us on">Good. I'll take a few details, then I'll reach your funeral director.</li>
+    </ol>
+    <div class="foot"><span>An illustration, not a real call.</span><button type="button" id="replay">Play the call again</button></div>
+  </div>
+</main>
+<ul class="wrap facts">
+  <li><b>9 seconds</b>Average time to pick up</li>
+  <li><b>3 days</b>From saying yes to answering your line</li>
+  <li><b>112 homes</b>Funeral homes already with us</li>
+</ul>
+</div>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>You wake up to what you need, already written down.</h2>
+    <p class="lead">A first call is no time to make a family repeat themselves. We take the details gently, reach whoever you have on call, and pass them on in one clear note.</p>
+    <p class="lead">You tell us what counts as urgent, who to wake, and what can wait until morning.</p>
+  </div>
+  <div class="note">
+    <h3>First call note</h3>
+    <p>Sample, with made-up details</p>
+    <dl>
+      <div><dt>Caller</dt><dd>Megan Ashby, daughter</dd></div>
+      <div><dt>Call back on</dt><dd>(555) 014-2290</dd></div>
+      <div><dt>Person who died</dt><dd>Robert Ashby, 81</dd></div>
+      <div><dt>Where</dt><dd>At home, 14 Orchard Lane</dd></div>
+      <div><dt>With the family</dt><dd>Sister on the way</dd></div>
+      <div><dt>Next step</dt><dd>Director on call to ring Megan now</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band setup"><div class="wrap">
+  <h2>Answering your line in three days</h2>
+  <ol class="days">
+    <li><h3>Day one: your home</h3><p>Tell us how you greet families, who is on call, and when to wake them.</p></li>
+    <li><h3>Day two: a rehearsal</h3><p>We practise with your instructions. You ring in and correct anything that sounds wrong.</p></li>
+    <li><h3>Day three: live</h3><p>Forward your line when you lock up. We answer until you take it back.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>Plans start at</h2>
+    <div class="price">$240<small>a month</small></div>
+  </div>
+  <div>
+    <h3>Includes 60 calls a month</h3>
+    <p class="lead">Every call is answered by a person. If your home takes more than 60 calls in a month, ask us about a larger plan when we arrange your test call.</p>
+    <p style="margin-top:28px"><a class="btn" href="#test">Request a free test call</a></p>
+  </div>
+</div></section>
+
+<div class="night" id="test">
+<section class="wrap ask split">
+  <div>
+    <h2>Ring us as a family would.</h2>
+    <p class="lead">Ask for a free test call. We'll agree a time, set up your greeting, and you hear for yourself how we'd look after the people who call you.</p>
+  </div>
+  <form id="form">
+    <label class="full">Your name<input name="name" autocomplete="name" required></label>
+    <label class="full">Funeral home<input name="home" autocomplete="organization" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Best time to reach you<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+    <button class="btn full">Request a free test call</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+<footer class="wrap">Second Ring. Overnight answering for independent funeral directors.</footer>
+</div>
+
+<script>
+// Set to the URL that receives test call requests (POST, form data).
+const ENDPOINT = "";
+const form = document.getElementById("form"), status = document.getElementById("status");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!ENDPOINT) { status.textContent = "This preview form isn't connected yet, so your request was not sent."; return; }
+  status.textContent = "Sending your request";
+  try {
+    const r = await fetch(ENDPOINT, {method:"POST", body:new FormData(form)});
+    if (!r.ok) throw 0;
+    form.reset(); status.textContent = "Test call requested. We'll ring you to agree a time.";
+  } catch { status.textContent = "Your request didn't send. Check your connection and try again."; }
+});
+
+// Ring trace: two rings, then speech. 9 seconds compressed into about 4.
+const NS = "http://www.w3.org/2000/svg", g = document.getElementById("bars");
+const bars = [];
+for (let i = 0; i < 66; i++) {
+  const x = 4 + i * 6, ring = (i >= 4 && i < 18) || (i >= 26 && i < 40);
+  const h = ring ? (i % 2 ? 30 : 16) : i >= 44 ? 6 + Math.abs(Math.sin(i * 1.7)) * 20 : 0;
+  const l = document.createElementNS(NS, "line");
+  l.setAttribute("x1", x); l.setAttribute("x2", x); l.setAttribute("y1", 43 - h); l.setAttribute("y2", 43 + h);
+  if (!h) l.style.display = "none";
+  g.appendChild(l); bars.push(l);
+}
+const lines = [...document.querySelectorAll(".talk li")], timer = document.getElementById("timer");
+let timers = [];
+function play() {
+  timers.forEach(clearTimeout); timers = [];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  lines.forEach(l => l.classList.remove("on"));
+  bars.forEach(b => b.style.opacity = .12);
+  const at = (ms, f) => timers.push(setTimeout(f, ms));
+  bars.forEach((b, i) => at(i * 65, () => { b.style.opacity = 1; if (i < 44) timer.textContent = "Ringing, " + Math.min(9, Math.ceil((i + 1) / 44 * 9)) + " s"; if (i === 44) timer.textContent = "Answered in 9 seconds"; }));
+  lines.forEach((l, i) => at(3000 + i * 1700, () => l.classList.add("on")));
+}
+document.getElementById("replay").addEventListener("click", play);
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("replay").hidden = true;
+play();
+</script>
+</body>
+</html>

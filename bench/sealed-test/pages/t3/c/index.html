@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lamplighters of Wrocław</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0f1730; --deep:#0a1024; --dusk:#2b3566; --ember:#d9805a;
+  --flame:#ffc766; --ink:#efe9dc; --mute:#b9bdd0; --paper:#efe6d2; --paper-ink:#1c2038; --paper-mute:#4a4d66; --iron:#05070f;
+  --display:"Young Serif",Georgia,serif; --body:"Literata",Georgia,serif;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-gutter:stable}
+body{background:var(--night);color:var(--ink);font:400 1.1875rem/1.7 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.25rem);margin-bottom:24px}
+p{text-wrap:pretty}
+svg{display:block}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#0f1730 0%,#2b3566 46%,#8a5670 68%,#d9805a 80%,#0a1024 80.1%)}
+.hero-text{position:relative;z-index:2;width:100%;text-align:center;padding:clamp(48px,9vh,104px) 24px 0;max-width:1040px;margin:0 auto}
+h1{font-size:clamp(2.75rem,6vw,5.5rem);letter-spacing:-.01em}
+.stand{text-wrap:balance;max-width:34em;margin:24px auto 0;font-style:italic;font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.55}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+
+/* reading */
+.col{max-width:36rem;margin:0 auto;padding:0 24px}
+.story{padding:120px 0;background:linear-gradient(var(--deep),var(--night))}
+.story p+p{margin-top:24px}
+.open::first-letter{font-family:var(--display);float:left;font-size:4.6em;line-height:.9;padding:6px 12px 0 0;color:var(--flame)}
+
+/* round */
+.round{height:380vh;position:relative;background:var(--night)}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:32px clamp(20px,5vw,72px) 24px}
+.stage h2{margin:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 48px;flex-wrap:wrap}
+.tally{display:flex;gap:40px;font-variant-numeric:tabular-nums lining-nums}
+.tally div{min-width:7.5rem}
+.tally b{display:block;font:400 clamp(2.5rem,6vw,4.5rem)/1 var(--display);color:var(--flame)}
+.tally span{font-size:.9375rem;color:var(--mute)}
+#route{flex:1;min-height:0;width:100%;margin:16px 0}
+.halo{transition:opacity .5s var(--ease)}
+.core{fill:#59628c;transition:fill .3s var(--ease)}
+.halo{opacity:0}
+.on .halo{opacity:1}
+.on .core{fill:#ffe2a8}
+.note{font-size:.9375rem;line-height:1.5;color:var(--mute);text-align:center}
+
+/* figure spread */
+.paper{background:var(--paper);color:var(--paper-ink);padding:120px 24px}
+.spread{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
+.spread p+p{margin-top:24px}
+figure svg{width:100%;height:auto;max-height:640px}
+figcaption{font-size:.9375rem;font-style:italic;color:var(--paper-mute);text-align:center;margin-top:12px}
+
+/* 1840s */
+.since{padding:128px 24px;background:var(--deep);text-align:center}
+.year{font:400 clamp(6rem,24vw,19rem)/.95 var(--display);color:transparent;-webkit-text-stroke:2px var(--flame);font-variant-numeric:lining-nums;margin-bottom:40px}
+.since .col{text-align:left}
+.since h2{text-align:center}
+
+/* subscribe */
+.sub{padding:120px 24px 96px;text-align:center;background:linear-gradient(var(--deep),#2b3566)}
+.sub>*{max-width:34rem;margin-left:auto;margin-right:auto}
+.price{font:400 clamp(3.5rem,9vw,5.5rem)/1 var(--display);color:var(--flame);margin-top:32px}
+.price small{font:400 1.125rem var(--body);color:var(--ink)}
+form{margin-top:32px;text-align:left}
+label{display:block;font-size:1rem;margin-bottom:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+input{flex:1 1 15rem;min-height:56px;padding:0 18px;border-radius:6px;border:2px solid var(--mute);background:var(--deep);color:var(--ink);font:inherit}
+input[aria-invalid="true"]{border-color:var(--ember)}
+button{flex:1 0 auto;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--flame);color:var(--iron);font:600 1.0625rem var(--body);cursor:pointer;transition:transform .16s var(--ease),background-color .16s var(--ease)}
+button:hover{background:#ffd68f}
+button:active{transform:scale(.97)}
+#msg{min-height:3.4em;margin-top:12px;font-size:1rem;line-height:1.6}
+
+@media(max-width:760px){
+  body{font-size:1.0625rem}
+  .spread{grid-template-columns:1fr;gap:56px}
+  .story,.paper,.since,.sub{padding-top:80px;padding-bottom:80px}
+  .tally{width:100%;justify-content:space-between}
+  .stage{padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .round{height:auto}.stage{position:static}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="hero-text">
+    <h1>The Last Lamplighters of Wrocław</h1>
+    <p class="stand">On Cathedral Island, evening does not arrive at the flick of a switch. Someone walks out in a cape and top hat and lights it, one gas lamp at a time.</p>
+  </div>
+  <svg class="scene" id="scene" aria-hidden="true" preserveAspectRatio="xMidYMax slice"></svg>
+</header>
+
+<article>
+<section class="story">
+  <div class="col">
+    <p class="open">Most city lighting is something nobody sees happen. A timer trips, a sensor reads the sky, and a whole district turns orange or white in the same instant. You notice it, if you notice it at all, a few minutes afterwards.</p>
+    <p>Cathedral Island, Ostrów Tumski in Polish, keeps a slower arrangement. Its 103 gas lamps are lit by hand at dusk. The person who does it has to go to them, and so the light spreads across the old quarter at walking pace.</p>
+    <p>A full round takes about 70 minutes. For that stretch the island is in two states at once: lamps already burning behind the lamplighter, lamps still dark ahead. Stand in the right place and you can watch the boundary move.</p>
+  </div>
+</section>
+
+<section class="round" id="round" aria-labelledby="round-h">
+  <div class="stage">
+    <div class="head">
+      <h2 id="round-h">One round, 103 lamps</h2>
+      <div class="tally">
+        <div><b id="lamps">103</b><span>of 103 lamps lit</span></div>
+        <div><b id="mins">70</b><span>minutes, about</span></div>
+      </div>
+    </div>
+    <svg id="route" role="img" aria-label="Diagram of 103 lamps along a winding line, lighting one after another as you scroll"></svg>
+    <p class="note">Scroll to walk the round. The line is a diagram, not a street map. On average it works out at roughly 40 seconds a lamp, walking included.</p>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="spread">
+    <figure>
+      <svg viewBox="0 0 420 600" role="img" aria-label="Silhouette of a lamplighter in cape and top hat raising a pole to a street lamp">
+        <defs><radialGradient id="g2"><stop offset="0" stop-color="#ffc766"/><stop offset=".35" stop-color="#ffc766" stop-opacity=".55"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient></defs>
+        <path d="M10 600V210C10 90 100 10 210 10s200 80 200 200v390z" fill="#232c58"/>
+        <circle cx="318" cy="150" r="112" fill="url(#g2)"/>
+        <g fill="#05070f">
+          <path d="M312 190h12l3 366h-18zM296 556h44l8 22h-60z"/>
+          <path d="M292 122l26-24 26 24zM314 90h8v12h-8zM298 180h40l-4 12h-32z"/>
+        </g>
+        <path d="M295 122h46l-6 58h-34z" fill="#ffe2a8" stroke="#05070f" stroke-width="6"/>
+        <path d="M318 124v54" stroke="#05070f" stroke-width="3"/>
+        <path d="M186 392L304 181" stroke="#05070f" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#05070f">
+          <path d="M126 222h58l-4 62h-50zM108 280h94v12h-94z"/>
+          <ellipse cx="157" cy="311" rx="25" ry="28"/>
+          <path d="M138 332C104 352 82 440 56 540c44 16 74-2 100 6 24 7 54 8 80-6-12-84-22-170-58-206z"/>
+          <path d="M172 352l48 12 20-44 17 8-24 66c-6 14-22 14-40 6z"/>
+          <path d="M122 532h24l-4 48h-22zM168 534h24l8 46h-23zM108 572h36v12h-40zM176 572h38l6 12h-44z"/>
+        </g>
+        <path d="M0 584h420v16H0z" fill="#05070f"/>
+      </svg>
+      <figcaption>Illustration: the cape, the hat, the lamp.</figcaption>
+    </figure>
+    <div>
+      <h2>Dressed to be seen</h2>
+      <p>The lamplighter wears a cape and a top hat. It is not what anyone would pick from a modern workwear catalogue, and that is much of the point. The outline is readable from the far end of a street, even as the daylight goes.</p>
+      <p>The costume turns a maintenance job into an appointment. People who would never look up at a street lamp will stop for a figure in a cape, then follow the line of sight upwards to see what they are doing.</p>
+      <p>What they are doing is simple to describe: arrive, light, move on. The interest is in the repetition, 103 times over, while the sky changes behind the cathedral towers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="since">
+  <p class="year" aria-hidden="true">1840s</p>
+  <div class="col">
+    <h2>Older than the light bulb in your hall</h2>
+    <p>Gas lighting here dates to the 1840s. When it arrived it was the modern thing, a way of pushing the night back with a pipe and a flame, without candles or oil to carry from post to post.</p>
+    <p style="margin-top:24px">Electricity has since made that kind of labour unnecessary almost everywhere. On Cathedral Island it remains part of the evening. A gas flame is warmer and less even than the light most of us live under, and it makes stone, cobbles and faces look accordingly.</p>
+    <p style="margin-top:24px">If you go, go early. Arrive while there is still colour in the sky, find a dark lamp, and wait. The round takes about 70 minutes, so there is no need to run after it.</p>
+  </div>
+</section>
+</article>
+
+<section class="sub" aria-labelledby="sub-h">
+  <h2 id="sub-h">Stay for the next story</h2>
+  <p>This feature comes from our quarterly magazine. Subscribe for a year of it.</p>
+  <p class="price">€28 <small>a year</small></p>
+  <form id="f" novalidate>
+    <label for="email">Email address</label>
+    <div class="row">
+      <input id="email" type="email" autocomplete="email" required aria-describedby="msg">
+      <button type="submit">Subscribe</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const glow=(svg,id)=>{const g=el(el(svg,'defs',{}),'radialGradient',{id});[[0,.95],[.25,.4],[1,0]].forEach(([o,a])=>el(g,'stop',{offset:o,'stop-color':'#ffc766','stop-opacity':a}))};
+
+/* hero: drawn to the hero's own pixel size */
+const scene=$('scene');let first=true;
+function drawScene(){
+  const W=scene.clientWidth,H=scene.clientHeight;if(!W)return;
+  scene.textContent='';scene.setAttribute('viewBox',`0 0 ${W} ${H}`);glow(scene,'g1');
+  const base=H*.8,tb=document.querySelector('.hero-text').offsetHeight,s=Math.max(.3,Math.min(1,W/1200+(W<760?.25:0),(base-tb-12)/300)),cx=W*(W<760?.5:.84);
+  const P=(d,f)=>el(scene,'path',{d,fill:f||'#0a1024'});
+  let roofs=`M0 ${base}`,x=0,i=0;
+  while(x<W){const w=(46+(i*37)%50)*s,h=(30+(i*53)%55)*s;roofs+=`V${base-h}l${w/2} ${-18*s}l${w/2} ${18*s}`;x+=w;i++}
+  P(roofs+`V${base}z`,'#1a2147');
+  const t=dx=>{const X=cx+dx*s;P(`M${X-28*s} ${base}V${base-190*s}h${56*s}V${base}zM${X-32*s} ${base-188*s}L${X} ${base-300*s}L${X+32*s} ${base-188*s}z`);
+    P(`M${X-7*s} ${base-130*s}v${-28*s}q${7*s} ${-14*s} ${14*s} 0v${28*s}z`,'#d9805a')};
+  t(-58);t(58);
+  P(`M${cx-32*s} ${base}V${base-118*s}L${cx} ${base-150*s}L${cx+32*s} ${base-118*s}V${base}zM${cx+80*s} ${base}V${base-80*s}l${70*s} ${-36*s}l${70*s} ${36*s}V${base}z`);
+  el(scene,'circle',{cx,cy:base-96*s,r:13*s,fill:'#d9805a'});
+  const n=W<760?5:11,lamps=[];
+  for(let k=0;k<n;k++){
+    const X=W*(k+.5)/n,y=base-(58*s+14),g=el(scene,'g',{class:still||!first?'on':''});lamps.push(g);
+    el(g,'circle',{class:'halo',cx:X,cy:y,r:46*s+10,fill:'url(#g1)'});
+    el(g,'path',{d:`M${X-2} ${base+6}V${y+9}h4V${base+6}zM${X-9} ${y-9}l9-9 9 9z`,fill:'#05070f'});
+    el(g,'path',{class:'core',d:`M${X-7} ${y-8}h14l-3 17h-8z`});
+    const r=el(g,'g',{class:'halo'});
+    for(let j=0;j<6;j++){const w=(22-j*2.6)*s;el(r,'rect',{x:X-w/2+(j%2?4:-4),y:base+16+j*(H-base-24)/6,width:w,height:2,fill:'#ffc766',opacity:.75-j*.1})}
+  }
+  if(first&&!still)lamps.forEach((g,k)=>setTimeout(()=>g.classList.add('on'),500+k*260));
+  first=false;
+}
+
+/* the round */
+const route=$('route'),sec=$('round');let dots=[],walker,pts=[];
+function drawRoute(){
+  const W=route.clientWidth,H=route.clientHeight;if(!W||!H)return;
+  route.textContent='';route.setAttribute('viewBox',`0 0 ${W} ${H}`);glow(route,'g3');
+  const rows=Math.max(3,Math.min(9,Math.round(Math.sqrt(103*H/W*.8)))),m=28,gap=(H-2*m)/(rows-1),b=Math.min(gap/2,m-6);
+  let d=`M${m} ${m}`;
+  for(let r=0;r<rows;r++){const y=m+r*gap,end=r%2?m:W-m;d+=`L${end} ${y}`;if(r<rows-1){const o=end+(r%2?-b:b);d+=`C${o} ${y} ${o} ${y+gap} ${end} ${y+gap}`}}
+  const path=el(route,'path',{d,fill:'none',stroke:'#2b3566','stroke-width':2});
+  const L=path.getTotalLength(),rad=Math.min(24,Math.max(12,L/103*.9));
+  dots=[];pts=[];
+  for(let i=0;i<103;i++){
+    const p=path.getPointAtLength(L*i/102),g=el(route,'g',{});pts.push(p);
+    el(g,'circle',{class:'halo',cx:p.x,cy:p.y,r:rad,fill:'url(#g3)'});
+    el(g,'circle',{class:'core',cx:p.x,cy:p.y,r:W<600?3.2:4.5});dots.push(g);
+  }
+  walker=el(route,'g',{});
+  el(walker,'path',{d:'M-6-31h12v10h-12zM-10-22h20v3h-20zM0-20a5 5 0 1 1-.1 0zM-5-10h10L13 8H-13z',fill:'#efe9dc'});
+  update();
+}
+function update(){
+  if(!dots.length)return;
+  const r=sec.getBoundingClientRect(),span=r.height-innerHeight;
+  const p=still||span<=0?1:Math.min(1,Math.max(0,(-r.top/span-.04)/.9));
+  const n=Math.round(p*103);
+  dots.forEach((g,i)=>g.classList.toggle('on',i<n));
+  $('lamps').textContent=n;$('mins').textContent=Math.round(p*70);
+  const at=pts[Math.max(0,n-1)];walker.setAttribute('transform',`translate(${at.x} ${at.y-6})`);
+}
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});
+let lw=0,lh=0;
+function all(){if(innerWidth===lw&&Math.abs(innerHeight-lh)<120)return;lw=innerWidth;lh=innerHeight;drawScene();drawRoute()}
+addEventListener('resize',all);all();document.fonts.ready.then(()=>{drawScene();drawRoute()});
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();const i=$('email'),ok=i.value.trim()&&i.checkValidity();
+  i.setAttribute('aria-invalid',!ok);
+  $('msg').textContent=ok?'Online sign-up is not connected yet, so your address has not been sent or saved.':'Please enter an email address, such as name@example.com.';
+  if(!ok)i.focus();
+});
+})();
+</script>
+</body>
+</html>

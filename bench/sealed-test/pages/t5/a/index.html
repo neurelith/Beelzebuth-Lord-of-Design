@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Ring | Overnight answering for independent funeral directors</title>
+<meta name="description" content="Real people answer your calls overnight. Never a phone tree. Plans from $240 a month.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#131f2b;--night2:#1c2b3a;--paper:#f3f1ec;--ink:#17222d;--mute:#54616d;--lamp:#f0b963;--line:#d8d4ca}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 'Public Sans',system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:'Newsreader',Georgia,serif;font-weight:400;line-height:1.1}
+h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+a{color:inherit}
+.night{background:var(--night);color:#eef0f2}
+header.wrap{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;gap:16px}
+.logo{font:500 24px 'Newsreader',serif;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+.btn{display:inline-block;background:var(--lamp);color:#1d1406;border:0;border-radius:6px;font:600 16px 'Public Sans',sans-serif;padding:14px 22px;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#ffcb7a}
+.btn.ghost{background:none;color:#eef0f2;border:1px solid #57697b;padding:9px 16px;font-size:15px}
+.btn.ghost:hover{border-color:var(--lamp)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.hero.wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;padding-top:56px;padding-bottom:88px;align-items:start}
+h1{font-size:clamp(44px,6vw,78px);letter-spacing:-.02em}
+h1 em{color:var(--lamp)}
+.lede{font-size:20px;color:#c3ccd5;max-width:31em;margin-top:24px}
+.facts{display:flex;justify-content:space-between;gap:16px;margin-top:44px;border-top:1px solid #33465a}
+.facts div{padding-top:18px}
+.facts b{display:block;font:400 38px/1.1 'Newsreader',serif}
+.facts span{font-size:14px;color:#a9b5c1}
+form{background:var(--paper);color:var(--ink);border-radius:12px;padding:30px;box-shadow:0 0 90px -20px rgba(240,185,99,.35)}
+form h2{font-size:30px}
+form>p{color:var(--mute);font-size:15px;margin:6px 0 18px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+input,select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid #b9b4a8;border-radius:6px;background:#fff;color:var(--ink);font:400 16px 'Public Sans',sans-serif}
+form .btn{width:100%;margin-top:4px}
+form small{display:block;color:var(--mute);margin-top:12px;font-size:13px}
+#done{display:none;margin-top:14px;padding:14px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:15px}
+section{padding:96px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.sub{color:var(--mute);margin-top:18px;max-width:28em}
+.call{list-style:none;border-left:2px solid var(--line)}
+.call li{position:relative;padding:0 0 30px 30px}
+.call li:last-child{padding-bottom:0}
+.call li:before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--night)}
+.call li.on:before{background:var(--lamp);box-shadow:0 0 0 5px rgba(240,185,99,.3)}
+.call time{font-size:14px;font-weight:600;color:var(--mute)}
+.call p{font:400 23px/1.35 'Newsreader',serif}
+.band{background:#e8e4da}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.three>div{border-top:2px solid var(--ink);padding-top:20px}
+.three h3{font-size:27px;margin-bottom:10px}
+.three p{color:var(--mute)}
+.price{background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px}
+.price .amt{font:400 76px/1 'Newsreader',serif}
+.price .amt span{font:400 18px 'Public Sans',sans-serif;color:var(--mute)}
+.price ul{list-style:none;margin:24px 0 28px}
+.price li{padding:11px 0;border-top:1px solid var(--line)}
+.price .btn{width:100%}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:400 22px 'Newsreader',serif}
+details p{color:var(--mute);padding-top:8px}
+.end.wrap{text-align:center;padding-top:96px;padding-bottom:96px}
+.end p{color:#c3ccd5;margin:16px auto 32px;max-width:30em}
+footer{border-top:1px solid #2c3d4e;padding:26px 0;font-size:14px;color:#a9b5c1}
+@media(max-width:860px){
+.wrap{padding:0 20px}
+.hero.wrap,.split,.three{grid-template-columns:1fr;gap:40px}
+.hero.wrap{padding-top:24px;padding-bottom:56px}
+section{padding:64px 0}
+header .btn{display:none}
+.end.wrap{padding-top:64px;padding-bottom:64px}
+.lede{font-size:18px}
+.facts{margin-top:30px;display:grid;grid-template-columns:1fr 1fr}
+.facts div{margin:0;padding-right:10px}
+.facts b{font-size:36px}
+form{padding:22px}
+.mob{display:block!important;margin-top:28px}
+}
+.mob{display:none}
+</style>
+</head>
+<body>
+<div class="night">
+<header class="wrap">
+  <div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="#f0b963" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="#f0b963"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="14" opacity=".45"/></svg>Second Ring</div>
+  <a class="btn ghost" href="#test">Request a free test call</a>
+</header>
+<main class="wrap hero">
+  <div>
+    <h1>When a family calls at 2&nbsp;a.m., <em>a&nbsp;person answers.</em></h1>
+    <p class="lede">Second Ring is the overnight answering service for independent funeral directors. Real people pick up. Never a phone tree.</p>
+    <a class="btn mob" href="#test">Request a free test call</a>
+    <div class="facts">
+      <div><b>9 sec</b><span>average pickup</span></div>
+      <div><b>112</b><span>homes already with us</span></div>
+      <div><b>3 days</b><span>to get set up</span></div>
+      <div><b>$240</b><span>a month, plans from</span></div>
+    </div>
+  </div>
+  <form id="test">
+    <h2>Hear it for yourself</h2>
+    <p>Request a free test call and judge how we sound before you trust us with a family.</p>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Funeral home<input name="home" autocomplete="organization" required></label>
+    <label>Phone number<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9()+ .\-]{7,}" title="Enter a phone number with at least 7 digits"></label>
+    <label>Best time to reach you<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+    <button class="btn" type="submit">Request my free test call</button>
+    <small>The test call is free.</small>
+    <div id="done" role="status" tabindex="-1"></div>
+  </form>
+</main>
+</div>
+
+<section>
+<div class="wrap split">
+  <div>
+    <h2>The first call is often the hardest one a family makes.</h2>
+    <p class="sub">A menu of options or a voicemail box is the wrong thing to meet them with. Here is how a night call should go.</p>
+    <p class="sub" style="font-size:14px">An illustrative call, not a recording.</p>
+  </div>
+  <ol class="call">
+    <li><time>2:14:00 a.m.</time><p>Your line rings. You're asleep.</p></li>
+    <li class="on"><time>2:14:09 a.m.</time><p>“Good morning, you've reached the funeral home. I'm here. Take your time.”</p></li>
+    <li><time>Next</time><p>We listen, and take down who is calling, where they are and how to reach them.</p></li>
+    <li><time>Then</time><p>The message reaches you the way you've asked us to handle it.</p></li>
+  </ol>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>Set up in 3 days</h2>
+  <div class="three">
+    <div><h3>Tell us how you work</h3><p>Your home's name, how you want the phone answered, who is on call and when to wake them.</p></div>
+    <div><h3>We prepare your line</h3><p>We get your instructions in front of our people and arrange your overnight forwarding with you.</p></div>
+    <div><h3>Go to bed</h3><p>Within 3 days, your overnight calls are answered by a real person.</p></div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap split">
+  <div class="price">
+    <h3 class="serif" style="font-size:26px;margin-bottom:14px">Plans start at</h3>
+    <div class="amt">$240 <span>a month</span></div>
+    <ul>
+      <li>60 calls a month</li>
+      <li>Real people overnight, never a phone tree</li>
+      <li>Average pickup of 9 seconds</li>
+      <li>Set up in 3 days</li>
+    </ul>
+    <a class="btn" href="#test">Request a free test call</a>
+  </div>
+  <div>
+    <h2 style="margin-bottom:28px">Before you ask</h2>
+    <details open><summary>Will callers get a menu or a recording?</summary><p>No. Real people answer overnight. There is never a phone tree.</p></details>
+    <details><summary>How fast do you pick up?</summary><p>The average is 9 seconds.</p></details>
+    <details><summary>What if we take more than 60 calls?</summary><p>Plans start at 60 calls for $240 a month. Tell us your usual volume when we speak and ask about the right plan.</p></details>
+    <details><summary>Who else uses Second Ring?</summary><p>112 funeral homes are already with us.</p></details>
+  </div>
+</div>
+</section>
+
+<div class="night">
+<section class="end wrap">
+  <h2>Sleep through the second ring.</h2>
+  <p>Start with a free test call. Hear exactly what a family would hear from a real person.</p>
+  <a class="btn" href="#test">Request a free test call</a>
+</section>
+<footer><div class="wrap">Second Ring · Overnight answering for independent funeral directors</div></footer>
+</div>
+<script>
+// Set to the URL that should receive requests (accepts a POST of form data).
+const FORM_ENDPOINT = "";
+const form = document.getElementById("test"), done = document.getElementById("done");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = form.querySelector("button");
+  const show = t => { done.textContent = t; done.style.display = "block"; done.focus(); };
+  if (!FORM_ENDPOINT) return show("Preview only: this form isn't connected yet, so your request has not been sent.");
+  btn.disabled = true;
+  try {
+    const r = await fetch(FORM_ENDPOINT, {method: "POST", body: new FormData(form)});
+    if (!r.ok) throw new Error(r.status);
+    show("Thank you. Your request for a test call is in.");
+    form.reset();
+  } catch (err) {
+    show("Your request didn't go through. Please try again.");
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>

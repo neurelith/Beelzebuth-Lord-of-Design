@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okafor &amp; Daughter Cobblers · 58 Delancey Row</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#eaa41f;--ink:#1c100a;--ox:#6d1f17;--pale:#fff3d6}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--g);color:var(--ink);font:500 17px/1.45 Archivo,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+h1,h2,.big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.86}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 3vw;border-bottom:3px solid var(--ink)}
+header b{font-stretch:112%;font-weight:900;font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;background:var(--ink);color:var(--pale);font-weight:800;text-decoration:none;border:0;border-radius:4px;font-size:17px}
+.bench{position:relative;max-width:1440px;margin:auto}
+.boot{position:relative;width:min(84%,1180px,calc((100vh - 90px)*1.34));min-width:min(100%,700px);margin-left:1%}
+.boot svg{display:block;width:100%;height:auto}
+.hero{position:absolute;z-index:2;left:42%;right:1%;top:30px}
+h1{font-size:clamp(70px,9.6vw,144px)}
+h1 span{color:var(--ox);display:block}
+.hero p{font-size:20px;max-width:25ch;margin:16px 0 0 auto;text-align:right;font-weight:600}
+.tag{position:absolute;background:var(--pale);padding:10px 16px 12px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);font-weight:700;line-height:1.2}
+.tag .big{display:block;margin:0 22px 7px 0;font-size:clamp(34px,4.4vw,66px)}
+.tag::before{content:"";position:absolute;width:12px;height:12px;border:3px solid var(--ink);border-radius:50%;background:var(--g);top:8px;right:8px}
+.zip{left:47%;top:57%}.zip::after{content:"";position:absolute;right:100%;top:50%;width:7vw;max-width:100px;border-top:3px dashed var(--pale)}
+.tip{left:2%;top:86%}.sole{left:47%;top:87%}
+.back{background:var(--ink);color:var(--pale);padding:70px 4vw 80px;position:relative}
+h2{font-size:clamp(60px,10vw,150px)}h2 em{font-style:normal;color:var(--g)}
+.days{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+.days button{min-height:52px;min-width:88px;background:none;color:var(--pale);border:3px solid var(--pale);font:800 18px Archivo,sans-serif;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--ink)}
+.thread{list-style:none;display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.thread li{border-top:6px dashed var(--g);padding:22px 8px 0 0;position:relative;font-weight:700}
+.thread li::before{content:"";position:absolute;top:-14px;left:0;width:22px;height:22px;border-radius:50%;background:var(--pale)}
+.thread li b{display:block;font:900 clamp(34px,5vw,72px)/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.thread li.shut{border-top-style:dotted;border-top-color:#8d7a6b;color:#c4b3a3}.thread li.shut::before{background:#8d7a6b}
+.thread li.done{color:var(--g)}.thread li.done::before{background:var(--g);width:34px;height:34px;top:-20px}
+.note{margin-top:28px;max-width:52ch}
+.door{padding:70px 4vw 40px}
+.door .num{font-size:clamp(96px,23vw,340px);border-bottom:14px solid var(--ink)}
+.door h2{margin-top:14px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:end;margin-top:30px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,620px);border:3px solid var(--ink)}
+.week div{text-align:center;padding:12px 0;font-weight:800;font-size:15px;background:var(--ink);color:var(--pale);border-left:1px solid var(--g)}
+.week div.x{background:none;color:var(--ink);text-decoration:line-through}
+.week div.now{outline:4px solid var(--pale);outline-offset:-7px}
+footer{padding:20px 4vw 30px;font-weight:700}
+@media(max-width:760px){
+ header b{font-size:16px;line-height:1.15}header .btn{padding:0 14px;white-space:nowrap}
+ .hero{position:static;padding:22px 16px 0}h1{font-size:25vw}
+ .hero p{margin:12px 0 0;text-align:left;font-size:18px;max-width:none}
+ .boot{width:100%;min-width:0;margin:14px 0 0}
+ .tag{padding:7px 9px 8px;font-size:14px;box-shadow:4px 4px 0 var(--ink)}.tag .big{font-size:34px}.tag::before{display:none}
+ .zip{left:49%;top:28%}.zip::after{width:30px}
+ .tip{left:3%;top:92%;width:45%}.sole{left:52%;top:92%;width:45%}
+ .bench{padding-bottom:84px}
+ .thread{display:block;border-left:6px dashed var(--g);margin-left:10px}
+ .thread li{border:0;padding:0 0 22px 26px}.thread li::before{left:-14px;top:4px}
+ .thread li.done::before{left:-20px;top:0}.thread li b{font-size:40px}
+}
+</style></head><body>
+<header><b>Okafor &amp; Daughter Cobblers</b><a class="btn" href="#door">58 Delancey Row</a></header>
+<main>
+<section class="bench" aria-label="What we repair and what it costs">
+ <div class="hero"><h1>We can save <span>those boots.</span></h1><p>Worn through, clicking on the pavement or stuck half zipped: bring them in. Family business since 1987.</p></div>
+ <div class="boot">
+  <svg viewBox="0 0 1000 745" role="img" aria-label="A tall leather boot on the bench with its zipper part open, its sole and heel tip taken off for repair">
+   <defs>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#a4402a"/><stop offset=".5" stop-color="#6d1f17"/><stop offset="1" stop-color="#35100c"/></linearGradient>
+    <filter id="gr" x="0" y="0"><feTurbulence baseFrequency=".55" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 -.32"/><feComposite in2="SourceGraphic" operator="in"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode/></feMerge></filter>
+    <clipPath id="c"><path id="up" d="M112 42C190 18 318 24 404 48C396 160 384 270 400 372C412 428 470 446 560 462C680 484 760 476 850 508C930 536 968 570 962 618C820 640 660 612 540 600C440 592 370 634 270 636L104 632C78 596 82 528 110 470C140 396 138 300 128 210C122 150 116 96 112 42Z"/></clipPath>
+   </defs>
+   <ellipse cx="520" cy="712" rx="450" ry="22" fill="#1c100a" opacity=".18"/>
+   <use href="#up" fill="url(#l)" filter="url(#gr)"/>
+   <g clip-path="url(#c)">
+    <path d="M100 20H420V78C320 56 200 52 100 76Z" fill="#2b0d09" opacity=".75"/>
+    <path d="M80 500C160 470 230 520 245 640L70 645Z" fill="#35100c" opacity=".8"/>
+    <path d="M760 480C740 530 745 590 772 640L990 640V500Z" fill="#35100c" opacity=".55"/>
+    <path d="M150 110C170 240 165 380 120 500" stroke="#d9785a" stroke-width="22" opacity=".25" fill="none" stroke-linecap="round"/>
+    <g id="wear" fill="none" stroke-linecap="round"></g>
+   </g>
+   <g fill="none" stroke="#f1c27a" stroke-width="3" stroke-dasharray="10 7">
+    <path d="M118 84C200 62 310 62 398 86"/><path d="M96 498C160 478 222 522 232 634"/><path d="M768 486C748 530 752 590 778 620"/><path d="M106 614C260 622 340 620 440 582S720 600 958 602"/>
+   </g>
+   <g id="zipper"></g>
+   <g filter="url(#gr)">
+    <path d="M100 654C260 662 360 660 450 626C580 606 780 660 964 640L958 672C800 694 620 640 480 650C390 668 300 694 100 688Z" fill="#d9b27a"/>
+    <path d="M322 696C390 682 420 662 500 664C620 662 780 708 954 684C950 708 920 720 880 722C720 732 610 692 500 694C430 698 400 712 326 718Z" fill="#1c100a"/>
+    <path d="M96 696H300L286 752H112Z" fill="#8a5a32" transform="translate(0 -8)"/>
+   </g>
+   <path d="M106 668C300 674 380 668 455 640C600 624 780 676 955 653M104 710H292M108 728H288" stroke="#1c100a" stroke-width="2.500" stroke-dasharray="7 6" fill="none"/>
+   <path d="M122 752h152l-4 16H128Z" fill="#1c100a" transform="translate(0 -4)"/>
+  </svg>
+  <div class="tag zip"><span class="big">$40</span>Zipper replacement</div>
+  <div class="tag tip"><span class="big">$18</span>Heel tips, while you wait</div>
+  <div class="tag sole"><span class="big">From $65</span>Resoling</div>
+ </div>
+</section>
+<section class="back" aria-labelledby="bh">
+ <h2 id="bh">Drop them <span id="dn">Tuesday</span>.<br><em>Back <span id="rn">next Tuesday</span>.</em></h2>
+ <div class="days" role="group" aria-label="Pick the day you will drop off"></div>
+ <ol class="thread" id="th" style="--n:8"><li><b>Tue</b>You drop off</li><li><b>Wed</b>Day 1</li><li><b>Thu</b>Day 2</li><li><b>Fri</b>Day 3</li><li><b>Sat</b>Day 4</li><li class="shut"><b>Sun</b>Closed</li><li class="shut"><b>Mon</b>Closed</li><li class="done"><b>Tue</b>Day 5, ready</li></ol>
+ <p class="note">Usual turnaround is 5 working days. We work Tuesday to Saturday. Heel tips don't wait that long: we do them while you do.</p>
+</section>
+<section class="door" id="door" aria-labelledby="dh">
+ <div class="big num" aria-hidden="true">58</div>
+ <h2 id="dh">Delancey Row</h2>
+ <div class="row">
+  <div><p style="font-size:22px;font-weight:800;margin-bottom:12px">Open Tuesday to Saturday, 8 to 6</p>
+   <div class="week" aria-label="Open Tuesday to Saturday, closed Sunday and Monday"><div class="x">Sun</div><div class="x">Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div></div>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=58+Delancey+Row">Get directions to the shop</a>
+ </div>
+</section>
+</main>
+<footer>Okafor &amp; Daughter Cobblers, 58 Delancey Row. Family business since 1987</footer>
+<script>
+let s=41;const r=()=>(s=s*16807%2147483647)/2147483647;
+const NS="http://www.w3.org/2000/svg",add=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e)};
+const w=document.getElementById("wear");
+for(let i=0;i<150;i++){const toe=i<90,x=toe?740+r()*220:110+r()*300,y=toe?500+r()*120:360+r()*90;
+ add(w,"path",{d:`M${x} ${y}q${8+r()*14} ${r()*10-7} ${14+r()*26} ${r()*10-3}`,stroke:r()>.35?"#e59a76":"#220906e","stroke-width":.6+r()*2,opacity:.15+r()*.4})}
+const z=document.getElementById("zipper"),px=t=>330-28*t+Math.sin(t*3)*8,py=t=>64+t*500;
+add(z,"path",{d:"M330 64C318 130 298 170 306 250C316 190 344 130 330 64Z",fill:"#1c0705"});
+for(let i=0;i<46;i++){const t=i/46,open=Math.max(0,Math.sin(Math.min(t/.38,1)*Math.PI/1.15))*(t<.38?17:0);
+ for(const d of[-1,1])add(z,"rect",{x:px(t)+d*(5+open)-6,y:py(t)+(d>0?5:0),width:11,height:6,rx:2,fill:"#f1c27a",transform:`rotate(${d*open} ${px(t)} ${py(t)})`})}
+add(z,"path",{d:`M${px(.38)-9} ${py(.38)-6}h20l-3 24h-14zM${px(.38)-5} ${py(.38)+16}l-6 46q8 10 18 0l-4-46z`,fill:"#f8dca6",stroke:"#1c100a","stroke-width":3});
+const N=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],open=d=>d>1;
+const box=document.querySelector(".days");
+function pick(d){const li=[["You drop off",d]];let c=d,k=0;while(k<5){c=(c+1)%7;if(open(c)){k++;li.push([k==5?"Day 5, ready":"Day "+k,c])}else li.push(["Closed",c])}
+ const th=document.getElementById("th");th.style.setProperty("--n",li.length);
+ th.innerHTML=li.map(([t,x],i)=>`<li class="${t=="Closed"?"shut":i==li.length-1?"done":""}"><b>${N[x].slice(0,3)}</b>${t}</li>`).join("");
+ document.getElementById("dn").textContent=N[d];document.getElementById("rn").textContent="next "+N[c];
+ [...box.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.d==d))}
+for(let d=2;d<7;d++){const b=document.createElement("button");b.type="button";b.dataset.d=d;b.textContent=N[d].slice(0,3);b.onclick=()=>pick(d);box.appendChild(b)}
+const today=new Date().getDay();pick(open(today)?today:2);
+document.querySelectorAll(".week div")[today].classList.add("now");
+</script></body></html>

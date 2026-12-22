@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lamplighters of Wrocław</title>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--dusk:#2b426b;--night:#101b36;--flame:#ffc965;--fog:#e6e4ee;--mist:#aab5d0;--iron:#080d1b;--brick:#8d4638}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--fog);font:400 1.25rem/1.68 "Brygada 1918",Georgia,serif;padding-bottom:64px}
+header{position:relative;height:calc(100vh - 64px);min-height:620px;max-height:1000px;overflow:hidden;background:linear-gradient(#1c2d55 0%,#465b8a 48%,#b98590 72%,#e8a878 82%)}
+header svg{position:absolute;left:0;bottom:0;width:100%;height:68%;display:block}
+.title{position:relative;z-index:2;padding:6vh 7vw 0}
+h1{font-weight:500;font-size:clamp(2.9rem,7.2vw,6.6rem);line-height:.98;letter-spacing:-.015em;max-width:13ch;text-wrap:balance}
+.title p{margin-top:1.1rem;max-width:34ch;font-size:clamp(1.1rem,1.6vw,1.45rem);line-height:1.45}
+main{background:linear-gradient(var(--iron),var(--night) 500px,#17264a 55%,var(--night))}
+.col{width:min(34rem,100% - 3rem);margin:0 auto}
+article{padding:6rem 0 2rem}
+article p+p{margin-top:1.25em}
+.lede{font-size:1.65rem;line-height:1.5}
+.lede::first-letter{float:left;font-size:4.6rem;line-height:.86;padding:.06em .1em 0 0;color:var(--flame)}
+h2{font-weight:500;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.12;margin:4rem 0 1.3rem;text-wrap:balance}
+/* the measures of a round */
+.facts{width:min(64rem,100% - 3rem);margin:5rem auto 1rem;display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center}
+.lantern{width:clamp(150px,18vw,230px);height:auto;filter:drop-shadow(0 0 34px #ffc96555)}
+.facts dl{display:grid;gap:1.4rem}
+.facts div{display:grid;grid-template-columns:12rem 1fr;gap:1.4rem;align-items:baseline}
+.facts dt{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;color:var(--flame);text-align:right;font-variant-numeric:lining-nums}
+.facts dd{max-width:24ch;line-height:1.4}
+blockquote{width:min(52rem,100% - 3rem);margin:5rem auto;text-align:center;font-style:italic;font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.25;color:var(--flame);text-wrap:balance}
+.sub{margin-top:6rem;background:var(--flame);color:var(--iron);padding:5rem 0 5.5rem}
+.sub h2{margin-top:0}
+form{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+label{width:100%;font-size:1.05rem}
+input,button{font:inherit;padding:.75rem 1rem;border-radius:3px;border:2px solid var(--iron)}
+input{flex:1 1 14rem;min-width:0;background:#fff6e2;color:var(--iron)}
+button{background:var(--iron);color:var(--fog);cursor:pointer;font-weight:700}
+button:hover{background:var(--dusk)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--iron)}
+#msg{margin-top:1rem;font-size:1.05rem}
+/* round meter */
+.round{position:fixed;z-index:9;left:0;right:0;bottom:0;height:64px;background:var(--iron);border-top:1px solid #2b426b;display:flex;align-items:center;gap:1.4rem;padding:0 max(1rem,3vw);font-size:1rem;line-height:1.25;font-variant-numeric:tabular-nums lining-nums}
+.round span{flex:none;width:10.5rem}
+canvas{flex:1;min-width:0;height:34px}
+.flame{transition:opacity .5s}
+@media(max-width:700px){
+ body{font-size:1.15rem}
+ .title{padding:2.2rem 1.5rem 0}
+ header{min-height:600px}header svg{height:58%}
+ .facts{grid-template-columns:1fr;justify-items:center;gap:2.5rem}
+ .facts div{grid-template-columns:6.6rem 1fr;gap:1rem}
+ .round{gap:.8rem}.round span{width:8.4rem;font-size:.85rem}
+ article{padding-top:4rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flame{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="title">
+  <h1>The Last Lamplighters of Wrocław</h1>
+  <p>Each dusk on Cathedral Island, someone in a cape and top hat walks out to light 103 gas lamps by hand.</p>
+ </div>
+ <svg id="scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cathedral towers at dusk above a street of gas lamps, with a caped lamplighter in a top hat raising a pole to one of them">
+  <!-- far roofs -->
+  <path fill="#384a75" d="M0 420V350l60-40 50 40h40v-60l35-30 35 30v55l90-10 45-45 60 50h70v-30l40-35 50 40v30h120l50-55 55 50h60v-35l45-30 40 35v40h110l45-60 60 50h70v-40l50-35 55 45v30h85V600H0Z"/>
+  <!-- cathedral -->
+  <g id="church"><g fill="#1d2a4c">
+   <path d="M850 480V190h8l37-150 4-28 4 28 37 150h8v290ZM1010 480V190h8l37-150 4-28 4 28 37 150h8v290Z"/>
+   <path d="M930 480V285l64-72 64 72v195ZM1096 480V330l40-45h150l50 55v140ZM780 480V360l70-45v165Z"/>
+  </g>
+  <g fill="#e8a878" opacity=".75">
+   <path d="M878 250q9-22 18 0v55h-18ZM908 250q9-22 18 0v55h-18ZM1038 250q9-22 18 0v55h-18ZM1068 250q9-22 18 0v55h-18Z"/>
+   <circle cx="994" cy="300" r="19"/>
+  </g></g>
+  <!-- street -->
+  <path fill="#101933" d="M0 455l160-20 140 25 200-15 190 20 180-12 200 18 180-22 190 14V600H0Z"/>
+  <path fill="#080d1b" d="M0 530q720-34 1440 0v70H0Z"/>
+  <g id="lamps"></g>
+  <!-- lamplighter -->
+  <g id="man" fill="#080d1b" stroke="#ffc965" stroke-width="1.5" stroke-opacity=".55">
+   <path d="M-22 -112h24v-34h-24ZM-28 -112h36v6h-36Z"/>
+   <circle cx="-10" cy="-94" r="12"/>
+   <path d="M-14 -83C-34 -70-48-30-58 8q28 12 70 2C8-35 4-70-4-83Z"/>
+   <path d="M-30 6l-8 44h12l14-42M-8 10l12 40h12L6 6"/>
+  </g>
+  <path id="pole" stroke="#080d1b" stroke-width="5" stroke-linecap="round" fill="none"/>
+ </svg>
+</header>
+
+<main>
+<article class="col">
+ <p class="lede">The light goes slowly over the Oder. The brick of the cathedral turns from red to brown, the two towers flatten against the sky, and the streets of Ostrów Tumski begin to lose their edges. This is when the lamplighter arrives.</p>
+ <p>The cape and the top hat are seen first. Then the long pole, raised to the glass at the top of an iron post. A moment’s reach, a small catch of flame, and a patch of pavement comes back. There are 103 of these lamps on Cathedral Island, and each one is lit by hand.</p>
+ <p>Most city lighting asks nothing of anyone. A sensor or a timer decides, and a whole district comes on at once, usually without a soul looking up. Here the evening arrives one lamp at a time, at walking pace.</p>
+
+ <h2>An island that stopped being one</h2>
+ <p>Ostrów Tumski means, roughly, Cathedral Island. It is the oldest part of Wrocław, the ground the city grew from. The name has outlasted the geography: an arm of the river that once cut it off was filled in during the nineteenth century, so today you can stroll onto the “island” from the east without crossing any water.</p>
+ <p>It still feels like a place apart. Cross the little Tumski Bridge from the west and the traffic falls behind you. There are church walls, cobbles, garden gates, and at night a warmer, softer light than the one you left.</p>
+</article>
+
+<section class="facts" aria-label="The round in numbers">
+ <svg class="lantern" viewBox="0 0 200 330" aria-hidden="true">
+  <g fill="none" stroke="#aab5d0" stroke-width="5" stroke-linejoin="round">
+   <path d="M100 8v22M58 62l42-32 42 32ZM48 70h104M58 70l16 130h52l16-130M100 70v55M74 200h52l-10 18H84ZM100 218v112M70 250h60"/>
+  </g>
+  <path fill="#ffc965" d="M100 118c22 28 22 56 0 66-22-10-22-38 0-66Z"/>
+  <path fill="#fff3d4" d="M100 146c10 14 10 28 0 33-10-5-10-19 0-33Z"/>
+ </svg>
+ <dl>
+  <div><dt>103</dt><dd>gas lamps on Cathedral Island, every one lit by hand</dd></div>
+  <div><dt>70</dt><dd>minutes, about, to complete a round</dd></div>
+  <div><dt>1840s</dt><dd>the decade gas lighting came to these streets</dd></div>
+ </dl>
+</section>
+
+<article class="col">
+ <h2>Seventy minutes on foot</h2>
+ <p>A round takes about 70 minutes. Share that among 103 lamps and you get roughly 40 seconds for each, walking included. It is not a job that leaves much room for standing about, yet from the pavement it never looks hurried.</p>
+ <p>The hour of setting out moves with the year, because dusk does. In December the sun is gone before four in the afternoon, and the lamps come on while offices are still busy. In late June it lingers past nine, and the round belongs to people finishing dinner.</p>
+ <p>People do stop. Children point at the hat. Visitors who came to photograph the cathedral turn their cameras the other way. The lamplighter carries on to the next post, because the next post is dark.</p>
+</article>
+
+<blockquote>The evening arrives one lamp at a time, at walking pace.</blockquote>
+
+<article class="col">
+ <h2>Older than the light bulb</h2>
+ <p>Gas lighting here dates to the 1840s, when the city was called Breslau and belonged to Prussia. A practical electric bulb was still more than thirty years away. Gas was the modern thing then: brighter than oil, and piped to the lamp so nobody had to carry fuel to it.</p>
+ <p>Since that decade the city has changed its name, its country and, after 1945, very nearly its whole population. Much of it was ruined in the war and built again. Against all that, a person lighting a street lamp by hand is a small thing to have held on to.</p>
+ <p>It is also an easy thing to see. No ticket, no booking. Come to Ostrów Tumski a little before sunset, find a lamp that is still dark, and wait.</p>
+</article>
+
+<section class="sub" id="subscribe">
+ <div class="col">
+  <h2>Read us by whatever light you like</h2>
+  <p>Our quarterly magazine brings you four issues a year of stories like this one. A subscription is €28 a year.</p>
+  <form onsubmit="event.preventDefault();document.getElementById('msg').textContent='This preview isn’t connected to sign-ups yet, so your address was not sent or saved.'">
+   <label for="email">Email address</label>
+   <input id="email" type="email" required autocomplete="email">
+   <button>Subscribe for €28 a year</button>
+  </form>
+  <p id="msg" role="status"></p>
+ </div>
+</section>
+</main>
+
+<div class="round" aria-hidden="true"><span id="count"></span><canvas id="meter"></canvas></div>
+
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scene=$('scene');
+// Lamps and lamplighter are placed within the part of the scene that is visible.
+function draw(intro){
+  const r=scene.getBoundingClientRect(), s=Math.max(r.width/1440,r.height/600), w=r.width/s, x0=720-w/2;
+  const n=w<700?3:7, g=$('lamps'); g.innerHTML='';
+  const xs=[...Array(n)].map((_,i)=>x0+w*(i+.5)/n), at=w<700?1:2;
+  xs.forEach((x,i)=>{
+    const l=document.createElementNS(NS,'g');
+    l.setAttribute('transform',`translate(${x} 545)`);
+    l.innerHTML=`<g class="flame" style="opacity:0"><circle cy="-188" r="70" fill="url(#glow)"/><ellipse cy="4" rx="70" ry="11" fill="#ffc965" opacity=".16"/></g>
+    <path d="M-3 0v-165h6V0ZM-9 0h18v-14H-9ZM-15 -207l15-13 15 13ZM-11 -168h22l4 4h-30Z" fill="#080d1b"/>
+    <path d="M-13-206h26l-5 38h-16Z" fill="#26345a" stroke="#080d1b" stroke-width="3"/>
+    <path class="flame" style="opacity:0" d="M-10-203h20l-4 32h-12Z" fill="#ffd98a"/>`;
+    g.appendChild(l);
+    const on=()=>l.querySelectorAll('.flame').forEach(f=>f.style.opacity=1);
+    if(i<=at){ if(intro&&!still) setTimeout(on,500+i*550); else on(); }
+  });
+  $('church').setAttribute('transform',w<700?'translate(-150 0)':'');
+  const mx=xs[at]+(w<700?62:85);
+  $('man').setAttribute('transform',`translate(${mx} 512)`);
+  $('pole').setAttribute('d',`M${mx-12} 450L${xs[at]+8} 362`);
+}
+scene.insertAdjacentHTML('afterbegin','<defs><radialGradient id="glow"><stop stop-color="#ffd27a" stop-opacity=".85"/><stop offset=".35" stop-color="#ffc965" stop-opacity=".3"/><stop offset="1" stop-color="#ffc965" stop-opacity="0"/></radialGradient></defs>');
+// The bar: 103 lamps, lit as you read, against the 70 minute round.
+const c=$('meter');
+function meter(){
+  const max=$('subscribe').offsetTop-innerHeight*.6;
+  const p=Math.min(1,Math.max(0,scrollY/max)), lit=Math.round(p*103);
+  $('count').innerHTML=`${lit} of 103 lamps lit<br>minute ${Math.round(p*70)} of 70`;
+  const d=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;
+  c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);
+  const rows=W<600?3:1, per=Math.ceil(103/rows);
+  for(let i=0;i<103;i++){
+    const cx=(i%per+.5)*W/per, cy=(Math.floor(i/per)+.5)*H/rows;
+    x.fillStyle=i<lit?'#ffc965':'#34446b';
+    x.beginPath();x.arc(cx,cy,Math.min(3.6,W/per*.36),0,7);x.fill();
+  }
+}
+draw(true);meter();
+addEventListener('scroll',meter,{passive:true});
+addEventListener('resize',()=>{draw(false);meter()});
+</script>
+</body>
+</html>

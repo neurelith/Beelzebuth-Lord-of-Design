@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel horse restoration and repainting, Lancaster PA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10261f;--bg2:#0b1c17;--ink:#f0e7d2;--mute:#b9bfaf;--gold:#d9ae52;--red:#a8321f;--jewel:#1f7a8c;--rule:#f0e7d233;
+--serif:"Bodoni Moda",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-variation-settings:"opsz" 28;font-family:var(--serif);font-weight:500;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,96px);letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.4vw,60px)}
+h3{font-size:26px}
+p{max-width:58ch}
+.mute{color:var(--mute)}
+header.w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:12px;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--gold);color:#1b1405;border:0;border-radius:2px;font:600 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s}
+.btn:hover{background:#ebc46c}.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--rule)}.btn.ghost:hover{border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;padding-top:24px;padding-bottom:64px}
+.hero p{margin-top:24px;font-size:20px}
+.arch{position:relative;border:1px solid var(--gold);border-radius:999px 999px 2px 2px;padding:48px 8px 16px;background:radial-gradient(circle at 50% 42%,#24493c,var(--bg2) 70%)}
+.arch svg{display:block;width:100%;height:auto}
+.bulbs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paint{--coat:#e6dfd0;--shade:#aaa393;--hair:#c08a32;--hoof:#2a211c;--line:#2b1d12;--dapple:.45;--grain:0;--trim:1}
+figcaption{font-size:14px;color:var(--mute);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule);list-style:none}
+.facts li{padding:24px 16px;font-size:16px;color:var(--mute)}
+.facts li+li{border-left:1px solid var(--rule)}
+.facts b{font-variation-settings:"opsz" 18;display:block;font:500 clamp(32px,4vw,52px)/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+section{padding-block:96px}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.layers{background:var(--ink);color:#1d2a22}
+.layers .mute{color:#4d5a50}
+.stage{background:#ded2b8;border-radius:2px;padding:16px}
+.stage svg{display:block;width:100%;height:auto}
+.stage use{transition:opacity .2s}
+.stage[data-s="0"]{--coat:#c48d52;--shade:#9c6a37;--hair:#b07a41;--hoof:#8a5a2e;--line:#4a2c12;--dapple:0;--grain:.55;--trim:0}
+.stage[data-s="1"]{--coat:#f7f4ec;--shade:#d8d3c6;--hair:#eeeadf;--hoof:#dcd7ca;--line:#8d877a;--dapple:0;--grain:0;--trim:0}
+.stage[data-s="2"]{--coat:#e6dfd0;--shade:#aaa393;--hair:#c08a32;--hoof:#2a211c;--line:#2b1d12;--dapple:.45;--grain:0;--trim:0}
+.steps{margin-top:32px;display:grid;border-top:1px solid #1d2a2233}
+.steps button{all:unset;box-sizing:border-box;display:block;padding:16px;border-bottom:1px solid #1d2a2233;cursor:pointer;min-height:56px}
+.steps button b{font:500 22px var(--serif);display:block}
+.steps button span{display:none;font-size:16px}
+.steps button[aria-pressed=true]{background:#10261f;color:var(--ink)}
+.steps button[aria-pressed=true] span{display:block}
+.steps button:focus-visible{outline:3px solid var(--red)}
+.hours{display:grid;grid-template-columns:repeat(42,1fr);gap:4px 4px;margin:48px 0 16px}
+.hours i{height:28px;background:var(--gold);border-radius:1px}
+.hours i:nth-child(40n+1){background:var(--ink)}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.plate .crop{border:1px solid var(--rule);background:var(--bg2);aspect-ratio:1;overflow:hidden}
+.plate svg{width:100%;height:100%;display:block}
+.plate h3{margin:20px 0 8px}
+.plate p{font-size:16px;color:var(--mute)}
+.terms{background:var(--red);color:#fff6e6}
+.terms dl{display:grid;gap:0}
+.terms dl div{padding:20px 0;border-top:1px solid #fff6e655}
+.terms dt{font:500 32px/1.2 var(--serif)}
+.enq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:grid;gap:8px;font-weight:600;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:48px;padding:12px;background:var(--bg2);border:1px solid #f0e7d266;border-radius:2px;color:var(--ink);font:400 16px var(--sans)}
+textarea{min-height:128px;resize:vertical}
+input:user-invalid,textarea:user-invalid{border-color:#ff9a85}
+#out{margin-top:24px}
+#out[hidden]{display:none}
+.todo{border:1px dashed var(--gold);padding:2px 8px}
+footer{border-top:1px solid var(--rule);padding:32px 0;font-size:15px;color:var(--mute)}
+@media(max-width:860px){
+.hero,.split,.enq{grid-template-columns:1fr;gap:40px}
+.facts{grid-template-columns:1fr 1fr}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--rule)}
+.plates{grid-template-columns:1fr}
+section{padding-block:64px}
+.layers .split{gap:0}.layers .split>div{display:contents}.layers figure{order:1;margin-top:24px}.layers .steps{order:2;margin-top:16px}
+.hours{grid-template-columns:repeat(21,1fr)}.hours i{height:16px}
+form{grid-template-columns:1fr}
+header span{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="clip"><path d="M330 222C355 150 398 98 452 88L458 58L476 90C500 104 516 140 540 176C552 196 540 212 522 210C502 208 492 192 476 183C460 178 448 168 446 150C440 192 444 224 434 256C428 292 410 312 385 322C340 346 262 346 215 326C192 342 160 336 145 310C124 270 134 228 176 214C222 198 262 236 330 222Z"/><path d="M205 310C214 352 250 378 246 416L252 480H276L271 412C272 374 252 345 258 318ZM372 312C366 354 352 384 356 420L350 480H372L380 422C382 390 398 356 404 312Z"/><path d="M148 282C146 338 176 368 150 414L138 480H166L178 420C204 388 224 352 224 310ZM396 292C428 326 462 334 488 352L466 405L490 413L516 354C520 322 476 304 442 258Z"/><path d="M152 230C96 222 68 288 86 356C96 398 80 420 52 430C108 452 142 404 132 350C124 304 132 268 164 250Z"/><path d="M458 90C420 72 372 100 356 146C346 176 322 188 292 184C312 202 330 206 346 200C336 224 318 238 296 240C340 258 384 232 392 190C404 146 428 112 466 100ZM462 88C478 92 490 104 494 122C478 114 466 112 452 114Z"/></clipPath>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#6d521c"/><stop offset=".4" stop-color="#f4dc96"/><stop offset="1" stop-color="#7d5f22"/></linearGradient>
+<g id="horse">
+<rect x="306" y="6" width="14" height="520" fill="url(#brass)"/>
+<g stroke="#5a4316" stroke-width="2" opacity=".55"><path d="M306 24L320 14"/><path d="M306 42L320 32"/><path d="M306 60L320 50"/><path d="M306 78L320 68"/><path d="M306 96L320 86"/><path d="M306 114L320 104"/><path d="M306 132L320 122"/><path d="M306 150L320 140"/><path d="M306 168L320 158"/><path d="M306 186L320 176"/><path d="M306 204L320 194"/><path d="M306 222L320 212"/><path d="M306 240L320 230"/><path d="M306 258L320 248"/><path d="M306 276L320 266"/><path d="M306 294L320 284"/><path d="M306 312L320 302"/><path d="M306 330L320 320"/><path d="M306 348L320 338"/><path d="M306 366L320 356"/><path d="M306 384L320 374"/><path d="M306 402L320 392"/><path d="M306 420L320 410"/><path d="M306 438L320 428"/><path d="M306 456L320 446"/><path d="M306 474L320 464"/><path d="M306 492L320 482"/><path d="M306 510L320 500"/></g>
+<path d="M205 310C214 352 250 378 246 416L252 480H276L271 412C272 374 252 345 258 318ZM372 312C366 354 352 384 356 420L350 480H372L380 422C382 390 398 356 404 312Z" fill="var(--shade)" stroke="var(--line)" stroke-width="2"/>
+<path d="M152 230C96 222 68 288 86 356C96 398 80 420 52 430C108 452 142 404 132 350C124 304 132 268 164 250Z" fill="var(--hair)" stroke="var(--line)" stroke-width="2"/>
+<path d="M330 222C355 150 398 98 452 88L458 58L476 90C500 104 516 140 540 176C552 196 540 212 522 210C502 208 492 192 476 183C460 178 448 168 446 150C440 192 444 224 434 256C428 292 410 312 385 322C340 346 262 346 215 326C192 342 160 336 145 310C124 270 134 228 176 214C222 198 262 236 330 222Z" fill="var(--coat)" stroke="var(--line)" stroke-width="2"/>
+<path d="M148 282C146 338 176 368 150 414L138 480H166L178 420C204 388 224 352 224 310ZM396 292C428 326 462 334 488 352L466 405L490 413L516 354C520 322 476 304 442 258Z" fill="var(--coat)" stroke="var(--line)" stroke-width="2"/>
+<g clip-path="url(#clip)"><g fill="#6f6a62" style="opacity:var(--dapple)"><circle cx="390" cy="251" r="7"/><circle cx="156" cy="241" r="3"/><circle cx="393" cy="306" r="3"/><circle cx="214" cy="259" r="3"/><circle cx="375" cy="287" r="7"/><circle cx="158" cy="262" r="3"/><circle cx="405" cy="286" r="3"/><circle cx="222" cy="247" r="4"/><circle cx="410" cy="312" r="3"/><circle cx="223" cy="306" r="7"/><circle cx="373" cy="260" r="3"/><circle cx="221" cy="249" r="5"/><circle cx="396" cy="250" r="3"/><circle cx="223" cy="271" r="4"/><circle cx="376" cy="306" r="4"/><circle cx="197" cy="244" r="3"/><circle cx="406" cy="239" r="4"/><circle cx="213" cy="300" r="7"/><circle cx="419" cy="272" r="7"/><circle cx="224" cy="290" r="5"/><circle cx="389" cy="263" r="4"/><circle cx="181" cy="242" r="5"/><circle cx="403" cy="295" r="5"/><circle cx="207" cy="268" r="3"/><circle cx="377" cy="297" r="7"/><circle cx="171" cy="275" r="4"/><circle cx="429" cy="294" r="7"/><circle cx="155" cy="241" r="5"/><circle cx="391" cy="276" r="7"/><circle cx="224" cy="290" r="3"/><circle cx="423" cy="243" r="5"/><circle cx="210" cy="240" r="3"/><circle cx="416" cy="271" r="7"/><circle cx="186" cy="281" r="5"/><circle cx="371" cy="291" r="5"/><circle cx="171" cy="310" r="3"/><circle cx="401" cy="239" r="4"/><circle cx="186" cy="248" r="4"/><circle cx="395" cy="282" r="7"/><circle cx="160" cy="253" r="7"/><circle cx="395" cy="302" r="5"/><circle cx="167" cy="287" r="5"/><circle cx="415" cy="285" r="5"/><circle cx="198" cy="261" r="4"/><circle cx="375" cy="254" r="4"/><circle cx="179" cy="261" r="3"/></g><g fill="none" stroke="#5b3413" stroke-width="1.6" style="opacity:var(--grain)"><path d="M40 60C180 61 360 72 570 57"/><path d="M40 73C180 67 360 68 570 65"/><path d="M40 86C180 76 360 85 570 89"/><path d="M40 99C180 104 360 103 570 101"/><path d="M40 112C180 102 360 120 570 120"/><path d="M40 125C180 130 360 131 570 118"/><path d="M40 138C180 138 360 152 570 142"/><path d="M40 151C180 149 360 149 570 155"/><path d="M40 164C180 153 360 165 570 168"/><path d="M40 177C180 164 360 169 570 171"/><path d="M40 190C180 182 360 190 570 187"/><path d="M40 203C180 192 360 199 570 196"/><path d="M40 216C180 205 360 202 570 212"/><path d="M40 229C180 232 360 218 570 232"/><path d="M40 242C180 247 360 228 570 236"/><path d="M40 255C180 268 360 247 570 259"/><path d="M40 268C180 258 360 274 570 268"/><path d="M40 281C180 278 360 286 570 284"/><path d="M40 294C180 295 360 283 570 289"/><path d="M40 307C180 320 360 308 570 313"/><path d="M40 320C180 321 360 321 570 321"/><path d="M40 333C180 321 360 323 570 328"/><path d="M40 346C180 355 360 342 570 346"/><path d="M40 359C180 360 360 371 570 356"/><path d="M40 372C180 374 360 358 570 370"/><path d="M40 385C180 387 360 382 570 381"/><path d="M40 398C180 406 360 401 570 390"/><path d="M40 411C180 421 360 413 570 412"/><path d="M40 424C180 430 360 437 570 418"/><path d="M40 437C180 445 360 450 570 437"/><path d="M40 450C180 452 360 447 570 447"/><path d="M40 463C180 460 360 473 570 462"/><path d="M40 476C180 479 360 479 570 484"/><path d="M40 489C180 485 360 495 570 488"/><path d="M145 268H440M200 300H400" stroke-width="3" stroke-dasharray="10 5"/></g></g>
+<path d="M136 480H168L176 504H130ZM250 480H277L285 504H244ZM348 480H374L378 504H338ZM465 402L493 411L482 436L450 424Z" fill="var(--hoof)" stroke="var(--line)" stroke-width="2"/>
+<path d="M458 90C420 72 372 100 356 146C346 176 322 188 292 184C312 202 330 206 346 200C336 224 318 238 296 240C340 258 384 232 392 190C404 146 428 112 466 100ZM462 88C478 92 490 104 494 122C478 114 466 112 452 114Z" fill="var(--hair)" stroke="var(--line)" stroke-width="2"/>
+<g fill="none" stroke="var(--line)" stroke-width="1.8" stroke-linecap="round"><path d="M448 92C408 96 378 124 368 162C356 188 336 196 318 194M440 106C408 130 398 160 388 192C374 222 350 236 324 240M150 240C112 258 100 300 110 352C114 396 98 418 74 430M146 262C128 290 118 320 122 360C126 396 110 424 90 436M462 152C468 164 480 170 492 168"/><path d="M470 122q9-8 18-1q-8 8-18 1zM522 184q7-3 8 6M510 200q10 2 20-4"/></g>
+<circle cx="480" cy="122" r="3.5" fill="var(--line)"/>
+<g style="opacity:var(--trim)" stroke="#3b1a10" stroke-width="1.5">
+<path d="M214 224C250 232 300 232 340 220C346 252 344 286 332 308C296 324 250 322 222 304C212 280 208 250 214 224Z" fill="var(--red)"/>
+<path d="M222 236C256 244 298 243 332 233C336 256 334 280 325 298C294 310 256 309 231 296C223 278 220 258 222 236Z" fill="none" stroke="var(--gold)" stroke-width="4"/>
+<path d="M234 226C232 196 248 190 256 208C276 218 300 216 312 200C326 184 338 198 334 220C330 252 310 262 284 260C254 260 236 250 234 226Z" fill="#5b2c18"/>
+<path d="M262 258L268 334" stroke="var(--gold)" stroke-width="10" fill="none"/>
+<path d="M336 236C372 270 412 268 444 222L446 242C416 290 368 296 334 258Z" fill="var(--red)"/>
+<path d="M216 232C190 224 164 232 140 262L146 276C170 250 192 244 216 250Z" fill="var(--red)"/>
+<path d="M456 96C456 130 462 164 480 186M460 146C484 168 508 176 538 172" fill="none" stroke="var(--red)" stroke-width="8"/>
+<path d="M520 196C470 220 400 214 334 216" fill="none" stroke="var(--gold)" stroke-width="4"/>
+<g fill="var(--gold)"><path d="M226 306l-6 22h12z"/><path d="M250 314l-6 22h12z"/><path d="M274 318l-6 22h12z"/><path d="M298 316l-6 22h12z"/><path d="M322 308l-6 22h12z"/><path d="M268 328a14 14 0 1 0 .1 0"/></g>
+<circle cx="354" cy="258" r="9" fill="var(--gold)"/><circle cx="354" cy="258" r="6" fill="var(--jewel)"/><circle cx="352.0" cy="256.0" r="1.5" fill="#fff"/><circle cx="386" cy="272" r="12" fill="var(--gold)"/><circle cx="386" cy="272" r="9" fill="var(--jewel)"/><circle cx="383.0" cy="269.0" r="2.25" fill="#fff"/><circle cx="420" cy="258" r="9" fill="var(--gold)"/><circle cx="420" cy="258" r="6" fill="var(--jewel)"/><circle cx="418.0" cy="256.0" r="1.5" fill="#fff"/><circle cx="278" cy="286" r="14" fill="var(--gold)"/><circle cx="278" cy="286" r="11" fill="var(--jewel)"/><circle cx="274.3333333333333" cy="282.3333333333333" r="2.75" fill="#fff"/><circle cx="160" cy="254" r="9" fill="var(--gold)"/><circle cx="160" cy="254" r="6" fill="var(--jewel)"/><circle cx="158.0" cy="252.0" r="1.5" fill="#fff"/><circle cx="462" cy="152" r="7" fill="var(--gold)"/><circle cx="462" cy="152" r="4" fill="var(--jewel)"/><circle cx="460.6666666666667" cy="150.66666666666666" r="1.0" fill="#fff"/><circle cx="520" cy="174" r="6" fill="var(--gold)"/><circle cx="520" cy="174" r="3" fill="var(--jewel)"/><circle cx="519.0" cy="173.0" r="0.75" fill="#fff"/>
+</g>
+<path d="M70 504H530L516 524H84Z" fill="#7a2418"/><path d="M70 504H530" stroke="#d9ae52" stroke-width="4"/>
+</g></defs></svg>
+<header class="w"><strong>Carousel figure restoration<span> · Lancaster, Pennsylvania</span></strong><a class="btn ghost" href="#enquire">Enquire</a></header>
+<main>
+<div class="w hero">
+<div>
+<h1>Fairground horses, returned to colour.</h1>
+<p>Restoration and repainting of vintage carousel figures for museum collections and private collectors, from a studio in Lancaster, PA.</p>
+<div class="row"><a class="btn" href="#enquire">Enquire about a commission</a><a class="btn ghost" href="#layers">See the paint layers</a></div>
+<p class="mute" style="font-size:16px">Commissions start at $6,800. Waitlist opens March 2027.</p>
+</div>
+<figure>
+<div class="arch paint"><svg viewBox="40 0 520 530" role="img" aria-label="Illustration of a painted carousel stander on a brass pole, with red trappings and jewels"><use href="#horse"/></svg></div>
+<figcaption>Studio illustration of a stander, showing the romance side. Not a photograph of a restored figure.</figcaption>
+</figure>
+</div>
+<div class="w"><ul class="facts">
+<li><b>31</b>years restoring figures</li><li><b>140+</b>figures restored</li><li><b>420</b>hours on one 1912 Dentzel stander</li><li><b>$6,800</b>starting commission</li>
+</ul></div>
+
+<section class="layers" id="layers"><div class="w split">
+<div>
+<h2>What sits under the paint</h2>
+<p class="mute" style="margin-top:16px">Choose a stage to see the same horse at four points between bare wood and finished figure.</p>
+<div class="steps">
+<button aria-pressed="true" data-s="0"><b>Bare wood</b><span>Joints, grain and old repairs are visible. This is the time to judge what is original and what needs work.</span></button>
+<button aria-pressed="false" data-s="1"><b>Primed</b><span>An even ground over the carving. Surface faults show clearly before any colour goes on.</span></button>
+<button aria-pressed="false" data-s="2"><b>Body colour</b><span>Coat, dapples, mane and hooves give the animal its form.</span></button>
+<button aria-pressed="false" data-s="3"><b>Trappings</b><span>Saddle, straps, gilt and jewels complete the romance side, the side that faces the crowd.</span></button>
+</div>
+</div>
+<figure>
+<div class="stage" id="stage" data-s="0"><svg viewBox="40 0 520 530" role="img" aria-label="Carousel horse illustration at the selected paint stage"><use href="#horse"/></svg></div>
+<figcaption style="color:#4d5a50">Illustrative sequence. The treatment for your figure depends on its condition and on how much original paint you want kept.</figcaption>
+</figure>
+</div></section>
+
+<section><div class="w">
+<h2>420 hours on a single horse</h2>
+<p class="mute" style="margin-top:16px">That was a 1912 Dentzel stander. Each mark below is one hour; a pale mark starts each 40-hour week. It comes to ten and a half working weeks.</p>
+<div class="hours" role="img" aria-label="420 marks, one for each hour of work"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="mute" style="font-size:15px">Hours vary from figure to figure. This is one project, not a quote.</p>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="w">
+<h2>Where the hours go</h2>
+<div class="plates paint">
+<article class="plate"><div class="crop"><svg viewBox="370 45 200 200" aria-hidden="true"><use href="#horse"/></svg></div><h3>Head and mane</h3><p>Expression lives in the eye, nostril and the carved locks. Repainting has to follow the carver's lines.</p></article>
+<article class="plate"><div class="crop"><svg viewBox="200 185 170 170" aria-hidden="true"><use href="#horse"/></svg></div><h3>Saddle and blanket</h3><p>Borders, tassels and jewels carry most of the fine brushwork.</p></article>
+<article class="plate"><div class="crop"><svg viewBox="320 290 220 220" aria-hidden="true"><use href="#horse"/></svg></div><h3>Legs and hooves</h3><p>Slender, jointed and exposed, so they are worth checking closely for breaks and past repairs.</p></article>
+</div>
+<p class="mute" style="font-size:15px;margin-top:24px">Details from the studio illustration. Ask for photographs of completed work when you enquire.</p>
+</div></section>
+
+<section class="terms"><div class="w split" style="align-items:start">
+<div><h2>Before you commission</h2><p style="margin-top:16px">For an accession file or a private collection, start with photographs and what you know of the figure's history.</p></div>
+<dl>
+<div><dt>From $6,800</dt><dd>The starting price for a commission. Size, condition and the level of conservation set the final figure.</dd></div>
+<div><dt>March 2027</dt><dd>The waitlist opens. You can send an enquiry about your figure now.</dd></div>
+<div><dt>Lancaster, PA</dt><dd>Work is done in the studio. Ask about transport when you write.</dd></div>
+</dl>
+</div></section>
+
+<section id="enquire"><div class="w enq">
+<div><h2>Tell me about your horse</h2><p class="mute" style="margin-top:16px">A few details are enough to start. If you don't know the maker or date, say so.</p></div>
+<div>
+<form id="f">
+<label>Your name<input name="Name" autocomplete="name" required></label>
+<label>Your email<input name="Email" type="email" autocomplete="email" required></label>
+<label>You are<select name="Enquirer"><option>A museum curator</option><option>A private collector</option><option>Something else</option></select></label>
+<label>Maker and date, if known<input name="Figure" placeholder="e.g. Dentzel, c. 1912"></label>
+<label class="full">Condition and what you have in mind<textarea name="Details" required></textarea></label>
+<div class="full"><button class="btn">Prepare my enquiry</button></div>
+</form>
+<div id="out" hidden aria-live="polite">
+<label>Your enquiry, ready to send<textarea id="msg" rows="9" readonly></textarea></label>
+<div class="row" style="margin-top:12px"><button class="btn" id="copy" type="button">Copy enquiry</button><a class="btn ghost" id="mail">Open in email</a></div>
+<p class="mute" id="note" role="status" style="font-size:15px;margin-top:12px"></p>
+</div>
+</div>
+</div></section>
+</main>
+<footer><div class="w">Carousel figure restoration and repainting · Lancaster, Pennsylvania · <span class="todo" id="addr">Studio email to be added</span></div></footer>
+<script>
+// Put the studio's email address here before this page goes live.
+const STUDIO_EMAIL="";
+const $=id=>document.getElementById(id);
+if(STUDIO_EMAIL){$('addr').textContent=STUDIO_EMAIL;$('addr').className=''}
+document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.steps button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('stage').dataset.s=b.dataset.s});
+$('f').onsubmit=e=>{e.preventDefault();
+const t=[...new FormData(e.target)].map(([k,v])=>k+": "+(v||"not known")).join("\n");
+$('msg').value=t;$('out').hidden=false;
+$('mail').href="mailto:"+STUDIO_EMAIL+"?subject="+encodeURIComponent("Carousel commission enquiry")+"&body="+encodeURIComponent(t);
+$('note').textContent=STUDIO_EMAIL?"Nothing has been sent yet. Send it from your email.":"Nothing has been sent. The studio email has not been added to this page, so copy the text and keep it until you have the address.";
+$('msg').focus()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('note').textContent="Copied. Nothing has been sent yet."}catch{$('msg').select();$('note').textContent="Press Ctrl+C or Cmd+C to copy the selected text."}};
+</script>
+</body></html>

@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Lamplighters of Wrocław</title>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:ital,wght@0,400;0,600;1,400&family=Grenze+Gotisch:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 21px/1.55 Grenze,Georgia,serif;color:#f6efdc;background:#141740;overflow-x:clip}
+main{background:linear-gradient(#efb29a 0,#d99aa6 420px,#a983ab 800px,#55498a 1050px,#3b3a78 22%,#2c3069 45%,#202656 68%,#141740 90%)}
+h1,h2,.big{font-family:'Grenze Gotisch',Grenze,serif;font-weight:800;line-height:.92}
+.iron{fill:#171532}
+header{position:relative;min-height:max(100vh,820px);color:#1b1438}
+.lantern{position:absolute;right:2vw;top:0;height:100%;width:50%;overflow:visible}
+h1{position:absolute;left:4vw;top:6vh;font-size:clamp(76px,10.8vw,176px);max-width:7.4em;z-index:1}
+h1 span{display:block;white-space:nowrap}
+.stand{position:absolute;left:4vw;top:calc(6vh + clamp(76px,10.8vw,176px)*3.8 + 14px);max-width:19em;font-size:24px;font-weight:600;line-height:1.35;z-index:1}
+article{position:relative;padding:40px 4vw 0}
+@media(max-width:800px){.end{background:linear-gradient(transparent,#f3cf7c 60px,#f3cf7c calc(100% - 80px),transparent)!important}}
+.street{margin:30px 0 90px}
+.lamps{list-style:none;display:grid;grid-template-columns:repeat(13,1fr);row-gap:14px}
+.l{text-align:center}.l:nth-child(even){translate:0 9px}
+.l svg{display:block;width:100%;max-width:74px;height:auto;margin:auto;overflow:visible}
+.l span{font-size:15px;color:#e9e2f5;display:block}
+.glass{fill:#ffe9a0}.bar{stroke:#171532;stroke-width:1.6}
+.halo,.glass{transition:opacity .7s,fill .7s}
+.l.off .halo{opacity:0}.l.off .glass{fill:#8a85bd}
+.cap{font-style:italic;text-align:right;margin-top:22px;border-top:2px solid #171532;padding-top:8px}
+.go{display:table;margin-top:18px;min-height:48px;line-height:48px;padding:0 22px;background:#171532;color:#ffedb0;text-decoration:none}
+.text{max-width:33em;margin:0 0 70px 8vw}
+.text.r{margin-left:auto;margin-right:8vw}
+h2{font-size:clamp(52px,6.4vw,104px);margin-bottom:26px}
+p+p{margin-top:.9em}
+.first::first-letter{font:800 4.1em/.8 'Grenze Gotisch',serif;float:left;padding:6px 10px 0 0;color:#ffe9a0}
+.big{font-size:clamp(70px,13vw,210px);color:#ffe9a0;margin:0 0 70px;text-align:center}
+.big small{display:block;font:400 italic 24px/1.4 Grenze,serif;color:#f6efdc;margin-top:12px}
+.end{position:relative;text-align:center;padding:80px 5vw 130px;background:radial-gradient(ellipse 80% 90% at 50% 36%,#fff0b4 0,#f3cf7c 60%,rgba(150,105,110,.55) 82%,transparent 100%);color:#1b1438}
+.end h2{max-width:9em;margin:0 auto 20px}
+.end>p{max-width:28em;margin:0 auto}
+form{max-width:560px;margin:30px auto 0;text-align:left}
+label{font-weight:600;display:block;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 240px;min-height:56px;font:400 20px Grenze,serif;padding:0 16px;border:3px solid #171532;background:#fffaea;color:#171532}
+button{min-height:56px;font:600 21px Grenze,serif;padding:0 24px;border:0;background:#171532;color:#ffedb0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #171532}
+#msg{margin-top:12px;font-weight:600;min-height:1.6em}
+footer{text-align:center;padding:30px 5vw 90px;font-size:17px;color:#d8d3ee}
+.tally{position:fixed;left:14px;bottom:14px;z-index:5;background:#171532;color:#ffedb0;border:1px solid #ffe9a0;padding:8px 14px;font-size:17px;line-height:1.3;pointer-events:none;opacity:0;transition:opacity .3s}
+.tally.on{opacity:1}
+@media(max-width:800px){
+body{font-size:19px}
+header{min-height:0;padding:0 5vw 40px}
+.lantern{position:relative;right:auto;display:block;width:100%;height:auto;margin:0 auto;padding-top:16px;height:330px;max-height:none}
+h1{position:relative;left:0;top:0;font-size:17.5vw;margin-top:18px}
+h1 span{white-space:normal}
+.stand{position:relative;left:0;top:0;margin-top:18px;font-size:21px}
+main{background:linear-gradient(#efb29a 0,#d99aa6 380px,#c293ab 620px,#b78cac 735px,#5a4c8c 800px,#4a4082 900px,#2c3069 45%,#202656 68%,#141740 90%)}
+.lamps{grid-template-columns:repeat(7,1fr)}
+.text,.text.r{margin:0 0 60px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd978" stop-opacity=".55"/><stop offset="1" stop-color="#ffc45c" stop-opacity="0"/></radialGradient>
+<linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".55" stop-color="#ffe38d"/><stop offset="1" stop-color="#e9a94f"/></linearGradient></defs></svg>
+<main>
+<header>
+<svg class="lantern" viewBox="0 0 600 900" preserveAspectRatio="xMidYMin meet" role="img" aria-label="A lit iron gas lantern, and a lamplighter in cape and top hat reaching up to it with a long pole"><circle cx="300" cy="270" r="330" fill="url(#glow)"/><path class="iron" d="M286 448L272 900H328L314 448Z"/><path class="iron" d="M205 505q95 -16 190 0v11q-95 -14 -190 0zM262 448h76l-14 30h-48zM258 640h84v16h-84z"/><path fill="url(#pane)" d="M150 170H450L392 420H208Z"/><path fill="#fffdf0" d="M268 254C290 292 285 345 268 352C251 345 246 292 268 250Z"/><path class="iron" d="M264 352h8v62h-8z"/><path fill="#fffdf0" d="M300 241C322 292 317 345 300 352C283 345 278 292 300 250Z"/><path class="iron" d="M296 352h8v62h-8z"/><path fill="#fffdf0" d="M332 253C354 292 349 345 332 352C315 345 310 292 332 250Z"/><path class="iron" d="M328 352h8v62h-8z"/><path fill="none" stroke="#171532" stroke-width="13" stroke-linejoin="round" d="M150 170H450L392 420H208ZM245 170L268 420M355 170L332 420"/><path class="iron" d="M112 172Q215 146 252 84H348Q385 146 488 172L474 186H126ZM262 84q0 -34 38 -44q38 10 38 44zM292 6h16v38h-16zM195 420h210l-16 30H211Z"/><circle class="iron" cx="300" cy="10" r="12"/><circle cx="306" cy="597" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="301" cy="881" r="0.9" fill="#8b84b8" opacity=".35"/><circle cx="296" cy="640" r="0.6" fill="#8b84b8" opacity=".35"/><circle cx="304" cy="724" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="283" cy="543" r="0.6" fill="#8b84b8" opacity=".35"/><circle cx="286" cy="637" r="0.8" fill="#8b84b8" opacity=".35"/><circle cx="296" cy="543" r="0.8" fill="#8b84b8" opacity=".35"/><circle cx="282" cy="763" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="310" cy="678" r="1.8" fill="#8b84b8" opacity=".35"/><circle cx="291" cy="575" r="2.0" fill="#8b84b8" opacity=".35"/><circle cx="295" cy="538" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="316" cy="551" r="1.8" fill="#8b84b8" opacity=".35"/><circle cx="278" cy="651" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="318" cy="804" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="316" cy="635" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="305" cy="586" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="312" cy="640" r="1.7" fill="#8b84b8" opacity=".35"/><circle cx="301" cy="874" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="292" cy="692" r="1.2" fill="#8b84b8" opacity=".35"/><circle cx="306" cy="715" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="290" cy="774" r="1.6" fill="#8b84b8" opacity=".35"/><circle cx="295" cy="769" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="291" cy="723" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="314" cy="619" r="1.6" fill="#8b84b8" opacity=".35"/><circle cx="285" cy="884" r="1.8" fill="#8b84b8" opacity=".35"/><circle cx="308" cy="879" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="315" cy="807" r="1.5" fill="#8b84b8" opacity=".35"/><circle cx="311" cy="562" r="1.3" fill="#8b84b8" opacity=".35"/><circle cx="308" cy="698" r="1.0" fill="#8b84b8" opacity=".35"/><circle cx="280" cy="708" r="1.2" fill="#8b84b8" opacity=".35"/><circle cx="321" cy="632" r="1.1" fill="#8b84b8" opacity=".35"/><circle cx="289" cy="894" r="1.1" fill="#8b84b8" opacity=".35"/><circle cx="305" cy="800" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="288" cy="842" r="0.8" fill="#8b84b8" opacity=".35"/><circle cx="300" cy="643" r="1.1" fill="#8b84b8" opacity=".35"/><circle cx="302" cy="630" r="1.3" fill="#8b84b8" opacity=".35"/><circle cx="286" cy="627" r="1.8" fill="#8b84b8" opacity=".35"/><circle cx="303" cy="890" r="1.2" fill="#8b84b8" opacity=".35"/><circle cx="313" cy="864" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="293" cy="879" r="0.9" fill="#8b84b8" opacity=".35"/><circle cx="285" cy="747" r="1.7" fill="#8b84b8" opacity=".35"/><circle cx="290" cy="632" r="1.0" fill="#8b84b8" opacity=".35"/><circle cx="287" cy="773" r="0.9" fill="#8b84b8" opacity=".35"/><circle cx="304" cy="722" r="1.6" fill="#8b84b8" opacity=".35"/><circle cx="295" cy="548" r="0.8" fill="#8b84b8" opacity=".35"/><circle cx="314" cy="685" r="0.8" fill="#8b84b8" opacity=".35"/><circle cx="283" cy="611" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="300" cy="725" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="287" cy="534" r="1.7" fill="#8b84b8" opacity=".35"/><circle cx="309" cy="526" r="1.8" fill="#8b84b8" opacity=".35"/><circle cx="292" cy="598" r="1.5" fill="#8b84b8" opacity=".35"/><circle cx="292" cy="523" r="0.8" fill="#8b84b8" opacity=".35"/><circle cx="313" cy="721" r="0.8" fill="#8b84b8" opacity=".35"/><circle cx="303" cy="648" r="1.3" fill="#8b84b8" opacity=".35"/><circle cx="285" cy="672" r="1.6" fill="#8b84b8" opacity=".35"/><circle cx="294" cy="777" r="1.2" fill="#8b84b8" opacity=".35"/><circle cx="321" cy="635" r="1.2" fill="#8b84b8" opacity=".35"/><circle cx="313" cy="885" r="0.9" fill="#8b84b8" opacity=".35"/><circle cx="287" cy="890" r="1.1" fill="#8b84b8" opacity=".35"/><circle cx="319" cy="563" r="1.0" fill="#8b84b8" opacity=".35"/><circle cx="307" cy="726" r="1.8" fill="#8b84b8" opacity=".35"/><circle cx="308" cy="860" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="286" cy="667" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="312" cy="567" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="280" cy="773" r="1.8" fill="#8b84b8" opacity=".35"/><circle cx="316" cy="852" r="1.0" fill="#8b84b8" opacity=".35"/><circle cx="280" cy="754" r="1.2" fill="#8b84b8" opacity=".35"/><circle cx="295" cy="682" r="1.8" fill="#8b84b8" opacity=".35"/><circle cx="316" cy="602" r="1.5" fill="#8b84b8" opacity=".35"/><circle cx="286" cy="636" r="1.1" fill="#8b84b8" opacity=".35"/><circle cx="292" cy="859" r="1.2" fill="#8b84b8" opacity=".35"/><circle cx="304" cy="644" r="1.0" fill="#8b84b8" opacity=".35"/><circle cx="308" cy="891" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="293" cy="874" r="1.0" fill="#8b84b8" opacity=".35"/><circle cx="302" cy="842" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="282" cy="630" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="302" cy="725" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="317" cy="787" r="1.6" fill="#8b84b8" opacity=".35"/><circle cx="291" cy="530" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="298" cy="730" r="1.7" fill="#8b84b8" opacity=".35"/><circle cx="311" cy="881" r="1.5" fill="#8b84b8" opacity=".35"/><circle cx="296" cy="633" r="1.5" fill="#8b84b8" opacity=".35"/><circle cx="304" cy="733" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="304" cy="523" r="0.7" fill="#8b84b8" opacity=".35"/><circle cx="293" cy="528" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="282" cy="765" r="1.4" fill="#8b84b8" opacity=".35"/><circle cx="317" cy="615" r="0.9" fill="#8b84b8" opacity=".35"/><circle cx="293" cy="570" r="1.9" fill="#8b84b8" opacity=".35"/><circle cx="286" cy="529" r="0.8" fill="#8b84b8" opacity=".35"/><circle cx="300" cy="608" r="1.5" fill="#8b84b8" opacity=".35"/><g class="man"><path stroke="#171532" stroke-width="7" stroke-linecap="round" d="M128 742L262 436"/><circle cx="264" cy="432" r="9" fill="#fff3b0"/>
+<path class="iron" d="M75 668C40 705 30 790 8 872Q45 860 66 878Q95 858 122 872Q150 862 172 874C158 800 150 715 115 668Z"/>
+<path class="iron" d="M108 690L152 700L160 722L128 724L104 712ZM62 865h18l-4 35h-18zM106 865h18l8 35h-18z"/>
+<path class="iron" d="M74 640q4 -10 24 -9q18 4 16 24l8 6l-9 4q-4 15 -20 13q-22 -6 -19 -38z"/><path class="iron" d="M66 634L72 574Q94 566 116 578L112 638L128 643L124 651L56 636L58 629Z"/></g></svg>
+<h1><span>The Last</span> <span>Lamplighters</span> <span>of Wrocław</span></h1>
+<p class="stand">At dusk on Cathedral Island, 103 gas lamps are still lit by hand. Walk the round with us, one flame at a time.<a class="go" href="#subscribe">Subscribe, €28 a year</a></p>
+</header>
+<article>
+<section class="text">
+<h2>Dusk comes first</h2>
+<p class="first">Most city light arrives without anyone noticing. A sensor decides it is dark enough, and a whole district switches on at once. On Cathedral Island, evening comes differently. It comes on foot, one lamp after another, carried by a person in a cape and a top hat.</p>
+<p>The island, Ostrów Tumski in Polish, is the oldest part of Wrocław. Here the street lamps still burn gas, and someone still has to go to each of them.</p>
+</section>
+<div class="street"><ol class="lamps" aria-label="Lamps 1 to 26"><li class="l" data-n="1"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.4 24 148)">
+<circle class="halo" cx="24" cy="33" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 49L21.6 132L17 148H31L26.4 132L25.4 49Z"/><path class="iron" d="M16 61h16v2.4h-16z"/>
+<path class="glass" d="M15 24H33L29.5 46H18.5Z"/><path class="iron" d="M12 24L24 13L36 24ZM22.5 8h3v6h-3zM18 46h12v4H18z"/>
+<path class="bar" d="M24 24V46"/></g></svg><span>1</span></li><li class="l" data-n="2"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.3 24 148)">
+<circle class="halo" cx="24" cy="39" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 55L21.6 132L17 148H31L26.4 132L25.4 55Z"/><path class="iron" d="M16 67h16v2.4h-16z"/>
+<path class="glass" d="M15 30H33L29.5 52H18.5Z"/><path class="iron" d="M12 30L24 19L36 30ZM22.5 14h3v6h-3zM18 52h12v4H18z"/>
+<path class="bar" d="M24 30V52"/></g></svg><span>2</span></li><li class="l" data-n="3"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.4 24 148)">
+<circle class="halo" cx="24" cy="33" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 49L21.6 132L17 148H31L26.4 132L25.4 49Z"/><path class="iron" d="M16 61h16v2.4h-16z"/>
+<path class="glass" d="M15 24H33L29.5 46H18.5Z"/><path class="iron" d="M12 24L24 13L36 24ZM22.5 8h3v6h-3zM18 46h12v4H18z"/>
+<path class="bar" d="M24 24V46"/></g></svg><span>3</span></li><li class="l" data-n="4"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.8 24 148)">
+<circle class="halo" cx="24" cy="31" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 47L21.6 132L17 148H31L26.4 132L25.4 47Z"/><path class="iron" d="M16 59h16v2.4h-16z"/>
+<path class="glass" d="M15 22H33L29.5 44H18.5Z"/><path class="iron" d="M12 22L24 11L36 22ZM22.5 6h3v6h-3zM18 44h12v4H18z"/>
+<path class="bar" d="M24 22V44"/></g></svg><span>4</span></li><li class="l" data-n="5"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.3 24 148)">
+<circle class="halo" cx="24" cy="34" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>5</span></li><li class="l" data-n="6"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.3 24 148)">
+<circle class="halo" cx="24" cy="30" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 46L21.6 132L17 148H31L26.4 132L25.4 46Z"/><path class="iron" d="M16 58h16v2.4h-16z"/>
+<path class="glass" d="M15 21H33L29.5 43H18.5Z"/><path class="iron" d="M12 21L24 10L36 21ZM22.5 5h3v6h-3zM18 43h12v4H18z"/>
+<path class="bar" d="M24 21V43"/></g></svg><span>6</span></li><li class="l" data-n="7"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.3 24 148)">
+<circle class="halo" cx="24" cy="33" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 49L21.6 132L17 148H31L26.4 132L25.4 49Z"/><path class="iron" d="M16 61h16v2.4h-16z"/>
+<path class="glass" d="M15 24H33L29.5 46H18.5Z"/><path class="iron" d="M12 24L24 13L36 24ZM22.5 8h3v6h-3zM18 46h12v4H18z"/>
+<path class="bar" d="M24 24V46"/></g></svg><span>7</span></li><li class="l" data-n="8"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.8 24 148)">
+<circle class="halo" cx="24" cy="28" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 44L21.6 132L17 148H31L26.4 132L25.4 44Z"/><path class="iron" d="M16 56h16v2.4h-16z"/>
+<path class="glass" d="M15 19H33L29.5 41H18.5Z"/><path class="iron" d="M12 19L24 8L36 19ZM22.5 3h3v6h-3zM18 41h12v4H18z"/>
+<path class="bar" d="M24 19V41"/></g></svg><span>8</span></li><li class="l" data-n="9"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.0 24 148)">
+<circle class="halo" cx="24" cy="33" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 49L21.6 132L17 148H31L26.4 132L25.4 49Z"/><path class="iron" d="M16 61h16v2.4h-16z"/>
+<path class="glass" d="M15 24H33L29.5 46H18.5Z"/><path class="iron" d="M12 24L24 13L36 24ZM22.5 8h3v6h-3zM18 46h12v4H18z"/>
+<path class="bar" d="M24 24V46"/></g></svg><span>9</span></li><li class="l" data-n="10"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.8 24 148)">
+<circle class="halo" cx="24" cy="37" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 53L21.6 132L17 148H31L26.4 132L25.4 53Z"/><path class="iron" d="M16 65h16v2.4h-16z"/>
+<path class="glass" d="M15 28H33L29.5 50H18.5Z"/><path class="iron" d="M12 28L24 17L36 28ZM22.5 12h3v6h-3zM18 50h12v4H18z"/>
+<path class="bar" d="M24 28V50"/></g></svg><span>10</span></li><li class="l" data-n="11"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.1 24 148)">
+<circle class="halo" cx="24" cy="29" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 45L21.6 132L17 148H31L26.4 132L25.4 45Z"/><path class="iron" d="M16 57h16v2.4h-16z"/>
+<path class="glass" d="M15 20H33L29.5 42H18.5Z"/><path class="iron" d="M12 20L24 9L36 20ZM22.5 4h3v6h-3zM18 42h12v4H18z"/>
+<path class="bar" d="M24 20V42"/></g></svg><span>11</span></li><li class="l" data-n="12"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.6 24 148)">
+<circle class="halo" cx="24" cy="26" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 42L21.6 132L17 148H31L26.4 132L25.4 42Z"/><path class="iron" d="M16 54h16v2.4h-16z"/>
+<path class="glass" d="M15 17H33L29.5 39H18.5Z"/><path class="iron" d="M12 17L24 6L36 17ZM22.5 1h3v6h-3zM18 39h12v4H18z"/>
+<path class="bar" d="M24 17V39"/></g></svg><span>12</span></li><li class="l" data-n="13"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.5 24 148)">
+<circle class="halo" cx="24" cy="41" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 57L21.6 132L17 148H31L26.4 132L25.4 57Z"/><path class="iron" d="M16 69h16v2.4h-16z"/>
+<path class="glass" d="M15 32H33L29.5 54H18.5Z"/><path class="iron" d="M12 32L24 21L36 32ZM22.5 16h3v6h-3zM18 54h12v4H18z"/>
+<path class="bar" d="M24 32V54"/></g></svg><span>13</span></li><li class="l" data-n="14"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.3 24 148)">
+<circle class="halo" cx="24" cy="42" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>14</span></li><li class="l" data-n="15"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.5 24 148)">
+<circle class="halo" cx="24" cy="42" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>15</span></li><li class="l" data-n="16"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.6 24 148)">
+<circle class="halo" cx="24" cy="33" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 49L21.6 132L17 148H31L26.4 132L25.4 49Z"/><path class="iron" d="M16 61h16v2.4h-16z"/>
+<path class="glass" d="M15 24H33L29.5 46H18.5Z"/><path class="iron" d="M12 24L24 13L36 24ZM22.5 8h3v6h-3zM18 46h12v4H18z"/>
+<path class="bar" d="M24 24V46"/></g></svg><span>16</span></li><li class="l" data-n="17"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.0 24 148)">
+<circle class="halo" cx="24" cy="30" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 46L21.6 132L17 148H31L26.4 132L25.4 46Z"/><path class="iron" d="M16 58h16v2.4h-16z"/>
+<path class="glass" d="M15 21H33L29.5 43H18.5Z"/><path class="iron" d="M12 21L24 10L36 21ZM22.5 5h3v6h-3zM18 43h12v4H18z"/>
+<path class="bar" d="M24 21V43"/></g></svg><span>17</span></li><li class="l" data-n="18"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.3 24 148)">
+<circle class="halo" cx="24" cy="31" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 47L21.6 132L17 148H31L26.4 132L25.4 47Z"/><path class="iron" d="M16 59h16v2.4h-16z"/>
+<path class="glass" d="M15 22H33L29.5 44H18.5Z"/><path class="iron" d="M12 22L24 11L36 22ZM22.5 6h3v6h-3zM18 44h12v4H18z"/>
+<path class="bar" d="M24 22V44"/></g></svg><span>18</span></li><li class="l" data-n="19"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.5 24 148)">
+<circle class="halo" cx="24" cy="39" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 55L21.6 132L17 148H31L26.4 132L25.4 55Z"/><path class="iron" d="M16 67h16v2.4h-16z"/>
+<path class="glass" d="M15 30H33L29.5 52H18.5Z"/><path class="iron" d="M12 30L24 19L36 30ZM22.5 14h3v6h-3zM18 52h12v4H18z"/>
+<path class="bar" d="M24 30V52"/></g></svg><span>19</span></li><li class="l" data-n="20"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.7 24 148)">
+<circle class="halo" cx="24" cy="35" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 51L21.6 132L17 148H31L26.4 132L25.4 51Z"/><path class="iron" d="M16 63h16v2.4h-16z"/>
+<path class="glass" d="M15 26H33L29.5 48H18.5Z"/><path class="iron" d="M12 26L24 15L36 26ZM22.5 10h3v6h-3zM18 48h12v4H18z"/>
+<path class="bar" d="M24 26V48"/></g></svg><span>20</span></li><li class="l" data-n="21"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.3 24 148)">
+<circle class="halo" cx="24" cy="36" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 52L21.6 132L17 148H31L26.4 132L25.4 52Z"/><path class="iron" d="M16 64h16v2.4h-16z"/>
+<path class="glass" d="M15 27H33L29.5 49H18.5Z"/><path class="iron" d="M12 27L24 16L36 27ZM22.5 11h3v6h-3zM18 49h12v4H18z"/>
+<path class="bar" d="M24 27V49"/></g></svg><span>21</span></li><li class="l" data-n="22"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.0 24 148)">
+<circle class="halo" cx="24" cy="37" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 53L21.6 132L17 148H31L26.4 132L25.4 53Z"/><path class="iron" d="M16 65h16v2.4h-16z"/>
+<path class="glass" d="M15 28H33L29.5 50H18.5Z"/><path class="iron" d="M12 28L24 17L36 28ZM22.5 12h3v6h-3zM18 50h12v4H18z"/>
+<path class="bar" d="M24 28V50"/></g></svg><span>22</span></li><li class="l" data-n="23"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.0 24 148)">
+<circle class="halo" cx="24" cy="39" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 55L21.6 132L17 148H31L26.4 132L25.4 55Z"/><path class="iron" d="M16 67h16v2.4h-16z"/>
+<path class="glass" d="M15 30H33L29.5 52H18.5Z"/><path class="iron" d="M12 30L24 19L36 30ZM22.5 14h3v6h-3zM18 52h12v4H18z"/>
+<path class="bar" d="M24 30V52"/></g></svg><span>23</span></li><li class="l" data-n="24"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.9 24 148)">
+<circle class="halo" cx="24" cy="26" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 42L21.6 132L17 148H31L26.4 132L25.4 42Z"/><path class="iron" d="M16 54h16v2.4h-16z"/>
+<path class="glass" d="M15 17H33L29.5 39H18.5Z"/><path class="iron" d="M12 17L24 6L36 17ZM22.5 1h3v6h-3zM18 39h12v4H18z"/>
+<path class="bar" d="M24 17V39"/></g></svg><span>24</span></li><li class="l" data-n="25"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.5 24 148)">
+<circle class="halo" cx="24" cy="31" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 47L21.6 132L17 148H31L26.4 132L25.4 47Z"/><path class="iron" d="M16 59h16v2.4h-16z"/>
+<path class="glass" d="M15 22H33L29.5 44H18.5Z"/><path class="iron" d="M12 22L24 11L36 22ZM22.5 6h3v6h-3zM18 44h12v4H18z"/>
+<path class="bar" d="M24 22V44"/></g></svg><span>25</span></li><li class="l" data-n="26"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.1 24 148)">
+<circle class="halo" cx="24" cy="35" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 51L21.6 132L17 148H31L26.4 132L25.4 51Z"/><path class="iron" d="M16 63h16v2.4h-16z"/>
+<path class="glass" d="M15 26H33L29.5 48H18.5Z"/><path class="iron" d="M12 26L24 15L36 26ZM22.5 10h3v6h-3zM18 48h12v4H18z"/>
+<path class="bar" d="M24 26V48"/></g></svg><span>26</span></li></ol><p class="cap">Lamps 1 to 26</p></div>
+<section class="text r">
+<h2>A cape, a hat, a long reach</h2>
+<p>The lamplighter is easy to spot. The dark cape and tall hat belong to the job as it is done here, and they turn a piece of street maintenance into something people stop to watch.</p>
+<p>The flame sits well above head height, so the work is done looking up. Reach, light, check that it has caught, walk on. Then the same again at the next post.</p>
+</section>
+<div class="street"><ol class="lamps" aria-label="Lamps 27 to 52"><li class="l" data-n="27"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.6 24 148)">
+<circle class="halo" cx="24" cy="42" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>27</span></li><li class="l" data-n="28"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.7 24 148)">
+<circle class="halo" cx="24" cy="43" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 59L21.6 132L17 148H31L26.4 132L25.4 59Z"/><path class="iron" d="M16 71h16v2.4h-16z"/>
+<path class="glass" d="M15 34H33L29.5 56H18.5Z"/><path class="iron" d="M12 34L24 23L36 34ZM22.5 18h3v6h-3zM18 56h12v4H18z"/>
+<path class="bar" d="M24 34V56"/></g></svg><span>28</span></li><li class="l" data-n="29"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.7 24 148)">
+<circle class="halo" cx="24" cy="26" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 42L21.6 132L17 148H31L26.4 132L25.4 42Z"/><path class="iron" d="M16 54h16v2.4h-16z"/>
+<path class="glass" d="M15 17H33L29.5 39H18.5Z"/><path class="iron" d="M12 17L24 6L36 17ZM22.5 1h3v6h-3zM18 39h12v4H18z"/>
+<path class="bar" d="M24 17V39"/></g></svg><span>29</span></li><li class="l" data-n="30"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.5 24 148)">
+<circle class="halo" cx="24" cy="33" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 49L21.6 132L17 148H31L26.4 132L25.4 49Z"/><path class="iron" d="M16 61h16v2.4h-16z"/>
+<path class="glass" d="M15 24H33L29.5 46H18.5Z"/><path class="iron" d="M12 24L24 13L36 24ZM22.5 8h3v6h-3zM18 46h12v4H18z"/>
+<path class="bar" d="M24 24V46"/></g></svg><span>30</span></li><li class="l" data-n="31"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.4 24 148)">
+<circle class="halo" cx="24" cy="37" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 53L21.6 132L17 148H31L26.4 132L25.4 53Z"/><path class="iron" d="M16 65h16v2.4h-16z"/>
+<path class="glass" d="M15 28H33L29.5 50H18.5Z"/><path class="iron" d="M12 28L24 17L36 28ZM22.5 12h3v6h-3zM18 50h12v4H18z"/>
+<path class="bar" d="M24 28V50"/></g></svg><span>31</span></li><li class="l" data-n="32"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.4 24 148)">
+<circle class="halo" cx="24" cy="34" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>32</span></li><li class="l" data-n="33"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.2 24 148)">
+<circle class="halo" cx="24" cy="28" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 44L21.6 132L17 148H31L26.4 132L25.4 44Z"/><path class="iron" d="M16 56h16v2.4h-16z"/>
+<path class="glass" d="M15 19H33L29.5 41H18.5Z"/><path class="iron" d="M12 19L24 8L36 19ZM22.5 3h3v6h-3zM18 41h12v4H18z"/>
+<path class="bar" d="M24 19V41"/></g></svg><span>33</span></li><li class="l" data-n="34"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.9 24 148)">
+<circle class="halo" cx="24" cy="42" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>34</span></li><li class="l" data-n="35"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.4 24 148)">
+<circle class="halo" cx="24" cy="32" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 48L21.6 132L17 148H31L26.4 132L25.4 48Z"/><path class="iron" d="M16 60h16v2.4h-16z"/>
+<path class="glass" d="M15 23H33L29.5 45H18.5Z"/><path class="iron" d="M12 23L24 12L36 23ZM22.5 7h3v6h-3zM18 45h12v4H18z"/>
+<path class="bar" d="M24 23V45"/></g></svg><span>35</span></li><li class="l" data-n="36"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.5 24 148)">
+<circle class="halo" cx="24" cy="34" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>36</span></li><li class="l" data-n="37"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.5 24 148)">
+<circle class="halo" cx="24" cy="33" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 49L21.6 132L17 148H31L26.4 132L25.4 49Z"/><path class="iron" d="M16 61h16v2.4h-16z"/>
+<path class="glass" d="M15 24H33L29.5 46H18.5Z"/><path class="iron" d="M12 24L24 13L36 24ZM22.5 8h3v6h-3zM18 46h12v4H18z"/>
+<path class="bar" d="M24 24V46"/></g></svg><span>37</span></li><li class="l" data-n="38"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.7 24 148)">
+<circle class="halo" cx="24" cy="39" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 55L21.6 132L17 148H31L26.4 132L25.4 55Z"/><path class="iron" d="M16 67h16v2.4h-16z"/>
+<path class="glass" d="M15 30H33L29.5 52H18.5Z"/><path class="iron" d="M12 30L24 19L36 30ZM22.5 14h3v6h-3zM18 52h12v4H18z"/>
+<path class="bar" d="M24 30V52"/></g></svg><span>38</span></li><li class="l" data-n="39"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.5 24 148)">
+<circle class="halo" cx="24" cy="36" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 52L21.6 132L17 148H31L26.4 132L25.4 52Z"/><path class="iron" d="M16 64h16v2.4h-16z"/>
+<path class="glass" d="M15 27H33L29.5 49H18.5Z"/><path class="iron" d="M12 27L24 16L36 27ZM22.5 11h3v6h-3zM18 49h12v4H18z"/>
+<path class="bar" d="M24 27V49"/></g></svg><span>39</span></li><li class="l" data-n="40"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.3 24 148)">
+<circle class="halo" cx="24" cy="41" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 57L21.6 132L17 148H31L26.4 132L25.4 57Z"/><path class="iron" d="M16 69h16v2.4h-16z"/>
+<path class="glass" d="M15 32H33L29.5 54H18.5Z"/><path class="iron" d="M12 32L24 21L36 32ZM22.5 16h3v6h-3zM18 54h12v4H18z"/>
+<path class="bar" d="M24 32V54"/></g></svg><span>40</span></li><li class="l" data-n="41"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.0 24 148)">
+<circle class="halo" cx="24" cy="37" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 53L21.6 132L17 148H31L26.4 132L25.4 53Z"/><path class="iron" d="M16 65h16v2.4h-16z"/>
+<path class="glass" d="M15 28H33L29.5 50H18.5Z"/><path class="iron" d="M12 28L24 17L36 28ZM22.5 12h3v6h-3zM18 50h12v4H18z"/>
+<path class="bar" d="M24 28V50"/></g></svg><span>41</span></li><li class="l" data-n="42"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.3 24 148)">
+<circle class="halo" cx="24" cy="43" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 59L21.6 132L17 148H31L26.4 132L25.4 59Z"/><path class="iron" d="M16 71h16v2.4h-16z"/>
+<path class="glass" d="M15 34H33L29.5 56H18.5Z"/><path class="iron" d="M12 34L24 23L36 34ZM22.5 18h3v6h-3zM18 56h12v4H18z"/>
+<path class="bar" d="M24 34V56"/></g></svg><span>42</span></li><li class="l" data-n="43"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.0 24 148)">
+<circle class="halo" cx="24" cy="28" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 44L21.6 132L17 148H31L26.4 132L25.4 44Z"/><path class="iron" d="M16 56h16v2.4h-16z"/>
+<path class="glass" d="M15 19H33L29.5 41H18.5Z"/><path class="iron" d="M12 19L24 8L36 19ZM22.5 3h3v6h-3zM18 41h12v4H18z"/>
+<path class="bar" d="M24 19V41"/></g></svg><span>43</span></li><li class="l" data-n="44"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.4 24 148)">
+<circle class="halo" cx="24" cy="36" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 52L21.6 132L17 148H31L26.4 132L25.4 52Z"/><path class="iron" d="M16 64h16v2.4h-16z"/>
+<path class="glass" d="M15 27H33L29.5 49H18.5Z"/><path class="iron" d="M12 27L24 16L36 27ZM22.5 11h3v6h-3zM18 49h12v4H18z"/>
+<path class="bar" d="M24 27V49"/></g></svg><span>44</span></li><li class="l" data-n="45"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.1 24 148)">
+<circle class="halo" cx="24" cy="34" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>45</span></li><li class="l" data-n="46"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.0 24 148)">
+<circle class="halo" cx="24" cy="25" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 41L21.6 132L17 148H31L26.4 132L25.4 41Z"/><path class="iron" d="M16 53h16v2.4h-16z"/>
+<path class="glass" d="M15 16H33L29.5 38H18.5Z"/><path class="iron" d="M12 16L24 5L36 16ZM22.5 0h3v6h-3zM18 38h12v4H18z"/>
+<path class="bar" d="M24 16V38"/></g></svg><span>46</span></li><li class="l" data-n="47"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.5 24 148)">
+<circle class="halo" cx="24" cy="31" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 47L21.6 132L17 148H31L26.4 132L25.4 47Z"/><path class="iron" d="M16 59h16v2.4h-16z"/>
+<path class="glass" d="M15 22H33L29.5 44H18.5Z"/><path class="iron" d="M12 22L24 11L36 22ZM22.5 6h3v6h-3zM18 44h12v4H18z"/>
+<path class="bar" d="M24 22V44"/></g></svg><span>47</span></li><li class="l" data-n="48"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.5 24 148)">
+<circle class="halo" cx="24" cy="43" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 59L21.6 132L17 148H31L26.4 132L25.4 59Z"/><path class="iron" d="M16 71h16v2.4h-16z"/>
+<path class="glass" d="M15 34H33L29.5 56H18.5Z"/><path class="iron" d="M12 34L24 23L36 34ZM22.5 18h3v6h-3zM18 56h12v4H18z"/>
+<path class="bar" d="M24 34V56"/></g></svg><span>48</span></li><li class="l" data-n="49"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.8 24 148)">
+<circle class="halo" cx="24" cy="42" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>49</span></li><li class="l" data-n="50"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.7 24 148)">
+<circle class="halo" cx="24" cy="43" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 59L21.6 132L17 148H31L26.4 132L25.4 59Z"/><path class="iron" d="M16 71h16v2.4h-16z"/>
+<path class="glass" d="M15 34H33L29.5 56H18.5Z"/><path class="iron" d="M12 34L24 23L36 34ZM22.5 18h3v6h-3zM18 56h12v4H18z"/>
+<path class="bar" d="M24 34V56"/></g></svg><span>50</span></li><li class="l" data-n="51"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.3 24 148)">
+<circle class="halo" cx="24" cy="32" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 48L21.6 132L17 148H31L26.4 132L25.4 48Z"/><path class="iron" d="M16 60h16v2.4h-16z"/>
+<path class="glass" d="M15 23H33L29.5 45H18.5Z"/><path class="iron" d="M12 23L24 12L36 23ZM22.5 7h3v6h-3zM18 45h12v4H18z"/>
+<path class="bar" d="M24 23V45"/></g></svg><span>51</span></li><li class="l" data-n="52"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.5 24 148)">
+<circle class="halo" cx="24" cy="40" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 56L21.6 132L17 148H31L26.4 132L25.4 56Z"/><path class="iron" d="M16 68h16v2.4h-16z"/>
+<path class="glass" d="M15 31H33L29.5 53H18.5Z"/><path class="iron" d="M12 31L24 20L36 31ZM22.5 15h3v6h-3zM18 53h12v4H18z"/>
+<path class="bar" d="M24 31V53"/></g></svg><span>52</span></li></ol><p class="cap">Lamps 27 to 52</p></div>
+<p class="big">70 minutes<small>one full round of 103 lamps, or about 41 seconds for each, walking included</small></p>
+<section class="text">
+<h2>An hour and a bit</h2>
+<p>A round takes about 70 minutes. That is longer than many commutes, and it cannot be hurried much: each lamp needs its own visit, and the next one is always a few steps further on.</p>
+<p>The hour of starting moves with the year. In late December the sun is gone before four in the afternoon; in June it lingers past nine. The round follows the sky, whatever the clock says.</p>
+</section>
+<div class="street"><ol class="lamps" aria-label="Lamps 53 to 78"><li class="l" data-n="53"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.4 24 148)">
+<circle class="halo" cx="24" cy="35" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 51L21.6 132L17 148H31L26.4 132L25.4 51Z"/><path class="iron" d="M16 63h16v2.4h-16z"/>
+<path class="glass" d="M15 26H33L29.5 48H18.5Z"/><path class="iron" d="M12 26L24 15L36 26ZM22.5 10h3v6h-3zM18 48h12v4H18z"/>
+<path class="bar" d="M24 26V48"/></g></svg><span>53</span></li><li class="l" data-n="54"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.3 24 148)">
+<circle class="halo" cx="24" cy="25" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 41L21.6 132L17 148H31L26.4 132L25.4 41Z"/><path class="iron" d="M16 53h16v2.4h-16z"/>
+<path class="glass" d="M15 16H33L29.5 38H18.5Z"/><path class="iron" d="M12 16L24 5L36 16ZM22.5 0h3v6h-3zM18 38h12v4H18z"/>
+<path class="bar" d="M24 16V38"/></g></svg><span>54</span></li><li class="l" data-n="55"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.3 24 148)">
+<circle class="halo" cx="24" cy="29" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 45L21.6 132L17 148H31L26.4 132L25.4 45Z"/><path class="iron" d="M16 57h16v2.4h-16z"/>
+<path class="glass" d="M15 20H33L29.5 42H18.5Z"/><path class="iron" d="M12 20L24 9L36 20ZM22.5 4h3v6h-3zM18 42h12v4H18z"/>
+<path class="bar" d="M24 20V42"/></g></svg><span>55</span></li><li class="l" data-n="56"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.1 24 148)">
+<circle class="halo" cx="24" cy="39" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 55L21.6 132L17 148H31L26.4 132L25.4 55Z"/><path class="iron" d="M16 67h16v2.4h-16z"/>
+<path class="glass" d="M15 30H33L29.5 52H18.5Z"/><path class="iron" d="M12 30L24 19L36 30ZM22.5 14h3v6h-3zM18 52h12v4H18z"/>
+<path class="bar" d="M24 30V52"/></g></svg><span>56</span></li><li class="l" data-n="57"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.0 24 148)">
+<circle class="halo" cx="24" cy="37" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 53L21.6 132L17 148H31L26.4 132L25.4 53Z"/><path class="iron" d="M16 65h16v2.4h-16z"/>
+<path class="glass" d="M15 28H33L29.5 50H18.5Z"/><path class="iron" d="M12 28L24 17L36 28ZM22.5 12h3v6h-3zM18 50h12v4H18z"/>
+<path class="bar" d="M24 28V50"/></g></svg><span>57</span></li><li class="l" data-n="58"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.1 24 148)">
+<circle class="halo" cx="24" cy="28" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 44L21.6 132L17 148H31L26.4 132L25.4 44Z"/><path class="iron" d="M16 56h16v2.4h-16z"/>
+<path class="glass" d="M15 19H33L29.5 41H18.5Z"/><path class="iron" d="M12 19L24 8L36 19ZM22.5 3h3v6h-3zM18 41h12v4H18z"/>
+<path class="bar" d="M24 19V41"/></g></svg><span>58</span></li><li class="l" data-n="59"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.3 24 148)">
+<circle class="halo" cx="24" cy="27" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 43L21.6 132L17 148H31L26.4 132L25.4 43Z"/><path class="iron" d="M16 55h16v2.4h-16z"/>
+<path class="glass" d="M15 18H33L29.5 40H18.5Z"/><path class="iron" d="M12 18L24 7L36 18ZM22.5 2h3v6h-3zM18 40h12v4H18z"/>
+<path class="bar" d="M24 18V40"/></g></svg><span>59</span></li><li class="l" data-n="60"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.9 24 148)">
+<circle class="halo" cx="24" cy="34" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>60</span></li><li class="l" data-n="61"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.4 24 148)">
+<circle class="halo" cx="24" cy="35" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 51L21.6 132L17 148H31L26.4 132L25.4 51Z"/><path class="iron" d="M16 63h16v2.4h-16z"/>
+<path class="glass" d="M15 26H33L29.5 48H18.5Z"/><path class="iron" d="M12 26L24 15L36 26ZM22.5 10h3v6h-3zM18 48h12v4H18z"/>
+<path class="bar" d="M24 26V48"/></g></svg><span>61</span></li><li class="l" data-n="62"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.7 24 148)">
+<circle class="halo" cx="24" cy="35" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 51L21.6 132L17 148H31L26.4 132L25.4 51Z"/><path class="iron" d="M16 63h16v2.4h-16z"/>
+<path class="glass" d="M15 26H33L29.5 48H18.5Z"/><path class="iron" d="M12 26L24 15L36 26ZM22.5 10h3v6h-3zM18 48h12v4H18z"/>
+<path class="bar" d="M24 26V48"/></g></svg><span>62</span></li><li class="l" data-n="63"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.8 24 148)">
+<circle class="halo" cx="24" cy="38" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 54L21.6 132L17 148H31L26.4 132L25.4 54Z"/><path class="iron" d="M16 66h16v2.4h-16z"/>
+<path class="glass" d="M15 29H33L29.5 51H18.5Z"/><path class="iron" d="M12 29L24 18L36 29ZM22.5 13h3v6h-3zM18 51h12v4H18z"/>
+<path class="bar" d="M24 29V51"/></g></svg><span>63</span></li><li class="l" data-n="64"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.4 24 148)">
+<circle class="halo" cx="24" cy="28" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 44L21.6 132L17 148H31L26.4 132L25.4 44Z"/><path class="iron" d="M16 56h16v2.4h-16z"/>
+<path class="glass" d="M15 19H33L29.5 41H18.5Z"/><path class="iron" d="M12 19L24 8L36 19ZM22.5 3h3v6h-3zM18 41h12v4H18z"/>
+<path class="bar" d="M24 19V41"/></g></svg><span>64</span></li><li class="l" data-n="65"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.4 24 148)">
+<circle class="halo" cx="24" cy="27" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 43L21.6 132L17 148H31L26.4 132L25.4 43Z"/><path class="iron" d="M16 55h16v2.4h-16z"/>
+<path class="glass" d="M15 18H33L29.5 40H18.5Z"/><path class="iron" d="M12 18L24 7L36 18ZM22.5 2h3v6h-3zM18 40h12v4H18z"/>
+<path class="bar" d="M24 18V40"/></g></svg><span>65</span></li><li class="l" data-n="66"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.4 24 148)">
+<circle class="halo" cx="24" cy="27" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 43L21.6 132L17 148H31L26.4 132L25.4 43Z"/><path class="iron" d="M16 55h16v2.4h-16z"/>
+<path class="glass" d="M15 18H33L29.5 40H18.5Z"/><path class="iron" d="M12 18L24 7L36 18ZM22.5 2h3v6h-3zM18 40h12v4H18z"/>
+<path class="bar" d="M24 18V40"/></g></svg><span>66</span></li><li class="l" data-n="67"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.2 24 148)">
+<circle class="halo" cx="24" cy="32" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 48L21.6 132L17 148H31L26.4 132L25.4 48Z"/><path class="iron" d="M16 60h16v2.4h-16z"/>
+<path class="glass" d="M15 23H33L29.5 45H18.5Z"/><path class="iron" d="M12 23L24 12L36 23ZM22.5 7h3v6h-3zM18 45h12v4H18z"/>
+<path class="bar" d="M24 23V45"/></g></svg><span>67</span></li><li class="l" data-n="68"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.2 24 148)">
+<circle class="halo" cx="24" cy="27" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 43L21.6 132L17 148H31L26.4 132L25.4 43Z"/><path class="iron" d="M16 55h16v2.4h-16z"/>
+<path class="glass" d="M15 18H33L29.5 40H18.5Z"/><path class="iron" d="M12 18L24 7L36 18ZM22.5 2h3v6h-3zM18 40h12v4H18z"/>
+<path class="bar" d="M24 18V40"/></g></svg><span>68</span></li><li class="l" data-n="69"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.5 24 148)">
+<circle class="halo" cx="24" cy="25" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 41L21.6 132L17 148H31L26.4 132L25.4 41Z"/><path class="iron" d="M16 53h16v2.4h-16z"/>
+<path class="glass" d="M15 16H33L29.5 38H18.5Z"/><path class="iron" d="M12 16L24 5L36 16ZM22.5 0h3v6h-3zM18 38h12v4H18z"/>
+<path class="bar" d="M24 16V38"/></g></svg><span>69</span></li><li class="l" data-n="70"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.4 24 148)">
+<circle class="halo" cx="24" cy="34" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>70</span></li><li class="l" data-n="71"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.5 24 148)">
+<circle class="halo" cx="24" cy="37" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 53L21.6 132L17 148H31L26.4 132L25.4 53Z"/><path class="iron" d="M16 65h16v2.4h-16z"/>
+<path class="glass" d="M15 28H33L29.5 50H18.5Z"/><path class="iron" d="M12 28L24 17L36 28ZM22.5 12h3v6h-3zM18 50h12v4H18z"/>
+<path class="bar" d="M24 28V50"/></g></svg><span>71</span></li><li class="l" data-n="72"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.7 24 148)">
+<circle class="halo" cx="24" cy="36" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 52L21.6 132L17 148H31L26.4 132L25.4 52Z"/><path class="iron" d="M16 64h16v2.4h-16z"/>
+<path class="glass" d="M15 27H33L29.5 49H18.5Z"/><path class="iron" d="M12 27L24 16L36 27ZM22.5 11h3v6h-3zM18 49h12v4H18z"/>
+<path class="bar" d="M24 27V49"/></g></svg><span>72</span></li><li class="l" data-n="73"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.9 24 148)">
+<circle class="halo" cx="24" cy="34" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>73</span></li><li class="l" data-n="74"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.6 24 148)">
+<circle class="halo" cx="24" cy="40" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 56L21.6 132L17 148H31L26.4 132L25.4 56Z"/><path class="iron" d="M16 68h16v2.4h-16z"/>
+<path class="glass" d="M15 31H33L29.5 53H18.5Z"/><path class="iron" d="M12 31L24 20L36 31ZM22.5 15h3v6h-3zM18 53h12v4H18z"/>
+<path class="bar" d="M24 31V53"/></g></svg><span>74</span></li><li class="l" data-n="75"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.5 24 148)">
+<circle class="halo" cx="24" cy="27" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 43L21.6 132L17 148H31L26.4 132L25.4 43Z"/><path class="iron" d="M16 55h16v2.4h-16z"/>
+<path class="glass" d="M15 18H33L29.5 40H18.5Z"/><path class="iron" d="M12 18L24 7L36 18ZM22.5 2h3v6h-3zM18 40h12v4H18z"/>
+<path class="bar" d="M24 18V40"/></g></svg><span>75</span></li><li class="l" data-n="76"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.1 24 148)">
+<circle class="halo" cx="24" cy="41" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 57L21.6 132L17 148H31L26.4 132L25.4 57Z"/><path class="iron" d="M16 69h16v2.4h-16z"/>
+<path class="glass" d="M15 32H33L29.5 54H18.5Z"/><path class="iron" d="M12 32L24 21L36 32ZM22.5 16h3v6h-3zM18 54h12v4H18z"/>
+<path class="bar" d="M24 32V54"/></g></svg><span>76</span></li><li class="l" data-n="77"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.6 24 148)">
+<circle class="halo" cx="24" cy="39" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 55L21.6 132L17 148H31L26.4 132L25.4 55Z"/><path class="iron" d="M16 67h16v2.4h-16z"/>
+<path class="glass" d="M15 30H33L29.5 52H18.5Z"/><path class="iron" d="M12 30L24 19L36 30ZM22.5 14h3v6h-3zM18 52h12v4H18z"/>
+<path class="bar" d="M24 30V52"/></g></svg><span>77</span></li><li class="l" data-n="78"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.1 24 148)">
+<circle class="halo" cx="24" cy="43" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 59L21.6 132L17 148H31L26.4 132L25.4 59Z"/><path class="iron" d="M16 71h16v2.4h-16z"/>
+<path class="glass" d="M15 34H33L29.5 56H18.5Z"/><path class="iron" d="M12 34L24 23L36 34ZM22.5 18h3v6h-3zM18 56h12v4H18z"/>
+<path class="bar" d="M24 34V56"/></g></svg><span>78</span></li></ol><p class="cap">Lamps 53 to 78</p></div>
+<section class="text r">
+<h2>Since the 1840s</h2>
+<p>Gas lighting here dates to the 1840s. When it was new, it was the modern thing: a city that could be read, walked and worked in after sunset.</p>
+<p>Electricity later made the same promise with far less effort. That is why a lamp lit by hand now feels unusual. What was once ordinary infrastructure has become a reason to cross the bridge at twilight.</p>
+<p>If you go, arrive a little before dusk. Stand still for a few minutes, and watch the street change one window of glass at a time.</p>
+</section>
+<div class="street"><ol class="lamps" aria-label="Lamps 79 to 103"><li class="l" data-n="79"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.3 24 148)">
+<circle class="halo" cx="24" cy="34" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>79</span></li><li class="l" data-n="80"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.2 24 148)">
+<circle class="halo" cx="24" cy="32" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 48L21.6 132L17 148H31L26.4 132L25.4 48Z"/><path class="iron" d="M16 60h16v2.4h-16z"/>
+<path class="glass" d="M15 23H33L29.5 45H18.5Z"/><path class="iron" d="M12 23L24 12L36 23ZM22.5 7h3v6h-3zM18 45h12v4H18z"/>
+<path class="bar" d="M24 23V45"/></g></svg><span>80</span></li><li class="l" data-n="81"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.9 24 148)">
+<circle class="halo" cx="24" cy="28" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 44L21.6 132L17 148H31L26.4 132L25.4 44Z"/><path class="iron" d="M16 56h16v2.4h-16z"/>
+<path class="glass" d="M15 19H33L29.5 41H18.5Z"/><path class="iron" d="M12 19L24 8L36 19ZM22.5 3h3v6h-3zM18 41h12v4H18z"/>
+<path class="bar" d="M24 19V41"/></g></svg><span>81</span></li><li class="l" data-n="82"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.5 24 148)">
+<circle class="halo" cx="24" cy="33" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 49L21.6 132L17 148H31L26.4 132L25.4 49Z"/><path class="iron" d="M16 61h16v2.4h-16z"/>
+<path class="glass" d="M15 24H33L29.5 46H18.5Z"/><path class="iron" d="M12 24L24 13L36 24ZM22.5 8h3v6h-3zM18 46h12v4H18z"/>
+<path class="bar" d="M24 24V46"/></g></svg><span>82</span></li><li class="l" data-n="83"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.9 24 148)">
+<circle class="halo" cx="24" cy="42" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>83</span></li><li class="l" data-n="84"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.0 24 148)">
+<circle class="halo" cx="24" cy="38" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 54L21.6 132L17 148H31L26.4 132L25.4 54Z"/><path class="iron" d="M16 66h16v2.4h-16z"/>
+<path class="glass" d="M15 29H33L29.5 51H18.5Z"/><path class="iron" d="M12 29L24 18L36 29ZM22.5 13h3v6h-3zM18 51h12v4H18z"/>
+<path class="bar" d="M24 29V51"/></g></svg><span>84</span></li><li class="l" data-n="85"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.2 24 148)">
+<circle class="halo" cx="24" cy="38" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 54L21.6 132L17 148H31L26.4 132L25.4 54Z"/><path class="iron" d="M16 66h16v2.4h-16z"/>
+<path class="glass" d="M15 29H33L29.5 51H18.5Z"/><path class="iron" d="M12 29L24 18L36 29ZM22.5 13h3v6h-3zM18 51h12v4H18z"/>
+<path class="bar" d="M24 29V51"/></g></svg><span>85</span></li><li class="l" data-n="86"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.9 24 148)">
+<circle class="halo" cx="24" cy="42" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>86</span></li><li class="l" data-n="87"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.7 24 148)">
+<circle class="halo" cx="24" cy="35" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 51L21.6 132L17 148H31L26.4 132L25.4 51Z"/><path class="iron" d="M16 63h16v2.4h-16z"/>
+<path class="glass" d="M15 26H33L29.5 48H18.5Z"/><path class="iron" d="M12 26L24 15L36 26ZM22.5 10h3v6h-3zM18 48h12v4H18z"/>
+<path class="bar" d="M24 26V48"/></g></svg><span>87</span></li><li class="l" data-n="88"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.0 24 148)">
+<circle class="halo" cx="24" cy="31" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 47L21.6 132L17 148H31L26.4 132L25.4 47Z"/><path class="iron" d="M16 59h16v2.4h-16z"/>
+<path class="glass" d="M15 22H33L29.5 44H18.5Z"/><path class="iron" d="M12 22L24 11L36 22ZM22.5 6h3v6h-3zM18 44h12v4H18z"/>
+<path class="bar" d="M24 22V44"/></g></svg><span>88</span></li><li class="l" data-n="89"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.0 24 148)">
+<circle class="halo" cx="24" cy="40" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 56L21.6 132L17 148H31L26.4 132L25.4 56Z"/><path class="iron" d="M16 68h16v2.4h-16z"/>
+<path class="glass" d="M15 31H33L29.5 53H18.5Z"/><path class="iron" d="M12 31L24 20L36 31ZM22.5 15h3v6h-3zM18 53h12v4H18z"/>
+<path class="bar" d="M24 31V53"/></g></svg><span>89</span></li><li class="l" data-n="90"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.2 24 148)">
+<circle class="halo" cx="24" cy="34" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 50L21.6 132L17 148H31L26.4 132L25.4 50Z"/><path class="iron" d="M16 62h16v2.4h-16z"/>
+<path class="glass" d="M15 25H33L29.5 47H18.5Z"/><path class="iron" d="M12 25L24 14L36 25ZM22.5 9h3v6h-3zM18 47h12v4H18z"/>
+<path class="bar" d="M24 25V47"/></g></svg><span>90</span></li><li class="l" data-n="91"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.4 24 148)">
+<circle class="halo" cx="24" cy="35" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 51L21.6 132L17 148H31L26.4 132L25.4 51Z"/><path class="iron" d="M16 63h16v2.4h-16z"/>
+<path class="glass" d="M15 26H33L29.5 48H18.5Z"/><path class="iron" d="M12 26L24 15L36 26ZM22.5 10h3v6h-3zM18 48h12v4H18z"/>
+<path class="bar" d="M24 26V48"/></g></svg><span>91</span></li><li class="l" data-n="92"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.5 24 148)">
+<circle class="halo" cx="24" cy="37" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 53L21.6 132L17 148H31L26.4 132L25.4 53Z"/><path class="iron" d="M16 65h16v2.4h-16z"/>
+<path class="glass" d="M15 28H33L29.5 50H18.5Z"/><path class="iron" d="M12 28L24 17L36 28ZM22.5 12h3v6h-3zM18 50h12v4H18z"/>
+<path class="bar" d="M24 28V50"/></g></svg><span>92</span></li><li class="l" data-n="93"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.6 24 148)">
+<circle class="halo" cx="24" cy="30" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 46L21.6 132L17 148H31L26.4 132L25.4 46Z"/><path class="iron" d="M16 58h16v2.4h-16z"/>
+<path class="glass" d="M15 21H33L29.5 43H18.5Z"/><path class="iron" d="M12 21L24 10L36 21ZM22.5 5h3v6h-3zM18 43h12v4H18z"/>
+<path class="bar" d="M24 21V43"/></g></svg><span>93</span></li><li class="l" data-n="94"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.5 24 148)">
+<circle class="halo" cx="24" cy="42" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>94</span></li><li class="l" data-n="95"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.4 24 148)">
+<circle class="halo" cx="24" cy="41" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 57L21.6 132L17 148H31L26.4 132L25.4 57Z"/><path class="iron" d="M16 69h16v2.4h-16z"/>
+<path class="glass" d="M15 32H33L29.5 54H18.5Z"/><path class="iron" d="M12 32L24 21L36 32ZM22.5 16h3v6h-3zM18 54h12v4H18z"/>
+<path class="bar" d="M24 32V54"/></g></svg><span>95</span></li><li class="l" data-n="96"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-0.5 24 148)">
+<circle class="halo" cx="24" cy="37" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 53L21.6 132L17 148H31L26.4 132L25.4 53Z"/><path class="iron" d="M16 65h16v2.4h-16z"/>
+<path class="glass" d="M15 28H33L29.5 50H18.5Z"/><path class="iron" d="M12 28L24 17L36 28ZM22.5 12h3v6h-3zM18 50h12v4H18z"/>
+<path class="bar" d="M24 28V50"/></g></svg><span>96</span></li><li class="l" data-n="97"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(1.1 24 148)">
+<circle class="halo" cx="24" cy="35" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 51L21.6 132L17 148H31L26.4 132L25.4 51Z"/><path class="iron" d="M16 63h16v2.4h-16z"/>
+<path class="glass" d="M15 26H33L29.5 48H18.5Z"/><path class="iron" d="M12 26L24 15L36 26ZM22.5 10h3v6h-3zM18 48h12v4H18z"/>
+<path class="bar" d="M24 26V48"/></g></svg><span>97</span></li><li class="l" data-n="98"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.5 24 148)">
+<circle class="halo" cx="24" cy="28" r="21" fill="url(#glow)"/>
+<path class="iron" d="M22.6 44L21.6 132L17 148H31L26.4 132L25.4 44Z"/><path class="iron" d="M16 56h16v2.4h-16z"/>
+<path class="glass" d="M15 19H33L29.5 41H18.5Z"/><path class="iron" d="M12 19L24 8L36 19ZM22.5 3h3v6h-3zM18 41h12v4H18z"/>
+<path class="bar" d="M24 19V41"/></g></svg><span>98</span></li><li class="l" data-n="99"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.2 24 148)">
+<circle class="halo" cx="24" cy="41" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 57L21.6 132L17 148H31L26.4 132L25.4 57Z"/><path class="iron" d="M16 69h16v2.4h-16z"/>
+<path class="glass" d="M15 32H33L29.5 54H18.5Z"/><path class="iron" d="M12 32L24 21L36 32ZM22.5 16h3v6h-3zM18 54h12v4H18z"/>
+<path class="bar" d="M24 32V54"/></g></svg><span>99</span></li><li class="l" data-n="100"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.1 24 148)">
+<circle class="halo" cx="24" cy="43" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 59L21.6 132L17 148H31L26.4 132L25.4 59Z"/><path class="iron" d="M16 71h16v2.4h-16z"/>
+<path class="glass" d="M15 34H33L29.5 56H18.5Z"/><path class="iron" d="M12 34L24 23L36 34ZM22.5 18h3v6h-3zM18 56h12v4H18z"/>
+<path class="bar" d="M24 34V56"/></g></svg><span>100</span></li><li class="l" data-n="101"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.6 24 148)">
+<circle class="halo" cx="24" cy="31" r="24" fill="url(#glow)"/>
+<path class="iron" d="M22.6 47L21.6 132L17 148H31L26.4 132L25.4 47Z"/><path class="iron" d="M16 59h16v2.4h-16z"/>
+<path class="glass" d="M15 22H33L29.5 44H18.5Z"/><path class="iron" d="M12 22L24 11L36 22ZM22.5 6h3v6h-3zM18 44h12v4H18z"/>
+<path class="bar" d="M24 22V44"/></g></svg><span>101</span></li><li class="l" data-n="102"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(0.3 24 148)">
+<circle class="halo" cx="24" cy="42" r="22" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>102</span></li><li class="l" data-n="103"><svg viewBox="0 0 48 150" aria-hidden="true"><g transform="rotate(-1.3 24 148)">
+<circle class="halo" cx="24" cy="42" r="23" fill="url(#glow)"/>
+<path class="iron" d="M22.6 58L21.6 132L17 148H31L26.4 132L25.4 58Z"/><path class="iron" d="M16 70h16v2.4h-16z"/>
+<path class="glass" d="M15 33H33L29.5 55H18.5Z"/><path class="iron" d="M12 33L24 22L36 33ZM22.5 17h3v6h-3zM18 55h12v4H18z"/>
+<path class="bar" d="M24 33V55"/></g></svg><span>103</span></li></ol><p class="cap">Lamps 79 to 103</p></div>
+</article>
+<section class="end" id="subscribe">
+<h2>Lamp 103. The island is lit.</h2>
+<p>More stories like this one arrive four times a year. Subscribe to the quarterly magazine for <strong>€28 a year</strong>.</p>
+<form id="f">
+<label for="e">Your email address</label>
+<div class="row"><input id="e" type="email" required autocomplete="email"><button>Subscribe for €28 a year</button></div>
+<p id="msg" role="status"></p>
+</form>
+</section>
+<footer>The Last Lamplighters of Wrocław, a feature from our quarterly magazine</footer>
+</main>
+<div class="tally" aria-hidden="true"></div>
+<script>
+f.onsubmit=e=>{e.preventDefault();msg.textContent='Online sign-up is not connected yet, so nothing was sent or charged.'};
+const L=[...document.querySelectorAll('.l')],T=document.querySelector('.tally');
+L.forEach(l=>l.classList.add('off'));
+let q=0;
+function tick(){q=0;const y=innerHeight*.82;let n=0;
+L.forEach(l=>{const on=l.getBoundingClientRect().top<y;l.classList.toggle('off',!on);if(on)n++});
+T.textContent='Lamp '+n+' of 103 · minute '+Math.round(n*70/103)+' of about 70';
+T.classList.toggle('on',n>0&&document.getElementById('subscribe').getBoundingClientRect().top>innerHeight*.6)}
+addEventListener('scroll',()=>q||(q=requestAnimationFrame(tick)),{passive:true});addEventListener('resize',tick);tick();
+</script>
+</body></html>

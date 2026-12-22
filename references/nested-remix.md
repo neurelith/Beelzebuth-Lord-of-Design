@@ -40,7 +40,7 @@ Regardless of site count, compose **orthogonal Designer Brain axes** tailored to
 | Active LLM Tier (Evolution) | Beam & Remix Depth | User Checkpoints |
 | :--- | :--- | :--- |
 | **Ultimate: Beelzebuth** (`--tier high`: flagship models) | Extract **4–10+ sites** in parallel batches -> Top-2/axis -> **3 Blueprints** -> blind `council` -> autonomous taste & token calls. | Ask only for missing facts/assets via `ingredient-handoff.md`. |
-| **Unique: Predator** (`--tier fast`: lighter models) | Cap at **1–3 sites** (or Top-1 Core x Top-2 Layout -> **2 Blueprints**); lean strictly on `remix-matrix.mjs`, `sync-tokens.mjs`, `audit-gate.mjs`, and `sloplint.mjs`. | Confirm **1–2 explicit A/B picks** before coding `v1` so synthesis never drifts. |
+| **Unique: Predator** (`--tier fast`: lighter models) | Cap at **1–3 sites** (or Top-1 Core x Top-2 Layout -> **2 Blueprints**); lean strictly on `remix-matrix.mjs`, `sync-tokens.mjs`, `eye.mjs`, and `sloplint.mjs`. | Confirm **1–2 explicit A/B picks** before coding `v1` so synthesis never drifts. |
 
 ---
 
