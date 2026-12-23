@@ -6,6 +6,8 @@ Load one playbook per stage. Run `/Beelzebuth-Lord-of-Design ingredients` before
 
 ## Playbook 1: Extract Taste -> Single-Canvas DS v1 (`extract`)
 
+For learning from a reference, start with [study.md](./study.md). Use this playbook when the result must be a full canvas and design system.
+
 1. **Measure Source:**
    - **URL / Image / Video:** If `extract-taste` is installed (`<agents-skills-dir>/extract-taste`), run:
      ```bash
@@ -77,7 +79,7 @@ Reserve for flagship launches (spawns 2–3x tokens): pick 2–3 orthogonal dire
    - **Pass 2 — Layout & Spacing:** Resolve overlaps, switch posture (`split` <-> `poster`), align grids.
    - **Pass 3 — Color & Accent:** Tune contrast or variant-linked accent states.
    - **Pass 4 — Micro-Interactions:** Layer `stagger`, `spring`, `wipe`, or sticky controls one at a time.
-3. **Two misses, then stop:** when two edits in a row miss, or the user says it feels off without naming why, stop nudging. Run `node <skill-dir>/scripts/eye.mjs <page>`, fix its faults, then answer the three questions in step 6 of `SKILL.md`.
+3. **Two misses, then stop:** when two edits in a row miss, or the user says it feels off without naming why, stop nudging. Run `node <skill-dir>/scripts/eye.mjs <page>`, fix its faults, then answer the questions in step 6 of [page.md](./page.md).
 
 ---
 
