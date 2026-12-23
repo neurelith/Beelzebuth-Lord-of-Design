@@ -22,12 +22,16 @@ const FILES = {
 | [taste-and-brand.md](./taste-and-brand.md) | Stage 1–2: colors, typography, brand voice |
 | [layout-and-ux.md](./layout-and-ux.md) | Stage 2–4: spacing, grids, mobile collapse |
 | [components-and-motion.md](./components-and-motion.md) | Stage 2 & 5: component APIs, motion, 3D (\`sculta\`) |
-| [audit-lessons.md](./audit-lessons.md) | Stage 5: recurring pitfalls for \`audit-smart\` |
+| [film.md](./film.md) | Video made from code |
+| [cut.md](./cut.md) | Edited footage |
+| [audit-lessons.md](./audit-lessons.md) | Stage 5: recurring pitfalls to look for in the eye step |
 | [extraction-log.md](./extraction-log.md) | Stage 1: past extracted refs & \`antialgorithm\` moves |
 `,
   'taste-and-brand.md': `# Taste & Brand Memory\n<!-- Format: - [YYYY-MM-DD] <concise rule> | Cap: 30 bullets -->\n`,
   'layout-and-ux.md': `# Layout & UX Memory\n<!-- Format: - [YYYY-MM-DD] <concise rule> | Cap: 30 bullets -->\n`,
   'components-and-motion.md': `# Components & Motion Memory\n<!-- Format: - [YYYY-MM-DD] <concise rule> | Cap: 30 bullets -->\n`,
+  'film.md': `# Film Memory\n<!-- Format: - [YYYY-MM-DD] <concise rule> | Cap: 30 bullets -->\n`,
+  'cut.md': `# Cut Memory\n<!-- Format: - [YYYY-MM-DD] <concise rule> | Cap: 30 bullets -->\n`,
   'audit-lessons.md': `# Audit Lessons Memory\n<!-- Format: - [YYYY-MM-DD] <recurring pitfall + root fix> | Cap: 30 bullets -->\n`,
   'extraction-log.md': `# Extraction & Antialgorithm Log\n<!-- Format: - [YYYY-MM-DD] <slug> | sources: <1-3> | move: <move> | takeaway | Cap: 30 bullets -->\n`
 };
