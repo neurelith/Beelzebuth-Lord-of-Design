@@ -1,0 +1,39 @@
+{
+ "note": "Expected answers were written before any model saw the requests. first = the guide to load first; then = guides that must follow, in order. craft none = the skill should not load.",
+ "requests": [
+  {"id": 1, "ask": "make a landing page for my dads bakery", "first": "page", "then": [], "effort": "make"},
+  {"id": 2, "ask": "the drawer feels laggy when i open it twice fast", "first": "motion", "then": [], "effort": "repair"},
+  {"id": 3, "ask": "20 sec launch video for our app, no footage, just make it cool", "first": "film", "then": [], "effort": "make"},
+  {"id": 4, "ask": "here are 14 clips from the wedding cut me a 60s reel", "first": "cut", "then": [], "effort": "make"},
+  {"id": 5, "ask": "how did they make this video?? is it ai", "first": "study", "then": [], "effort": null},
+  {"id": 6, "ask": "make ours like this reel [link], we have raw clips of our gym", "first": "study", "then": ["cut"], "effort": "make"},
+  {"id": 7, "ask": "explain fourier series visually as a video", "first": "film", "then": [], "effort": "make"},
+  {"id": 8, "ask": "something about this dashboard is off idk what", "first": "page", "then": [], "effort": "repair"},
+  {"id": 9, "ask": "change the button radius to 8px", "first": "page", "then": [], "effort": "touch"},
+  {"id": 10, "ask": "portfolio site with a pinned scroll story where the camera flies through my work", "first": "page", "then": ["motion"], "effort": "make"},
+  {"id": 11, "ask": "add captions to podcast.mp4 and remove the umms", "first": "cut", "then": [], "effort": null},
+  {"id": 12, "ask": "pull the fonts colors and vibe out of linear.app so we can use it later", "first": "study", "then": [], "effort": null},
+  {"id": 13, "ask": "our checkout loses people on step 2, fix the ux", "first": "page", "then": [], "effort": "repair"},
+  {"id": 14, "ask": "turn this csv of sales into an animated video chart for instagram", "first": "film", "then": [], "effort": "make"},
+  {"id": 15, "ask": "make the hero text reveal letter by letter with gsap", "first": "motion", "then": [], "effort": null},
+  {"id": 16, "ask": "the exported video looks washed out and the music is too loud over her voice", "first": "cut", "then": [], "effort": "repair"},
+  {"id": 17, "ask": "take this tiktok's style and make a promo with our app screens, all in code", "first": "study", "then": ["film"], "effort": "make"},
+  {"id": 18, "ask": "settings screen for a fitness app, dark mode", "first": "page", "then": [], "effort": "make"},
+  {"id": 19, "ask": "my page animations make people dizzy", "first": "motion", "then": [], "effort": "repair"},
+  {"id": 20, "ask": "interview footage plus animated name titles please", "first": "cut", "then": ["film"], "effort": "make"}
+ ],
+ "loading": [
+  {"id": 1, "ask": "make this signup form look less ai generated", "load": true},
+  {"id": 2, "ask": "fix the failing postgres migration", "load": false},
+  {"id": 3, "ask": "trim my drone video to the beat", "load": true},
+  {"id": 4, "ask": "why does useEffect run twice", "load": false},
+  {"id": 5, "ask": "animate the sidebar opening", "load": true},
+  {"id": 6, "ask": "write unit tests for the date parser", "load": false},
+  {"id": 7, "ask": "figure out how this ad was shot", "load": true},
+  {"id": 8, "ask": "transcribe this meeting recording to text", "load": false},
+  {"id": 9, "ask": "remotion intro for my youtube channel", "load": true},
+  {"id": 10, "ask": "convert all mp4s in this folder to webm", "load": false},
+  {"id": 11, "ask": "this admin table is hard to scan", "load": true},
+  {"id": 12, "ask": "design a database schema for bookings", "load": false}
+ ]
+}
