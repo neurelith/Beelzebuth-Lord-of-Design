@@ -2,53 +2,25 @@
 /* Looks at the RENDERED page: screenshots, real faults, machine-made tells, and likeness to earlier builds.
    Uses installed Chrome/Edge over its debug port. No npm packages. Node 22+.
    node eye.mjs <page.html|url> [--out dir] [--twin twin.json] [--ledger file] [--save "name"] */
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { flagsOf, openBrowser, pageUrl, sleep } from './browser.mjs';
 
-const args = process.argv.slice(2);
-const flag = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
-const target = args[0];
-if (!target || target.startsWith('--')) { console.error('usage: node eye.mjs <page.html|url> [--out dir] [--ledger file] [--save "name"]'); process.exit(2); }
-if (typeof WebSocket === 'undefined') { console.error('eye.mjs needs Node 22 or newer. Nothing was checked.'); process.exit(3); }
-const url = /^https?:/.test(target) ? target : pathToFileURL(resolve(target)).href;
-if (url.startsWith('file:') && !existsSync(resolve(target))) { console.error('Page not found: ' + target); process.exit(2); }
+const args = process.argv.slice(2), flag = flagsOf(args), target = args[0];
+const url = pageUrl(target, 'usage: node eye.mjs <page.html|url> [--out dir] [--twin twin.json] [--ledger file] [--save "name"]');
 const out = resolve(flag('out', join(url.startsWith('file:') ? dirname(resolve(target)) : '.', '.eye')));
 const ledgerPath = resolve(flag('ledger', join(process.env.BEELZEBUTH_MEMORY_DIR || join(homedir(), '.beelzebuth-memory'), 'builds.json')));
-const browser = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => p && existsSync(p));
-if (!browser) { console.error('No Chrome or Edge found (set CHROME_PATH). Nothing was checked.'); process.exit(3); }
-
-const profile = mkdtempSync(join(tmpdir(), 'eye-'));
-const proc = spawn(browser, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--no-first-run', '--hide-scrollbars', '--disable-extensions', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--disable-background-timer-throttling', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const wsUrl = await new Promise((ok, no) => {
-  let buf = ''; const t = setTimeout(() => no(new Error('browser did not start')), 20000);
-  proc.stderr.on('data', (d) => { buf += d; const m = /ws:\/\/\S+/.exec(buf); if (m) { clearTimeout(t); ok(m[0]); } });
-});
-const ws = new WebSocket(wsUrl); await new Promise((r, x) => { ws.onopen = r; ws.onerror = x; });
-let id = 0; const pend = new Map(); const events = [];
-ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { const p = pend.get(d.id); pend.delete(d.id); d.error ? p.no(new Error(d.error.message)) : p.ok(d.result); } else events.push(d); };
-const send = (method, params = {}, sessionId) => new Promise((ok, no) => {
-  const n = ++id, t = setTimeout(() => { pend.delete(n); no(new Error(`browser stalled on ${method} ${String(params.expression || '').slice(0, 60)}`)); }, 15000);
-  pend.set(n, { ok: (r) => { clearTimeout(t); ok(r); }, no: (e) => { clearTimeout(t); no(e); } });
-  ws.send(JSON.stringify({ id: n, method, params, sessionId }));
-});
+const browser = await openBrowser();
 
 const look = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'eye-page.js'), 'utf8');
 async function view(name, width, height) {
-  const { targetId } = await send('Target.createTarget', { url: 'about:blank', newWindow: true });
-  const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
-  const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, s); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || 'page script failed'); return r.result.value; };
-  await send('Emulation.setFocusEmulationEnabled', { enabled: true }, s); await send('Page.enable', {}, s); await send('Runtime.enable', {}, s);
-  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, s);
-  await send('Page.navigate', { url }, s);
-  for (let i = 0; i < 100 && !events.some((e) => e.sessionId === s && e.method === 'Page.loadEventFired'); i++) await sleep(100);
+  const { s, ev, shot, loaded } = await browser.tab(url, width, height); await loaded();
   // Scrollbars are hidden in screenshots, so a reserved gutter would show as a false empty strip.
   await ev("document.head.appendChild(Object.assign(document.createElement('style'),{textContent:'html,body{scrollbar-gutter:auto!important}'}))&&1");
   await ev('Promise.race([document.fonts.ready.then(()=>1),new Promise(r=>setTimeout(r,4000))])'); await sleep(1200);
-  const snap = async (file, clip) => { const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!clip, ...(clip ? { clip } : {}) }, s); writeFileSync(join(out, file), Buffer.from(data, 'base64')); };
+  const snap = async (file, clip) => writeFileSync(join(out, file), await shot({ captureBeyondViewport: !!clip, ...(clip ? { clip } : {}) }));
   await snap(`${name}-first.png`);
   const H = await ev('document.documentElement.scrollHeight');
   for (let y = 0; y < Math.min(H, 14000); y += height / 2) { await ev(`scrollTo(0,${y})`); await sleep(90); }
@@ -56,14 +28,14 @@ async function view(name, width, height) {
   const scale = Math.min(1, 1500 / width, 5200 / H);
   await snap(`${name}-whole.png`, { x: 0, y: 0, width, height: Math.min(H, 14000), scale });
   const r = await ev(`(${look})()`);
-  r.scriptErrors = events.filter((e) => e.sessionId === s && e.method === 'Runtime.exceptionThrown').map((e) => (e.params.exceptionDetails.exception?.description || e.params.exceptionDetails.text).split('\n')[0]);
+  r.scriptErrors = browser.events.filter((e) => e.sessionId === s && e.method === 'Runtime.exceptionThrown').map((e) => (e.params.exceptionDetails.exception?.description || e.params.exceptionDetails.text).split('\n')[0]);
   return r;
 }
 
 let desk, phone;
 try { mkdirSync(out, { recursive: true }); [desk, phone] = await Promise.all([view('desktop', 1440, 900), view('phone', 390, 844)]); }
 catch (e) { console.error(`Could not finish looking at the page: ${e.message}. Treat this page as NOT checked.`); process.exitCode = 3; }
-finally { try { await send('Browser.close'); } catch { /* already closing */ } proc.kill(); await sleep(300); try { rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } catch { /* temp profile, the system clears it */ } }
+finally { await browser.close(); }
 
 if (!desk || !phone) process.exit(3);
 
