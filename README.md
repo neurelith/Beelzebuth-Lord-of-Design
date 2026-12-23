@@ -1,6 +1,6 @@
 # Beelzebuth, Lord of Design
 
-A design skill for AI coding agents. It stops the agent making the same page every time, then checks the finished page in a real browser.
+A design skill for Claude Code and other coding agents. It covers web pages, interface motion, video made from code, footage editing, and taking a reference apart to learn from it.
 
 ```text
   ██████╗ ███████╗███████╗██╗     ███████╗███████╗██████╗ ██╗   ██╗████████╗██╗  ██╗
@@ -33,148 +33,101 @@ A design skill for AI coding agents. It stops the agent making the same page eve
                      ╲╱                      █████ ▓▓▓▓▓ ▒▒▒▒▒ ░░░░░   OCTAGRAM SEAL
 ```
 
-**In a blind test on six briefs it had never seen, version 2 won 17 of 18 head-to-head rankings against the original Beelzebuth (version 1), and 18 of 18 against both impeccable and no skill.** Against frontend-design it led 14 to 4, which is not settled. The judges were AI, and the sample is small. [Full results and limits](#evidence) are below.
+Ask an agent for a landing page and you can guess what comes back: headline on the left, picture in a box on the right, a dark band, three columns, three steps, a form, some questions. Install a design skill and the fonts get nicer. The page underneath is usually the same one.
 
-[Install](#install) · [How it works](#how-it-works) · [Commands](#commands) · [Evidence](#evidence) · [Limits](#limits)
+Beelzebuth makes the agent write that predictable version down first, then build something else. When it's finished, a script opens the result and checks how much of the predictable version crept back in.
 
-![First screens of pages built in the sealed test](bench/sealed-first-screens.png)
+![First screens of pages built in the blind test](bench/sealed-first-screens.png)
 
-## The problem
+In a blind test on six briefs, version 2's pages beat the original skill in 17 of 18 comparisons and beat impeccable in all 18. Against Anthropic's frontend-design it won 14 and lost 4, which on six briefs is too close to call. The judges were AI models. [The full report](bench/README.md) has the scores, the losses and every page, so you can judge for yourself.
 
-Give several design skills the same brief and you mostly get one page back: headline left, picture in a box right, dark band, three columns, three steps, a form, questions. The colours and fonts change. The skeleton does not.
-
-Beelzebuth changes the skeleton.
-
-## How it works
-
-Three ideas do most of the work.
-
-| | What the agent does |
-| --- | --- |
-| **The twin** | Before designing, it writes down the page it would make on autopilot: ground colour, typeface, opening layout, running order. |
-| **The form** | It finds what the page should *be* from the subject itself: how the thing behaves, its timetable, its paperwork, the tool in the user's hand. Ideas another designer would probably have are thrown away. The brief's facts decide the layout. |
-| **The eye** | `eye.mjs` opens the finished page in your installed Chrome or Edge at desktop and phone size. It reports real faults, machine-made habits, how much of the twin survived, and how alike the page is to your earlier builds. |
-
-A new page goes through seven steps:
-
-1. **Read the brief as evidence.** List the facts, who opens the page, and the one thing they must be able to do.
-2. **Write down the twin.** Save it as `twin.json`, to measure against later.
-3. **Find the form.** Draft six, drop the obvious ones, keep the one where the facts carry the structure.
-4. **Compose the first view.** Sketch desktop and phone before writing code.
-5. **Make it.** Spend about half the code on one memorable set piece and keep the rest quiet.
-6. **Look at it.** Run `eye.mjs`, fix every fault, and review the screenshots.
-7. **Hand over.** Say what was built, what is sample content and what is not connected.
-
-Working screens such as dashboards and tools take their form from the job: the repeated action gets the best position and the fewest steps. There is also a floor every page must meet, including readable text contrast, 44px tap targets, visible keyboard focus and no sideways scroll on a phone.
-
-The whole method is in [`SKILL.md`](SKILL.md). Nothing else has to be read for a normal build.
+Version 3 adds the other four crafts. Their tools are tested, but nobody has compared the films or edits against another skill yet.
 
 ## Install
-
-You need Node 22 or newer and Chrome or Edge. There are no npm packages.
 
 ```bash
 git clone https://github.com/neurelith/Beelzebuth-Lord-of-Design.git ~/.claude/skills/Beelzebuth-Lord-of-Design
 node ~/.claude/skills/Beelzebuth-Lord-of-Design/scripts/self-test.mjs
 ```
 
-## Commands
+You need Node 22 or newer, plus Chrome or Edge. Video work also needs [FFmpeg](https://ffmpeg.org), and the self-test will fail its video check without it. There is nothing to install from npm.
 
-For a new page, give it the idea:
+## Use it
+
+Say what you want the way you'd say it to a person.
 
 ```text
-/Beelzebuth-Lord-of-Design <brief>
+/Beelzebuth-Lord-of-Design a booking page for a harbour ferry, mostly used on phones in the rain
+/Beelzebuth-Lord-of-Design this drawer feels laggy when I open it twice
+/Beelzebuth-Lord-of-Design 14 clips from the wedding in ./raw, cut me a 60 second reel
+/Beelzebuth-Lord-of-Design how was this video made? ./reference.mp4
 ```
 
-| You have | Say |
+It works out which of five guides the job needs and reads only that one.
+
+| Guide | For |
 | --- | --- |
-| A page that feels off | `/Beelzebuth-Lord-of-Design diagnose <path>` |
-| 1 to 3 references | `/Beelzebuth-Lord-of-Design extract <urls>` |
-| 4 to 10 references | `/Beelzebuth-Lord-of-Design remix <urls>` |
-| Several finished versions | `/Beelzebuth-Lord-of-Design council <paths>` |
-| Missing facts or photos | `/Beelzebuth-Lord-of-Design ingredients <brief>` |
+| [page](references/page.md) | Sites, app screens, dashboards, UX fixes and audits |
+| [motion](references/motion.md) | Hover, drawers, scroll scenes, CSS, springs, GSAP |
+| [film](references/film.md) | Video from code with Remotion, Kinetograph, Manim or plain HTML |
+| [cut](references/cut.md) | Editing real footage: story, captions, colour, sound |
+| [study](references/study.md) | How a reference was made, and what to borrow without copying it |
 
-An existing `DESIGN.md`, brand or named style in your brief outranks the skill's own choices.
+A few jobs have their own word. `remix` combines 4 to 10 references, `council` picks between finished versions by blind vote, and `ingredients` asks you for missing facts or photos.
 
-## Evidence
+## What happens when you run it
 
-Version 2 was tested on 23 December 2026. The skill was frozen first, then given six briefs it had never seen. One builder model (Claude Sonnet 5.6) made one page per brief with each skill. Three fresh AI judges per brief ranked the pages from screenshots, without knowing which skill made which.
+It looks at your project before it has opinions. [`sense.mjs`](scripts/sense.mjs) reports the framework, the animation library you already have, your clips, and any `DESIGN.md`. If the project has a style, that style wins. If you asked for an 8px radius, you get an 8px radius.
 
-### Head to head
+For new work it goes through three steps, which the skill calls the twin, the form and the eye.
 
-| This version against | Head-to-head wins | Briefs won | Plausible range of win rate (95%) |
-| --- | --- | --- | --- |
-| The original Beelzebuth | 17 to 1 | 6 of 6 | 83 to 100% |
-| impeccable | 18 to 0 | 6 of 6 | too few briefs to say |
-| No skill | 18 to 0 | 6 of 6 | too few briefs to say |
-| frontend-design | 14 to 4 | 5 of 6 | 44 to 100%, **so not settled** |
+The twin is the page or film the agent would have made on autopilot. It gets written down honestly, right down to the background colour, and then it isn't built.
 
-### Average scores out of 10
+The form comes from the subject. The agent drafts six ideas about what the thing could *be*, using how the subject behaves, its paperwork, or the tool in someone's hand. Ideas that another designer would probably have get dropped. Here is a trial film made with the film guide, about why adding odd numbers gives you squares. The autopilot version is a white equation on black. This one lays a floor:
 
-| | Craft | Originality | Usefulness |
-| --- | --- | --- | --- |
-| **This version** | **7.8** | **9.1** | 7.7 |
-| impeccable | 7.2 | 7.3 | 7.7 |
-| frontend-design | 7.1 | 6.7 | **7.9** |
-| Original Beelzebuth | 6.5 | 5.4 | 7.2 |
-| No skill | 6.2 | 4.7 | 7.3 |
+![Frames from a short film: L-shaped rows of tiles fly in and lock into bigger and bigger squares while a number counts 1, 4, 9, 16, 25, 36](examples/odd-numbers/sheet.png)
 
-The gain is mostly originality. It is not ahead on usefulness.
+([Watch it](examples/odd-numbers/odd-numbers.mp4), or read [the 38 lines of Manim](examples/odd-numbers/tiles.py).)
 
-Its pages also resembled each other least across the six briefs. On the test's sameness score, where 0 means all different, it scored 0.09, against 0.13 for impeccable, 0.25 for no skill, 0.27 for frontend-design and 0.47 for the original.
+The eye is a set of scripts that look at the finished thing instead of the code.
 
-### Where it lost
-
-On the cobbler brief, all three judges put frontend-design first. They liked this version's giant boot and day-by-day timeline, but said the price tags covered the heel and sole being sold. On other briefs, judges noted crowded headers and small text.
-
-### Check it yourself
-
-- [Test plan](bench/PROTOCOL.md), written before any design was built or judged
-- [Sealed briefs](bench/sealed/test_briefs.json) and [judge instructions](bench/judge.md)
-- [Tally](bench/sealed-test/tally.txt) and [judges' comments](bench/sealed-test/reveal.txt)
-- [Frozen file hashes](bench/FROZEN.sha256)
-
-Recalculate the scores from the judges' files with Python:
-
-```bash
-python bench/tools/tally.py bench/sealed-test/verdicts bench/keys/test.json bench/names.json
-```
-
-## Limits
-
-**About the test**
-
-- The judges were AI, and studies find AI judges agree only moderately with professional designers. Two of the three on each brief were Claude Opus 5.6 and one was Claude Sonnet 5.6, the builder model.
-- Six briefs is a small sample, and the three judges on a brief saw the same pages, so their votes are not independent.
-- Only one builder model was used.
-- The lead over frontend-design is not settled, and there is no lead on usefulness.
-- This version's builds opened 4 to 11 screenshots each and rivals opened 2 to 7, partly because it has its own checker and partly because rivals waited in a shared screenshot queue.
-- UI/UX Pro Max was not tested.
-
-**About the skill**
-
-- It cannot judge text over photographs or gradients. It counts those and asks for a look by eye.
-- It judges still pages. Motion and feel need a person.
-- It does not make a weak brief strong. Real facts and real photographs still matter most.
-
-## Files
-
-| File | Job |
+| Script | What it looks at |
 | --- | --- |
-| [`SKILL.md`](SKILL.md) | The whole method |
-| [`scripts/eye.mjs`](scripts/eye.mjs), [`scripts/eye-page.js`](scripts/eye-page.js) | Look at the rendered page |
-| [`scripts/sync-tokens.mjs`](scripts/sync-tokens.mjs) | Writes `tokens.css` from `DESIGN.md` |
-| [`scripts/remix-matrix.mjs`](scripts/remix-matrix.mjs) | Combines notes from 4 to 10 reference sites |
-| [`scripts/council-tally.mjs`](scripts/council-tally.mjs) | Shuffled-letter voting between versions |
-| [`scripts/memory-init.mjs`](scripts/memory-init.mjs) | Sets up private notes in `~/.beelzebuth-memory/` |
-| [`scripts/self-test.mjs`](scripts/self-test.mjs) | 7 checks, including a page that must fail |
-| [`references/`](references/workflow-playbooks.md) | Guides for the special paths: [extract](references/workflow-playbooks.md), [remix](references/nested-remix.md), [council](references/council-judge.md), [ingredients](references/ingredient-handoff.md) |
-| `bench/` | The test: plan, briefs, pages, verdicts and tools |
+| [`eye.mjs`](scripts/eye.mjs) | A page at desktop and phone size: contrast, overflow, tap targets, stock habits, and likeness to your earlier builds |
+| [`eye-motion.mjs`](scripts/eye-motion.mjs) | A page moving, then again with reduced motion on, then with scripts off |
+| [`eye-film.mjs`](scripts/eye-film.mjs) | Each frame of a video, up to the first three minutes unless you ask for more: blank openings, black gaps, frozen stretches, fast flashing, loudness, cutting rhythm |
 
-## Why the name
+They work without the skill, too. Try `node scripts/eye-film.mjs your-video.mp4`.
 
-In *That Time I Got Reincarnated as a Slime*, Rimuru Tempest has a skill called Beelzebuth, Lord of Gluttony, which swallows abilities and makes something new from them. That is the aim here: take in the brief and its world, and give back a page that could only belong to it.
+When you correct it, [`learn.mjs`](scripts/learn.mjs) can save the correction as one sentence in `~/.beelzebuth-memory/`, on your machine. Corrections you repeat move up the list.
 
-## Licence
+## Tests
 
-[MIT License](LICENSE)
+`npm test` runs the suite, with no packages to install first. Several tests plant a fault on purpose and fail if the scripts miss it.
+
+| Check | Result |
+| --- | --- |
+| Cuts found in eight films spliced from real clips at random points | 195 of 200, and 2 that weren't there |
+| Right guide chosen for 20 everyday requests | 20 of 20 on Haiku and on Sonnet |
+| Knew whether to load at all, for 12 requests | 12 of 12 on both |
+| Page checker compared with version 2, on six pages | Same output |
+
+The skill's author wrote the 20 requests, and each model ran once. Yours will be messier. [How to rerun them](bench/README.md#version-3).
+
+## What it can't do
+
+It can't hear. It measures how loud a video is, and that says nothing about whether the music suits it. It doesn't read captions for sense or judge a performance either.
+
+It can't feel. Dragging, interrupting and smoothness on a cheap phone still need your thumb.
+
+It skips text over photos and gradients, and asks you to look at those yourself. The flashing check is a careful guess and no substitute for a certified seizure test.
+
+A thin brief still gives you a thin page. Real facts and photographs help more than anything in this repo.
+
+## The name
+
+In *That Time I Got Reincarnated as a Slime*, Rimuru has a skill called Beelzebuth, Lord of Gluttony, that swallows abilities and makes something new out of them.
+
+This one has eaten well. Emil Kowalski's animation skills, GreenSock's GSAP skills, Remotion, Manim Community, Kinetograph, Cinetic, rea-video and extract-taste all shaped how the guides think, though the wording is original. If you have those skills installed, Beelzebuth will use them when it needs more depth. They keep their own licences, and Remotion charges some companies.
+
+[MIT](LICENSE)

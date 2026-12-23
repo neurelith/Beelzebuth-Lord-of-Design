@@ -1,0 +1,10 @@
+{
+  "name": "beelzebuth-lord-of-design",
+  "version": "3.0.0",
+  "description": "Design skill for coding agents: pages, motion, video and editing",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:neurelith/Beelzebuth-Lord-of-Design",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node scripts/self-test.mjs" }
+}

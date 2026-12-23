@@ -1,17 +1,21 @@
 #!/usr/bin/env node
-/* Non-brittle contract & portability suite for Beelzebuth-Lord-of-Design. Zero external deps. */
+/* Contract, portability and planted-fault tests. No npm packages. Slow groups run side by side.
+   node self-test.mjs [--only <group>]   an unknown group name prints the list */
 import assert from 'node:assert/strict';
-import { execFile, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { groups } from './self-test-groups.mjs';
 
 const SCRIPTS = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(SCRIPTS, '..');
-const results = [];
+const results = [], pick = process.argv.indexOf('--only'), only = pick > 0 ? process.argv[pick + 1] : null;
+if (only && only !== 'contracts' && !groups.has(only)) { console.error('Groups: contracts, ' + [...groups.keys()].join(', ')); process.exit(2); }
 
 function runTest(name, fn) {
+  if (only && only !== 'contracts') return;
   fn();
   results.push(`PASS: ${name}`);
 }
@@ -26,6 +30,15 @@ runTest('SKILL.md frontmatter and <= 10 KB budget', () => {
   assert.ok(fm, 'Missing YAML frontmatter');
   assert.match(fm[1], /^name:\s*Beelzebuth-Lord-of-Design\s*$/m, 'Invalid skill name');
   assert.match(fm[1], /^description:/m, 'Missing skill description');
+  const about = fm[1].split(/^description:.*$/m)[1].replace(/\s+/g, ' ').trim();
+  assert.ok(about.length <= 1024, `Description too long to load: ${about.length} characters (max 1024)`);
+});
+
+// 2. Any one job stays light: the core plus one craft guide, taken from the table in SKILL.md
+runTest('Core + any one craft guide <= 18 KB', () => {
+  const core = readFileSync(join(ROOT, 'SKILL.md'), 'utf8'), guides = [...core.matchAll(/^\|.*\| `\w+` \| \[[^\]]+\]\(([^)]+)\)/gm)].map((m) => m[1]);
+  assert.ok(guides.length >= 5, 'Craft table not found in SKILL.md');
+  for (const g of guides) { const bytes = Buffer.byteLength(core) + statSync(join(ROOT, g)).size; assert.ok(bytes <= 18432, `${g}: core + guide is ${bytes} bytes (max 18432)`); }
 });
 
 // 2. Zero hardcoded personal user paths anywhere in the shareable skill
@@ -184,22 +197,9 @@ runTest('remix-matrix.mjs 7-site equal transpose + nested beam-search contract',
   }
 });
 
-// 8. eye.mjs must catch faults that are only visible once the page is rendered, and pass a clean page
-await (async () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'beelzebuth-eye-'));
-  const eye = (file, ...more) => new Promise((ok, no) => execFile(process.execPath, [join(SCRIPTS, 'eye.mjs'), join(tmp, file), '--out', join(tmp, 'shots-' + file), '--ledger', join(tmp, 'l.json'), ...more], { encoding: 'utf8', timeout: 60000 }, (e, out, err) => (!e || e.code === 1 ? ok(JSON.parse(out)) : no(new Error(`eye.mjs could not run: ${err}`)))));
-  try {
-    writeFileSync(join(tmp, 'bad.html'), '<!doctype html><body style="background:oklch(.985 .004 250);color:oklch(.9 .01 250)"><h1>Pale words</h1><div style="width:900px">wide</div>', 'utf8');
-    const badRun = eye('bad.html');
-    writeFileSync(join(tmp, 'good.html'), '<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:24px;background:#0b3d2e;color:#fff;font-family:Georgia"><main><h1>Boat times</h1><p>Next boat 14:10.</p><button style="min-height:48px;min-width:120px;background:#ffd23f;color:#111">Book a seat</button></main>', 'utf8');
-    writeFileSync(join(tmp, 'twin.json'), '{"ground":"#0b3d2e","face":"Georgia","opening":"none","sections":[]}', 'utf8');
-    const [badResult, good] = await Promise.all([badRun, eye('good.html', '--save', 'one', '--twin', join(tmp, 'twin.json'))]);
-    const bad = badResult.faults.join('\n');
-    assert.match(bad, /needs 3:1/, 'Should catch pale text written in oklch'); assert.match(bad, /sideways by \d{3}px/, 'Should catch phone overflow'); assert.match(bad, /no button/, 'Should catch a missing action');
-    assert.deepEqual(good.faults, []); assert.deepEqual(good.twin.survived, ['ground colour', 'typeface']);
-    assert.equal((await eye('good.html')).likeness.score >= 0.6, true, 'Should recognise a repeat of a saved build');
-  } finally { rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }); }
-  results.push('PASS: eye.mjs catches rendered faults, survives a clean page, spots the twin');
-})();
-
+// The checkers and scripts, against faults planted on purpose
+results.push(...await Promise.all([...groups].filter(([name]) => !only || only === name).map(([, run]) => run())));
 console.log(results.join('\n'));
+const failed = results.filter((r) => r.startsWith('FAIL')).length;
+console.log(`\n${results.length - failed} passed${failed ? `, ${failed} failed` : ''}`);
+if (failed) process.exitCode = 1;

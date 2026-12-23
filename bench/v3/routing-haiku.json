@@ -1,0 +1,141 @@
+{
+ "model": "haiku",
+ "answers": {
+  "requests": {
+   "1": {
+    "first": "page",
+    "then": [],
+    "effort": "make"
+   },
+   "2": {
+    "first": "motion",
+    "then": [],
+    "effort": "repair"
+   },
+   "3": {
+    "first": "film",
+    "then": [],
+    "effort": "make"
+   },
+   "4": {
+    "first": "cut",
+    "then": [],
+    "effort": "make"
+   },
+   "5": {
+    "first": "study",
+    "then": [],
+    "effort": "touch"
+   },
+   "6": {
+    "first": "study",
+    "then": [
+     "cut"
+    ],
+    "effort": "make"
+   },
+   "7": {
+    "first": "film",
+    "then": [],
+    "effort": "make"
+   },
+   "8": {
+    "first": "page",
+    "then": [],
+    "effort": "repair"
+   },
+   "9": {
+    "first": "page",
+    "then": [],
+    "effort": "touch"
+   },
+   "10": {
+    "first": "page",
+    "then": [
+     "motion"
+    ],
+    "effort": "make"
+   },
+   "11": {
+    "first": "cut",
+    "then": [],
+    "effort": "make"
+   },
+   "12": {
+    "first": "study",
+    "then": [],
+    "effort": "touch"
+   },
+   "13": {
+    "first": "page",
+    "then": [],
+    "effort": "repair"
+   },
+   "14": {
+    "first": "film",
+    "then": [],
+    "effort": "make"
+   },
+   "15": {
+    "first": "motion",
+    "then": [],
+    "effort": "touch"
+   },
+   "16": {
+    "first": "cut",
+    "then": [],
+    "effort": "repair"
+   },
+   "17": {
+    "first": "study",
+    "then": [
+     "film"
+    ],
+    "effort": "make"
+   },
+   "18": {
+    "first": "page",
+    "then": [],
+    "effort": "make"
+   },
+   "19": {
+    "first": "motion",
+    "then": [],
+    "effort": "repair"
+   },
+   "20": {
+    "first": "cut",
+    "then": [
+     "film"
+    ],
+    "effort": "make"
+   }
+  },
+  "loading": {
+   "1": true,
+   "2": false,
+   "3": true,
+   "4": false,
+   "5": true,
+   "6": false,
+   "7": true,
+   "8": false,
+   "9": true,
+   "10": false,
+   "11": true,
+   "12": false
+  }
+ },
+ "wrong": {
+  "first": [],
+  "chain": [],
+  "effort": [],
+  "loading": []
+ },
+ "of": {
+  "first": 20,
+  "chain": 4,
+  "effort": 16,
+  "loading": 12
+ }
+}
